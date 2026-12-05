@@ -8,7 +8,7 @@ Only write to baghdadhost-wq/Even-G2. Faceclaw-Extended, G2-Virtual-Lab and G2-D
 4. Before pushing code, record candidate scope, affected files, pending CI and actual blockers. Update HANDOFF.md and work-queue.json; keep the prior proven checkpoint and failures. After CI finishes, record exact commit/run/job, positive and negative results, limitations, and next step in parallel-work.json and work-queue.json. No fake success or physical parity from synthetic tests.
 5. Serialize common-board integration and run joint regression. Keep original firmware and resources unchanged; no skipped boot checks or automatic successful device replies. No replacement OS until H13 physical qualification. Never flash from CI.
 
-Latest reviewed code: c13ff96656e9eb1724fa185b420dbb18c7e34b93. Reference join 139/139 passed. See work-queue.json for pending native and cross-stage/foundation jobs. Physical parity, stock boot and OS remain blocked.
+Latest reviewed code: 23de2b77e3da342f9d89d2dda24d97672a3c220e. Reference join 142/142 passed. See work-queue.json for native and cross-stage status. Physical parity, stock boot and OS remain blocked.
 
 ```text
 Resume Even-G2 from RESUME.md and current main. Review actual CI and logs, reconcile checkpoints, execute multiple independent ready hardware tracks, test and commit only in baghdadhost-wq/Even-G2. Keep supporting repos read-only and hardware specifications unchanged. Preserve scoped evidence and blockers; no OS work before H13.
@@ -24,4 +24,4 @@ Latest batch: STIMER capture and IOM reference verified; reconcile native GPU de
 
 Previous GPU descriptor and foundation passed. NOR and memory power reference tests passed. Check outstanding native MPU XN and other jobs in work-queue.json before promotion.
 
-Pending new batch: NOR logical command framing, native MPU unprivileged store and DSI configuration. Check current CI and update evidence. No physical parity or OS work.
+Latest batch: NOR commands, MPU privilege, DSI configuration. See exact per-lane evidence and outstanding runs in work-queue.json. No physical parity or OS work.

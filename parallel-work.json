@@ -666,15 +666,21 @@
     {
       "id": "nor_command_reference",
       "stage": "H06",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/nor_command_reference.py",
         "tests/test_nor_command_reference.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Exact physical NOR/MRAM geometry, controller timing and reset retention"
-      ]
+      ],
+      "evidence": {
+        "commit": "23de2b77e3da342f9d89d2dda24d97672a3c220e",
+        "run": 47538043947,
+        "job": 145729802733,
+        "scope": "Logical NOR command subset; no native MMIO",
+        "tests": 3
+      }
     },
     {
       "id": "native_mpu_privilege",
@@ -706,9 +712,9 @@
   ],
   "release_qualified": false,
   "join": {
-    "run": 47537659177,
-    "job": 145728671214,
-    "tests": 139,
+    "run": 47538043947,
+    "job": 145729888548,
+    "tests": 142,
     "conclusion": "success",
     "qualification": "blocked"
   },

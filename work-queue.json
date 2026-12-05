@@ -8,9 +8,9 @@
   ],
   "policy": "Parallel isolated work across hardware stages; shared-board integration serialized and acceptance dependencies unchanged. Ready means research/isolated implementation, not release approval.",
   "checkpoint": {
-    "reviewed_commit": "c13ff96656e9eb1724fa185b420dbb18c7e34b93",
-    "host_tests": 139,
-    "host_run": 47537659177,
+    "reviewed_commit": "23de2b77e3da342f9d89d2dda24d97672a3c220e",
+    "host_tests": 142,
+    "host_run": 47538043947,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
     "foundation_run": 47537659153,
@@ -18,12 +18,49 @@
     "stock_full_boot": false,
     "os_unlocked": false,
     "cross_stage": {
-      "run": 47537659217,
-      "join_job": 145728717809,
+      "run": 47538043956,
+      "join_job": 145729928929,
       "tracks_passed": 14,
       "scope": "host regressions"
     },
-    "pending_runs": []
+    "pending_runs": [
+      {
+        "run": 47538043932,
+        "scope": "MPU privilege",
+        "jobs": [
+          {
+            "id": 145729802394,
+            "name": "native-mpu",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      },
+      {
+        "run": 47538044038,
+        "scope": "DSI",
+        "jobs": [
+          {
+            "id": 145729802819,
+            "name": "native-gpu",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      },
+      {
+        "run": 47538044058,
+        "scope": "foundation",
+        "jobs": [
+          {
+            "id": 145729802677,
+            "name": "native",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      }
+    ]
   },
   "tracks": [
     {
@@ -64,7 +101,10 @@
           "guest/mpu_privilege.c"
         ],
         "scope": "Native unprivileged thread store permission comparison with four nonoverlapping regions",
-        "workflow": "Native Cortex-M55 MPU privilege diagnostic"
+        "workflow": "Native Cortex-M55 MPU privilege diagnostic",
+        "run": 47538043932,
+        "job": 145729802394,
+        "conclusion": null
       }
     },
     {
@@ -89,9 +129,9 @@
       "stages": [
         "H06"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Qualify isolated native NOR/controller path using pinned geometry evidence; identify installed part and real timing.",
+      "next": "Continue native MSPI/NOR integration and verify actual chip geometry.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Exact physical NOR/MRAM geometry, controller timing and reset retention"
@@ -105,19 +145,11 @@
         "test_nor_command_reference.py"
       ],
       "last_verified": {
-        "commit": "c13ff96656e9eb1724fa185b420dbb18c7e34b93",
-        "run": 47537659177,
-        "job": 145728596713,
-        "tests": 3,
-        "scope": "Explicit geometry NOR window, one-to-zero program, wrap, erase, pending and committed snapshot; not installed chip or physical latency"
-      },
-      "pending": {
-        "files": [
-          "hardware/nor_command_reference.py",
-          "tests/test_nor_command_reference.py"
-        ],
-        "scope": "Logical NOR command framing WREN/WRDI/RDSR/EN4B/PP/SE and explicit completion, no MMIO or physical timing",
-        "workflow": "Parallel hardware reference lanes"
+        "commit": "23de2b77e3da342f9d89d2dda24d97672a3c220e",
+        "run": 47538043947,
+        "job": 145729802733,
+        "scope": "Logical NOR command subset; no native MMIO",
+        "tests": 3
       }
     },
     {
@@ -269,7 +301,10 @@
           "dsi_config_probe.py"
         ],
         "scope": "Native DSI configuration words only; positive readback and four diagnostic rejections, no panel link",
-        "workflow": "Native DSI configuration diagnostic"
+        "workflow": "Native DSI configuration diagnostic",
+        "run": 47538044038,
+        "job": 145729802819,
+        "conclusion": null
       }
     },
     {
