@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "scope": "Independent source-backed reference investigations may run concurrently; no stage qualification until existing milestones.json dependencies and acceptance are met.",
+  "lanes": [
+    {
+      "id": "shadow",
+      "stage": "H06",
+      "status": "in_progress",
+      "files": [
+        "hardware/shadow_reference.py",
+        "tests/test_shadow_reference.py"
+      ],
+      "integration_blocked_by": [
+        "actual device handoff status",
+        "information space and reset/provisioning evidence"
+      ]
+    },
+    {
+      "id": "timer",
+      "stage": "H07",
+      "status": "in_progress",
+      "files": [
+        "hardware/stimer_reference.py",
+        "tests/test_stimer_reference.py"
+      ],
+      "integration_blocked_by": [
+        "STIMER offset 0x5c definition",
+        "actual clock and IRQ routing"
+      ]
+    },
+    {
+      "id": "gpio",
+      "stage": "H05",
+      "status": "in_progress",
+      "files": [
+        "hardware/gpio_input_reference.py",
+        "tests/test_gpio_input_reference.py"
+      ],
+      "integration_blocked_by": [
+        "physical pin map and external levels",
+        "native shared GPIO integration"
+      ]
+    }
+  ],
+  "release_qualified": false
+}
