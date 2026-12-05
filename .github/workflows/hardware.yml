@@ -22,6 +22,12 @@ jobs:
           git -C "$RUNNER_TEMP/blackwall" fetch --depth 1 origin f8f632ae0a8e6146dfbbe6279b440ac8c82ccefa
           git -C "$RUNNER_TEMP/blackwall" checkout --detach FETCH_HEAD
           python3 hardware/audit.py "$RUNNER_TEMP/blackwall"
+      - name: Require absent private image blocker
+        run: |
+          set +e
+          python3 -m hardware.nvm
+          code=$?
+          test "$code" -eq 2
   native:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 12
