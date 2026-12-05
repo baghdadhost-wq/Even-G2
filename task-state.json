@@ -12,7 +12,7 @@
     {
       "id": "HW02",
       "status": "in_progress",
-      "scope": "Historical audit, dual CPU, native GPIO known and unknown diagnostic, architectural IRQ verified; physical wiring, actual GPIO IRQ, FPC and silicon evidence open; FCC sample AP510BFA markings on two board sets and separate BLE antennas corroborated; role/clock/wiring and user revision still open; documented PADKEY subset advances original boot diagnostic to PINCFG write; full GPIO remains open; reference PINCFG storage verified by six guest writes; WTC0 output enable/latch next, no physical GPIO parity",
+      "scope": "Historical audit, dual CPU, native GPIO known and unknown diagnostic, architectural IRQ verified; physical wiring, actual GPIO IRQ, FPC and silicon evidence open; FCC sample AP510BFA markings on two board sets and separate BLE antennas corroborated; role/clock/wiring and user revision still open; documented PADKEY subset advances original boot diagnostic to PINCFG write; full GPIO remains open; reference PINCFG storage verified by six guest writes; WTC0 output enable/latch next, no physical GPIO parity; GPIO output latch reference subset tested in stock entry diagnostic, no electrical or physical parity",
       "evidence": {
         "commit": "e8f67eeac71df36d308835c1cbc1feaeaca89d12",
         "run": 47523672029
@@ -21,12 +21,19 @@
         "commit": "bea298024ed9db939d4739aa692365da59427eb6",
         "run": 47527772278,
         "evidence": "hardware/pincfg_stop_evidence.json"
+      },
+      "output_diagnostic": {
+        "commit": "4644a596a8c0db60bf5d90c3e6d4cde2905be14e",
+        "run": 47528313181,
+        "evidence": "hardware/output_stop_evidence.json",
+        "pincfg_writes": 59,
+        "output_writes": 12
       }
     },
     {
       "id": "HW03",
       "status": "blocked",
-      "scope": "NVM reference map, exact stock input identity and read-only image validation verified; real NVM controller, Boot ROM, reset, actual clocks and TrustZone remain blocked; reference reset-domain effects and POR 500-us deadline tested in isolation, native reset path not implemented; strict stock first-stop and opt-in MCUPERFREQ reference read verified; actual reset state, PWRCTRL transitions and STIMER 0x5c unresolved",
+      "scope": "NVM reference map, exact stock input identity and read-only image validation verified; real NVM controller, Boot ROM, reset, actual clocks and TrustZone remain blocked; reference reset-domain effects and POR 500-us deadline tested in isolation, native reset path not implemented; strict stock first-stop and opt-in MCUPERFREQ reference read verified; actual reset state, PWRCTRL transitions and STIMER 0x5c unresolved; next conditional boot boundary MCUCTRL.SHADOWVALID, real information space and OTP state unknown",
       "preflight": {
         "commit": "74364f21160302c1547b013b2a9683ed7d75efc1",
         "run": 47523885598
