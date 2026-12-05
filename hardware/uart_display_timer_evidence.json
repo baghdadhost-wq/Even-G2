@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "reference": {
+    "commit": "b8ceabd2c36a9ccf9822d813852cdd74b406070b",
+    "run": 47532296629,
+    "uart_job": 145711968194,
+    "display_job": 145711968138,
+    "join_job": 145712060200,
+    "tests": 94,
+    "conclusion": "success",
+    "scope": "host reference only"
+  },
+  "uart": {
+    "source": {
+      "repo": "zephyrproject-rtos/hal_ambiq",
+      "revision": "5efc0228528a8adce5eae0d226fac85d2551eb3b",
+      "path": "CMSIS/AmbiqMicro/Include/apollo510.h",
+      "blob": "a63686ff4feb43e97a33fcc0787e76b748a783e6"
+    },
+    "registers": {
+      "DR": 0,
+      "FR": 24
+    },
+    "scope": "explicit stable FIFO mode; supplied modem/shift busy state; TXBUSY derived from supplied shift state as candidate, not measured; no UART configuration, wire timing, IRQ, overflow behavior or actual FPC transport"
+  },
+  "display": {
+    "source": "https://contentportal.ambiq.com/documents/20123/4530417/Apollo510B-SoC-Datasheet.pdf",
+    "revision": "DS-A510B-1p1p0",
+    "pages": [
+      140,
+      141,
+      142
+    ],
+    "scope": "conservative host layer fetch bounds; 4 layers, uncompressed packed RGB/grayscale subset, 4-pixel alignment guard and ERR002 mixed MRAM prohibition; not GPU rendering, DMA engine, actual panel geometry, or physical fault simulation"
+  },
+  "timer_negative": {
+    "commit": "bc7c7685e04455ae979a9391beaffb7ea1d19668",
+    "run": 47532276499,
+    "job": 145711908608,
+    "conclusion": "success",
+    "observed_reject_offsets": [
+      "0x5c",
+      "0x20"
+    ],
+    "scope": "actual synthetic Thumb reads, second at 2 edges after compare write (before documented >=3 edge readback); explicit diagnostic abort, not actual bus fault; positive compare rerun passed"
+  },
+  "unknown": [
+    "real OTP/SHADOWVALID handoff",
+    "STIMER+0x5c meaning",
+    "actual UART/FPC wiring and timing",
+    "GPU/display controller register behavior",
+    "actual panel interface"
+  ],
+  "physical_parity": false,
+  "firmware_boot": false,
+  "installable": false
+}
