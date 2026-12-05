@@ -1,7 +1,7 @@
 name: Stock first unsupported hardware access
 on:
   push:
-    paths: ['stock_stop.py','hardware/first_unsupported.cs','hardware/pwrctrl_reference.*','hardware/padkey_reference.*','tests/test_padkey_reference.py','tests/test_stock_stop.py','tests/test_pwrctrl_reference.py','.github/workflows/stock-stop.yml']
+    paths: ['stock_stop.py','hardware/first_unsupported.cs','hardware/pwrctrl_reference.*','hardware/padkey_reference.*','hardware/pincfg_reference.*','tests/test_pincfg_reference.py','tests/test_padkey_reference.py','tests/test_stock_stop.py','tests/test_pwrctrl_reference.py','.github/workflows/stock-stop.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,3 +29,5 @@ jobs:
           curl --fail --silent --show-error --location --max-time 45 https://raw.githubusercontent.com/zephyrproject-rtos/hal_ambiq/5efc0228528a8adce5eae0d226fac85d2551eb3b/docs/apollo510/pages/gpio_regs.html -o "$RUNNER_TEMP/gpio_regs.html"
           python3 -m hardware.padkey_reference "$RUNNER_TEMP/gpio_regs.html"
       - run: python3 stock_stop.py "$RUNNER_TEMP/blackwall" --reference-reset-read --padkey-reference --role boot
+      - run: python3 -m hardware.pincfg_reference "$RUNNER_TEMP/gpio_regs.html"
+      - run: python3 stock_stop.py "$RUNNER_TEMP/blackwall" --reference-reset-read --padkey-reference --pincfg-reference --role boot
