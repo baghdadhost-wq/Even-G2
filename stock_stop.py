@@ -23,7 +23,14 @@ def board():
     marker="testcode: Memory.MappedMemory @ sysbus 0x438000\n    size: 0x10000\n"
     if s.count(marker)!=1: raise ValueError("unexpected reference board")
     pins=nvm.REFERENCE["stock_reference"]
-    images="".join(f"{role}image: Memory.MappedMemory @ sysbus {pins[role]['address']:#x}\n    size: {pins[role]['bytes']:#x}\n" for role in ("boot","main"))
+    # Native host page alignment only, entirely inside existing reference NVM.
+    # Padding is not verified physical content. It is excluded from any boot claim.
+    images=""
+    for role,limit in (("boot",nvm.BOOT_BOUNDARY),("main",nvm.APP_END)):
+        spec=pins[role]
+        aligned=(spec["bytes"]+0xfff)&~0xfff
+        if spec["address"]+aligned>limit: raise ValueError("alignment exceeds partition")
+        images+=f"{role}image: Memory.MappedMemory @ sysbus {spec['address']:#x}\n    size: {aligned:#x}\n"
     return s.replace(marker,images)+"\nunsupported: Miscellaneous.G2FirstUnsupported @ sysbus 0x40000000\n"
 
 def classify(log,role):
