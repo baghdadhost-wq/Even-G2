@@ -319,13 +319,12 @@
     {
       "id": "gpu_surfaces",
       "stage": "H09",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/gpu_surface_reference.py",
         "tests/test_gpu_surface_reference.py"
       ],
       "integration_blocked_by": [
-        "source verification and reference CI",
         "actual GPU reset/power/command processing, memory bus and physical panel timing"
       ],
       "previous_failure": {
@@ -333,14 +332,35 @@
         "run": 47533526586,
         "job": 145715807209,
         "reason": "HTML section truncated by internal h3; surface 2/3 base field labels differ"
+      },
+      "evidence": {
+        "commit": "2d1375c940e82d6673b706af4ac0e26edeee9e89",
+        "run": 47533677960,
+        "job": 145716272893,
+        "tests": 4,
+        "scope": "Pinned SDK and isolated host surface register bounds"
       }
+    },
+    {
+      "id": "native_gpu_surfaces",
+      "stage": "H09",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/gpu_surfaces_native.cs",
+        "guest/gpu_surfaces.c",
+        "gpu_probe.py"
+      ],
+      "integration_blocked_by": [
+        "native CI",
+        "GPU command execution, DMA, panel and timing evidence"
+      ]
     }
   ],
   "release_qualified": false,
   "join": {
-    "run": 47533305638,
-    "job": 145715162396,
-    "tests": 94,
+    "run": 47533677960,
+    "job": 145716322524,
+    "tests": 98,
     "conclusion": "success",
     "qualification": "blocked"
   },
