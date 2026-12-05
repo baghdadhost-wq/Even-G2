@@ -13,7 +13,7 @@
     "host_run": 47536862762,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
-    "foundation_run": 47536378622,
+    "foundation_run": 47536862831,
     "physical_parity": false,
     "stock_full_boot": false,
     "os_unlocked": false,
@@ -23,32 +23,7 @@
       "tracks_passed": 14,
       "scope": "host regressions"
     },
-    "pending_runs": [
-      {
-        "run": 47536862833,
-        "scope": "GPU descriptor",
-        "jobs": [
-          {
-            "id": 145726125628,
-            "name": "native-gpu",
-            "status": "in_progress",
-            "conclusion": null
-          }
-        ]
-      },
-      {
-        "run": 47536862831,
-        "scope": "foundation",
-        "jobs": [
-          {
-            "id": 145726125583,
-            "name": "native",
-            "status": "in_progress",
-            "conclusion": null
-          }
-        ]
-      }
-    ]
+    "pending_runs": []
   },
   "tracks": [
     {
@@ -58,7 +33,7 @@
         "H05",
         "H06"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Extend native MPU execute-never and privilege controls; real security attribution still unknown.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -82,6 +57,14 @@
         "run": 47536039534,
         "job": 145723572163,
         "scope": "8 guest and 8 host readbacks, zero additional backing and fault status; no TrustZone parity"
+      },
+      "pending": {
+        "files": [
+          "mpu_xn_probe.py",
+          "guest/mpu_xn.c"
+        ],
+        "scope": "Synthetic native MPU executable versus XN; real MemManage expected",
+        "workflow": "Native Cortex-M55 MPU execute-never diagnostic"
       }
     },
     {
@@ -106,7 +89,7 @@
       "stages": [
         "H06"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Investigate NOR geometry and actual MRAM ROM programming evidence.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -117,7 +100,8 @@
         "test_nvm.py",
         "test_components.py",
         "test_memory_errata_reference.py",
-        "test_mram_request_reference.py"
+        "test_mram_request_reference.py",
+        "test_nor_window_reference.py"
       ],
       "last_verified": {
         "commit": "6050739cc8454aedc142f45d8f520aee81d5001d",
@@ -125,6 +109,14 @@
         "job": 145724656779,
         "scope": "Pinned HAL alignment and word offset; no ROM or write execution",
         "tests": 3
+      },
+      "pending": {
+        "files": [
+          "hardware/nor_window_reference.py",
+          "tests/test_nor_window_reference.py"
+        ],
+        "scope": "Explicit geometry NOR window, one-to-zero program, wrap, erase, pending and committed snapshot; not installed chip or physical latency",
+        "workflow": "Parallel hardware reference lanes"
       }
     },
     {
@@ -228,9 +220,9 @@
       "stages": [
         "H09"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Qualify isolated native command descriptor MMIO and investigate documented command execution/IRQ semantics.",
+      "next": "Investigate GPU command-list fetch and execution semantics, no fake completion.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "GPU bus, execution, reset and timing"
@@ -240,22 +232,10 @@
         "test_gpu_command_reference.py"
       ],
       "last_verified": {
-        "commit": "307617a0fcf08af4ff98e3bc21b0ee01adfc959f",
-        "run": 47535678077,
-        "job": 145722412750,
-        "tests": 3,
-        "scope": "Command descriptor word count and conservative span, unconditional draw code identification; no execution"
-      },
-      "pending": {
-        "files": [
-          "hardware/gpu_descriptor_native.cs",
-          "guest/gpu_descriptor.c",
-          "gpu_descriptor_probe.py"
-        ],
-        "scope": "Synthetic GPU command descriptor storage and negative draw/status accesses; no execution",
-        "workflow": "Native GPU command descriptor diagnostic",
+        "commit": "a110fecc3b62ef234c70410fdef694e668039f15",
         "run": 47536862833,
-        "job": 145726125628
+        "job": 145726125628,
+        "scope": "Synthetic GPU command descriptor storage and negative draw/status accesses; no execution"
       }
     },
     {
@@ -336,7 +316,7 @@
       "stages": [
         "H11"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Research power domains, charging and battery observations; isolate known transition guards and retain unknown states.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -346,8 +326,17 @@
       "regression": [
         "test_power_observation.py",
         "test_reset_reference.py",
-        "test_pwrctrl_reference.py"
-      ]
+        "test_pwrctrl_reference.py",
+        "test_memory_power_reference.py"
+      ],
+      "pending": {
+        "files": [
+          "hardware/memory_power_reference.py",
+          "tests/test_memory_power_reference.py"
+        ],
+        "scope": "SDK memory-bank request/status and deep sleep retention constraints; no measured electrical behavior",
+        "workflow": "Parallel hardware reference lanes"
+      }
     },
     {
       "id": "stock-boot",

@@ -21,3 +21,5 @@ Latest batch: three TCM/errata/BLE host reference lanes passed; inspect pending 
 Native alias and foundation succeeded. Pending batch: MPU native permission tests, MRAM HAL request constraints, UART config fields. Reconcile current CI before advancing.
 
 Latest batch: STIMER capture and IOM reference verified; reconcile native GPU descriptor and remaining CI, then proceed with next work in queue.
+
+Previous GPU descriptor and foundation passed. New pending batch: isolated NOR backing, memory power observation and native MPU execute-never. Reconcile CI before promotion.
