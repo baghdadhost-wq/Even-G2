@@ -41,3 +41,4 @@ jobs:
       - name: Install freestanding guest toolchain
         run: sudo apt-get update && sudo apt-get install -y clang lld llvm
       - run: python3 guest_probe.py
+      - run: python3 output_probe.py
