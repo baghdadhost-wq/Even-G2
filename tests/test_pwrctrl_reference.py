@@ -20,3 +20,9 @@ class PowerReferenceTests(unittest.TestCase):
         for log in (stop,marker+marker+stop,marker.replace("20000009","2000000D")+stop):
             with self.assertRaises(ValueError):classify(log,"boot",True)
         with self.assertRaises(ValueError):classify(marker+stop,"boot")
+    def test_zero_itcm_diagnostic(self):
+        prefix="Loading block\nSetting initial values:\nG2_REFERENCE_RESET_READ address=40021000 value=20000009\n"
+        result=classify(prefix+"0x42\n0x0\n0x0\n0x0\n0x0\n","main",True)
+        self.assertEqual(result["status"],"bounded_window_ended_in_zero_itcm")
+        for words in ([0x42,0,0,1,0],[0x42,0,0,0,1],[0x42,0,1,0,0],[0x80,0,0,0,0]):
+            with self.assertRaises(ValueError):classify(prefix+"\n".join(map(hex,words)),"main",True)
