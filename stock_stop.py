@@ -12,6 +12,7 @@ import uuid
 from emulator import ROOT,PINS,render_probe_board
 from hardware import acquire_stock,nvm
 from hardware.components import inventory
+from native_devices import words
 
 PATTERN=re.compile(r"G2_FIRST_UNSUPPORTED pc=([0-9a-fA-F]+) address=([0-9a-fA-F]+) operation=(read|write) width=([124])")
 UNMAPPED=re.compile(r"non existing peripheral|unmapped|unhandled (?:read|write)",re.I)
@@ -56,7 +57,16 @@ def classify(log,role):
             for line in log.splitlines():
                 if re.search(r"error CS\d+|Error E\d+|There was an error executing|Could not compile|must be.*align|multiple of",line,re.I):
                     print(json.dumps({"setup_diagnostic":line[:350]}),flush=True)
-        print(json.dumps({"role":role,"diagnostic_categories":reasons,"compiler_codes":cs_errors}),flush=True)
+        final_words=words(log)
+        report={"role":role,"diagnostic_categories":reasons,"compiler_codes":cs_errors}
+        if len(final_words)==3 and "cpu_start" in reasons:
+            report["last_pc"]=f"0x{final_words[0]:08x}"
+            report["cfsr"]=f"0x{final_words[1]:08x}"
+            report["hfsr"]=f"0x{final_words[2]:08x}"
+        # Expose only first unmapped address/PC, never guest data.
+        m=re.search(r"\[cpu:\s*(0x[0-9a-f]+)\].*?(?:from|to) non existing peripheral at (0x[0-9a-f]+)",log,re.I)
+        if m: report["first_unmapped"]={"pc":m.group(1),"address":m.group(2)}
+        print(json.dumps(report),flush=True)
         raise ValueError("no verified first unsupported MMIO")
     if UNMAPPED.search(log[:match.start()]) or "There was an error executing" in log or "Could not compile" in log:
         raise ValueError("earlier unmodeled access or setup error")
@@ -120,7 +130,7 @@ def run(upstream,bundle=None):
             (d/"board.repl").write_text(board())
             lines=['include @/work/stop.cs','mach create "g2-stock-entry-diagnostic"','machine LoadPlatformDescription @/work/board.repl',
                    'sysbus LoadBinary @/work/boot.bin 0x410000','sysbus LoadBinary @/work/main.bin 0x438000',
-                   f"cpu VectorTableOffset {pins[role]['address']:#x}",'emulation RunFor "0.010"','quit','']
+                   f"cpu VectorTableOffset {pins[role]['address']:#x}",'emulation RunFor "1"','cpu PC','sysbus ReadDoubleWord 0xe000ed28','sysbus ReadDoubleWord 0xe000ed2c','quit','']
             (d/"probe.resc").write_text("\n".join(lines))
             try: print(json.dumps(execute(d,role)),flush=True)
             except Exception as exc:
