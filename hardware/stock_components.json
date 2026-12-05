@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "bundle_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+  "scope": "metadata only; component identities do not establish compatible drivers or physical silicon",
+  "components": [
+    {
+      "name": "firmware/codec.bin",
+      "type_id": 4,
+      "bytes": 329092,
+      "sha256": "a85dd9988c13b8e113b9882caa901b5d0eb038769dd4042a3a435e852436413e"
+    },
+    {
+      "name": "firmware/ble_em9305.bin",
+      "type_id": 5,
+      "bytes": 211948,
+      "sha256": "91a38f7fc05555f86181ecb22b363e3239bfcaaa2ff6171e98524ae64821eca9"
+    },
+    {
+      "name": "firmware/touch.bin",
+      "type_id": 3,
+      "bytes": 34720,
+      "sha256": "c14456cd4d432815d79700b251c9a575f75c76a3710f4148c0df6ddba4cb7ba2"
+    },
+    {
+      "name": "firmware/box.bin",
+      "type_id": 6,
+      "bytes": 55784,
+      "sha256": "36ca0c13558f252af286ae2b36b5e576d087d21d37b15d778e7da9f502a70374"
+    },
+    {
+      "name": "ota/s200_bootloader.bin",
+      "type_id": 1,
+      "bytes": 149773,
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665"
+    },
+    {
+      "name": "ota/s200_firmware_ota.bin",
+      "type_id": 0,
+      "bytes": 3700100,
+      "sha256": "33f9eb7a47f996b8bcf34ac9df8bc2f7b698a6512cbf370d25b3215ad0dde298"
+    }
+  ]
+}
