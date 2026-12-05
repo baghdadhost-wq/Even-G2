@@ -5,7 +5,7 @@
     {
       "id": "shadow",
       "stage": "H06",
-      "status": "in_progress",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/shadow_reference.py",
         "tests/test_shadow_reference.py"
@@ -13,12 +13,19 @@
       "integration_blocked_by": [
         "actual device handoff status",
         "information space and reset/provisioning evidence"
-      ]
+      ],
+      "evidence": {
+        "commit": "175ba11f4d9106661b9e7611b33d9f645c13fb57",
+        "run": 47528965997,
+        "job": 145701689332,
+        "tests": 3,
+        "scope": "host reference only"
+      }
     },
     {
       "id": "timer",
       "stage": "H07",
-      "status": "in_progress",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/stimer_reference.py",
         "tests/test_stimer_reference.py"
@@ -26,12 +33,19 @@
       "integration_blocked_by": [
         "STIMER offset 0x5c definition",
         "actual clock and IRQ routing"
-      ]
+      ],
+      "evidence": {
+        "commit": "175ba11f4d9106661b9e7611b33d9f645c13fb57",
+        "run": 47528965997,
+        "job": 145701689475,
+        "tests": 3,
+        "scope": "host reference only"
+      }
     },
     {
       "id": "gpio",
       "stage": "H05",
-      "status": "in_progress",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/gpio_input_reference.py",
         "tests/test_gpio_input_reference.py"
@@ -39,8 +53,21 @@
       "integration_blocked_by": [
         "physical pin map and external levels",
         "native shared GPIO integration"
-      ]
+      ],
+      "evidence": {
+        "commit": "175ba11f4d9106661b9e7611b33d9f645c13fb57",
+        "run": 47528965997,
+        "job": 145701689539,
+        "tests": 3,
+        "scope": "host reference only"
+      }
     }
   ],
-  "release_qualified": false
+  "release_qualified": false,
+  "join": {
+    "job": 145701736237,
+    "tests": 67,
+    "conclusion": "success",
+    "qualification": "blocked"
+  }
 }
