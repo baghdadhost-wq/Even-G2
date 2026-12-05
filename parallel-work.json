@@ -420,7 +420,7 @@
     {
       "id": "alias_reference",
       "stage": "H05",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/alias_reference.py",
         "tests/test_alias_reference.py",
@@ -428,42 +428,60 @@
         "guest/alias.c"
       ],
       "integration_blocked_by": [
-        "CI",
         "Physical stepping, aliases, TrustZone and measured CPU clock"
-      ]
+      ],
+      "evidence": {
+        "commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
+        "run": 47536039510,
+        "job": 145723572758,
+        "tests": 3,
+        "scope": "Host alias/security guards only"
+      }
     },
     {
       "id": "memory_errata_reference",
       "stage": "H06",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/memory_errata_reference.py",
         "tests/test_memory_errata_reference.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Exact physical NOR/MRAM geometry, controller timing and reset retention"
-      ]
+      ],
+      "evidence": {
+        "commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
+        "run": 47536039510,
+        "job": 145723572796,
+        "tests": 3,
+        "scope": "ERR014/043/044 conservative guards; no MRAM programming or NOR geometry"
+      }
     },
     {
       "id": "ble_hci_reference",
       "stage": "H10",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/ble_hci_reference.py",
         "tests/test_ble_hci_reference.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Controller readiness, actual HCI and physical radio traffic"
-      ]
+      ],
+      "evidence": {
+        "commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
+        "run": 47536039510,
+        "job": 145723572649,
+        "tests": 3,
+        "scope": "Explicit BLEC mode and HCI ready observations; no SPI traffic or auto-ready"
+      }
     }
   ],
   "release_qualified": false,
   "join": {
-    "run": 47535678077,
-    "job": 145722481421,
-    "tests": 112,
+    "run": 47536039510,
+    "job": 145723662867,
+    "tests": 121,
     "conclusion": "success",
     "qualification": "blocked"
   },
