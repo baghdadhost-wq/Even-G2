@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "source_bundle": {
+    "sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+    "bytes": 4482361,
+    "method": "Reopened user attachment locally, verified full hash and exact boot/main payload hashes, disassembled bounded Thumb slices with LLVM 17; no raw bytes published."
+  },
+  "datasheet": {
+    "url": "https://contentportal.ambiq.com/documents/20123/4530417/Apollo510B-SoC-Datasheet.pdf",
+    "revision": "DS-A510B-1p1p0",
+    "pages": [
+      31,
+      32,
+      36,
+      37,
+      41
+    ],
+    "notes": "Visual table comparison at page 19 shows 510/510B differences; screenshot returned old 1.0.0 footer on p19/40, but pages 31/32/36/37/41 carry 1.1.0 footer; map and IRQ evidence use 1.1.0 tables."
+  },
+  "boot_static": {
+    "first_observed_pc": "0x0042174e",
+    "first_register": "0x400201bc",
+    "literal_pc": "0x004218c8",
+    "used_bits": [
+      4,
+      3
+    ],
+    "interpretation": "INFO0/INFO1 source selection, not evidence of VALID=1. Subsequent static read 0x00421764 of 0x40021008 (literal 0x004218cc) extracts bit 27, documented PWRSTOTP. Not yet observed executing past first stop."
+  },
+  "main_static": {
+    "first_observed_pc": "0x005055fe",
+    "first_register": "0x4000885c",
+    "literal_pc": "0x005056a4",
+    "cache_address": "0x20076c70",
+    "cache_literal_pc": "0x005056a0",
+    "mask": "0x1fff",
+    "interpretation": "If cache word is zero the routine reads unknown offset, copies into DTCM cache, masks low 13 bits, exposes flags. Does not identify actual register or value."
+  },
+  "sdk": {
+    "revision": "5efc0228528a8adce5eae0d226fac85d2551eb3b",
+    "pwrctrl_blob": "ba786c310085c21827963b09c629ad90d0538ecf",
+    "mcuctrl_blob": "6f5f288f18cf98d1e2d0f78227e3bfa040123a73",
+    "stimer_blob": "b4cb113c29d8e234a4d7bcb4a7d18ee6a0860796",
+    "note": "Public Apollo510 SDK lacks 0x5c definition; not silently equated with HALSTATES at 0x58."
+  },
+  "ci": {
+    "commit": "c562e6c3a217968e311ffb7240e418d21ddd642d",
+    "run": 47530641888,
+    "join_job": 145706866077,
+    "tests": 76,
+    "conclusion": "success",
+    "new_jobs": {
+      "compare": 145706816350,
+      "info": 145706816389,
+      "variant": 145706816428
+    }
+  },
+  "scope": "Host reference guards, static binary analysis only; no newly observed stock progression, no physical parity, no boot release."
+}
