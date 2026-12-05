@@ -6,3 +6,6 @@ Run independent source research, isolated reference models and tests concurrentl
 
 ## Persistent resume and cross-stage queue
 Start every session with RESUME.md and work-queue.json; enforce the sole writable repository baghdadhost-wq/Even-G2. All companion repositories are read-only, without exceptions. Run work_queue.py; use independent eligible research/diagnostic tracks across all hardware stages. Record pending CI, reviewed commit/run/job, exact results and next work before ending every session. Preserve prior evidence and reconcile pending jobs on resume; never equate regression success with physical qualification. Cross-stage CI runs per-track regressions in parallel and joins all tests; it does not autonomously implement work.
+
+## Integration priority
+Prioritize guest-visible controller/data-path tests and exact stock boundary reproduction. Integrate only isolated diagnostic boards until physical acceptance; record explicit fixture assumptions and do not use them to bypass stock boot. Host-only test count is not the objective.

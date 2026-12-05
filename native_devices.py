@@ -56,7 +56,7 @@ def check(kind,output,returncode):
 def execute(cmd,name,kind,d):
     # Keep stdin open, matching the prior verified native startup harness.
     # An intentional CpuAbort stops virtual time; do not wait for RunFor to finish.
-    abort_marker={"gpio-unknown":"G2_GPIO_REJECT:","timer-unknown":"G2_TIMER_REJECT offset=","uart-unknown":"G2_UART_REJECT offset=","gpu-unknown":"G2_GPU_REJECT offset="}.get(kind)
+    abort_marker={"gpio-unknown":"G2_GPIO_REJECT:","timer-unknown":"G2_TIMER_REJECT offset=","uart-unknown":"G2_UART_REJECT offset=","gpu-unknown":"G2_GPU_REJECT offset=","mspi-unknown":"G2_MSPI_REJECT offset="}.get(kind)
     r,w=os.pipe()
     try:
         with (d/"console.log").open("wb") as sink:

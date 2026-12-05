@@ -13,7 +13,7 @@
     "host_run": 47538043947,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
-    "foundation_run": 47537659153,
+    "foundation_run": 47538044058,
     "physical_parity": false,
     "stock_full_boot": false,
     "os_unlocked": false,
@@ -23,44 +23,7 @@
       "tracks_passed": 14,
       "scope": "host regressions"
     },
-    "pending_runs": [
-      {
-        "run": 47538043932,
-        "scope": "MPU privilege",
-        "jobs": [
-          {
-            "id": 145729802394,
-            "name": "native-mpu",
-            "status": "in_progress",
-            "conclusion": null
-          }
-        ]
-      },
-      {
-        "run": 47538044038,
-        "scope": "DSI",
-        "jobs": [
-          {
-            "id": 145729802819,
-            "name": "native-gpu",
-            "status": "in_progress",
-            "conclusion": null
-          }
-        ]
-      },
-      {
-        "run": 47538044058,
-        "scope": "foundation",
-        "jobs": [
-          {
-            "id": 145729802677,
-            "name": "native",
-            "status": "in_progress",
-            "conclusion": null
-          }
-        ]
-      }
-    ]
+    "pending_runs": []
   },
   "tracks": [
     {
@@ -70,9 +33,9 @@
         "H05",
         "H06"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Extend native MPU unprivileged access controls; TrustZone unqualified.",
+      "next": "Investigate actual TrustZone attribution and secure reset evidence.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Physical stepping, aliases, TrustZone and measured CPU clock"
@@ -84,27 +47,16 @@
         "test_alias_reference.py"
       ],
       "last_verified": {
-        "commit": "c13ff96656e9eb1724fa185b420dbb18c7e34b93",
-        "run": 47537659236,
-        "job": 145728596284,
-        "scope": "Synthetic native MPU executable versus XN; real MemManage expected"
+        "commit": "23de2b77e3da342f9d89d2dda24d97672a3c220e",
+        "run": 47538043932,
+        "job": 145729802394,
+        "scope": "Native unprivileged thread store permission comparison with four nonoverlapping regions"
       },
       "native_evidence": {
         "commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
         "run": 47536039534,
         "job": 145723572163,
         "scope": "8 guest and 8 host readbacks, zero additional backing and fault status; no TrustZone parity"
-      },
-      "pending": {
-        "files": [
-          "mpu_privilege_probe.py",
-          "guest/mpu_privilege.c"
-        ],
-        "scope": "Native unprivileged thread store permission comparison with four nonoverlapping regions",
-        "workflow": "Native Cortex-M55 MPU privilege diagnostic",
-        "run": 47538043932,
-        "job": 145729802394,
-        "conclusion": null
       }
     },
     {
@@ -129,7 +81,7 @@
       "stages": [
         "H06"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Continue native MSPI/NOR integration and verify actual chip geometry.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -150,6 +102,15 @@
         "job": 145729802733,
         "scope": "Logical NOR command subset; no native MMIO",
         "tests": 3
+      },
+      "pending": {
+        "files": [
+          "hardware/mspi_nor_native.cs",
+          "guest/mspi_nor.c",
+          "mspi_nor_probe.py"
+        ],
+        "scope": "Integrated guest MMIO, PIO, FIFO and candidate NOR backing; explicit service/commit events only",
+        "workflow": "Integrated controller and stock boundary diagnostics"
       }
     },
     {
@@ -276,9 +237,9 @@
       "stages": [
         "H09"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Identify physical panel/controller and qualify source-backed DSI register access without assuming an active link.",
+      "next": "Investigate actual DSI link and physical panel controller.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Panel controller IDs, both eyes, measured timing"
@@ -288,23 +249,10 @@
         "test_dsi_reference.py"
       ],
       "last_verified": {
-        "commit": "307617a0fcf08af4ff98e3bc21b0ee01adfc959f",
-        "run": 47535678077,
-        "job": 145722412657,
-        "tests": 3,
-        "scope": "DSI video count constraints, explicit byte-clock count and polarity mask; no panel config"
-      },
-      "pending": {
-        "files": [
-          "hardware/dsi_config_native.cs",
-          "guest/dsi_config.c",
-          "dsi_config_probe.py"
-        ],
-        "scope": "Native DSI configuration words only; positive readback and four diagnostic rejections, no panel link",
-        "workflow": "Native DSI configuration diagnostic",
+        "commit": "23de2b77e3da342f9d89d2dda24d97672a3c220e",
         "run": 47538044038,
         "job": 145729802819,
-        "conclusion": null
+        "scope": "Native DSI configuration words only; positive readback and four diagnostic rejections, no panel link"
       }
     },
     {
@@ -387,7 +335,7 @@
       "stages": [
         "H12"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Maintain stock identity and first-stop regression; prepare observation comparison without changing base board or firmware.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -396,8 +344,17 @@
       ],
       "regression": [
         "test_stock_stop.py",
-        "test_components.py"
-      ]
+        "test_components.py",
+        "test_stock_boundary_regression.py"
+      ],
+      "pending": {
+        "files": [
+          "stock_boundary_regression.py",
+          "tests/test_stock_boundary_regression.py"
+        ],
+        "scope": "Re-execute exact stock entry diagnostics and require both historical stops; no real reset/boot",
+        "workflow": "Integrated controller and stock boundary diagnostics"
+      }
     },
     {
       "id": "physical-recovery",
@@ -422,5 +379,6 @@
       "status": "blocked",
       "requires": "H13 verified and explicit independent physical acceptance"
     }
-  ]
+  ],
+  "priority": "Prioritize guest-visible integrated controller behavior and reproducible exact-stock boundary evidence over growing isolated host-only test count; do not change production board or invent unknown values."
 }

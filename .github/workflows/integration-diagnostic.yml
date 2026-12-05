@@ -1,0 +1,39 @@
+name: Integrated controller and stock boundary diagnostics
+on:
+  push:
+    paths: ['hardware/mspi_nor_native.cs','guest/mspi_nor.c','mspi_nor_probe.py','stock_boundary_regression.py','tests/test_stock_boundary_regression.py','.github/workflows/integration-diagnostic.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-mspi:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker pull --platform linux/arm64 ghcr.io/hmmhmmhm/blackwall-renode@sha256:4f5f20c390e8c0d2b6336cdb708023cd2110e98ebaed9ae59f995bc057cbc0f8
+      - run: sudo apt-get update && sudo apt-get install -y clang lld llvm
+      - name: Verify pinned candidate source
+        run: |
+          curl --fail --silent --show-error --location --max-time 45 https://raw.githubusercontent.com/hmmhmmhm/blackwall/f8f632ae0a8e6146dfbbe6279b440ac8c82ccefa/tools/renode-mspi1-pio.cs -o "$RUNNER_TEMP/mspi.cs"
+          test "$(git hash-object "$RUNNER_TEMP/mspi.cs")" = a3e3e25f1d853b92efccef5e06393bc4b3e162ab
+      - run: python3 mspi_nor_probe.py
+  stock-boundaries:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          git init "$RUNNER_TEMP/blackwall"
+          git -C "$RUNNER_TEMP/blackwall" remote add origin https://github.com/hmmhmmhm/blackwall.git
+          git -C "$RUNNER_TEMP/blackwall" fetch --depth 1 origin f8f632ae0a8e6146dfbbe6279b440ac8c82ccefa
+          git -C "$RUNNER_TEMP/blackwall" checkout --detach FETCH_HEAD
+      - run: docker pull --platform linux/arm64 ghcr.io/hmmhmmhm/blackwall-renode@sha256:4f5f20c390e8c0d2b6336cdb708023cd2110e98ebaed9ae59f995bc057cbc0f8
+      - run: python3 stock_boundary_regression.py "$RUNNER_TEMP/blackwall"
+  join:
+    needs: [native-mspi, stock-boundaries]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 milestones.py

@@ -685,28 +685,65 @@
     {
       "id": "native_mpu_privilege",
       "stage": "H05",
-      "status": "implementation_pending_ci",
+      "status": "native_diagnostic_verified",
       "files": [
         "mpu_privilege_probe.py",
         "guest/mpu_privilege.c"
       ],
       "integration_blocked_by": [
-        "CI",
         "Physical stepping, aliases, TrustZone and measured CPU clock"
-      ]
+      ],
+      "evidence": {
+        "commit": "23de2b77e3da342f9d89d2dda24d97672a3c220e",
+        "run": 47538043932,
+        "job": 145729802394,
+        "scope": "Native unprivileged thread store permission comparison with four nonoverlapping regions"
+      }
     },
     {
       "id": "native_dsi_config",
       "stage": "H09",
-      "status": "implementation_pending_ci",
+      "status": "native_diagnostic_verified",
       "files": [
         "hardware/dsi_config_native.cs",
         "guest/dsi_config.c",
         "dsi_config_probe.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Panel controller IDs, both eyes, measured timing"
+      ],
+      "evidence": {
+        "commit": "23de2b77e3da342f9d89d2dda24d97672a3c220e",
+        "run": 47538044038,
+        "job": 145729802819,
+        "scope": "Native DSI configuration words only; positive readback and four diagnostic rejections, no panel link"
+      }
+    },
+    {
+      "id": "native_mspi_nor",
+      "stage": "H06",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/mspi_nor_native.cs",
+        "guest/mspi_nor.c",
+        "mspi_nor_probe.py"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Exact physical NOR/MRAM geometry, controller timing and reset retention"
+      ]
+    },
+    {
+      "id": "stock_boundary_regression",
+      "stage": "H12",
+      "status": "implementation_pending_ci",
+      "files": [
+        "stock_boundary_regression.py",
+        "tests/test_stock_boundary_regression.py"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Common board reset-to-runtime, H08-H11 accepted"
       ]
     }
   ],

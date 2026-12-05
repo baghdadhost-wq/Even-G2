@@ -25,3 +25,5 @@ Latest batch: STIMER capture and IOM reference verified; reconcile native GPU de
 Previous GPU descriptor and foundation passed. NOR and memory power reference tests passed. Check outstanding native MPU XN and other jobs in work-queue.json before promotion.
 
 Latest batch: NOR commands, MPU privilege, DSI configuration. See exact per-lane evidence and outstanding runs in work-queue.json. No physical parity or OS work.
+
+Integration priority: check native MSPI/NOR and stock-boundary diagnostic CI, then extend actual guest-visible controller behavior and resolve stock blockers without guesses. See work-queue.json.
