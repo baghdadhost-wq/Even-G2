@@ -1,0 +1,52 @@
+name: Parallel hardware reference lanes
+on:
+  push:
+    paths: ['hardware/shadow_reference.py','hardware/stimer_reference.py','hardware/gpio_input_reference.py','hardware/pincfg_reference.*','hardware/padkey_reference.*','hardware/gpio.py','tests/test_shadow_reference.py','tests/test_stimer_reference.py','tests/test_gpio_input_reference.py','parallel-work.json','.github/workflows/parallel-reference.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reference:
+    name: reference-${{ matrix.lane }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - lane: shadow
+            module: shadow_reference
+            source: mcuctrl
+          - lane: timer
+            module: stimer_reference
+            source: stimer
+          - lane: gpio
+            module: gpio_input_reference
+            source: gpio
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify pinned SDK evidence
+        env:
+          SOURCE: ${{ matrix.source }}
+          MODULE: ${{ matrix.module }}
+        run: |
+          curl --fail --silent --show-error --location --max-time 45 "https://raw.githubusercontent.com/zephyrproject-rtos/hal_ambiq/5efc0228528a8adce5eae0d226fac85d2551eb3b/docs/apollo510/pages/${SOURCE}_regs.html" -o "$RUNNER_TEMP/sdk.html"
+          python3 -m "hardware.$MODULE" "$RUNNER_TEMP/sdk.html"
+      - name: Test independent reference lane
+        env:
+          MODULE: ${{ matrix.module }}
+        run: python3 -m unittest discover -s tests -p "test_${MODULE}.py" -v
+  reference-join:
+    runs-on: ubuntu-latest
+    needs: reference
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 milestones.py
+      - name: Keep production hardware gate closed
+        run: |
+          set +e
+          python3 emulator.py qualify
+          code=$?
+          test "$code" -eq 2
