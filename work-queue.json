@@ -8,9 +8,9 @@
   ],
   "policy": "Parallel isolated work across hardware stages; shared-board integration serialized and acceptance dependencies unchanged. Ready means research/isolated implementation, not release approval.",
   "checkpoint": {
-    "reviewed_commit": "6050739cc8454aedc142f45d8f520aee81d5001d",
-    "host_tests": 127,
-    "host_run": 47536378774,
+    "reviewed_commit": "a110fecc3b62ef234c70410fdef694e668039f15",
+    "host_tests": 133,
+    "host_run": 47536862762,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
     "foundation_run": 47536378622,
@@ -18,12 +18,37 @@
     "stock_full_boot": false,
     "os_unlocked": false,
     "cross_stage": {
-      "run": 47536378577,
-      "join_job": 145724778071,
+      "run": 47536862781,
+      "join_job": 145726235501,
       "tracks_passed": 14,
       "scope": "host regressions"
     },
-    "pending_runs": []
+    "pending_runs": [
+      {
+        "run": 47536862833,
+        "scope": "GPU descriptor",
+        "jobs": [
+          {
+            "id": 145726125628,
+            "name": "native-gpu",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      },
+      {
+        "run": 47536862831,
+        "scope": "foundation",
+        "jobs": [
+          {
+            "id": 145726125583,
+            "name": "native",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      }
+    ]
   },
   "tracks": [
     {
@@ -128,9 +153,9 @@
       "stages": [
         "H07"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Investigate STIMER+0x5c, comparator sampling and synchronization; test explicit-clock candidate, keep unknowns rejected.",
+      "next": "Investigate actual GPIO capture routing and native capture status/IRQ with explicit edges; 0x5c unresolved.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Measured clock/edges, actual timer semantics"
@@ -141,13 +166,12 @@
         "test_stimer_constraints.py",
         "test_stimer_capture_reference.py"
       ],
-      "pending": {
-        "files": [
-          "hardware/stimer_capture_reference.py",
-          "tests/test_stimer_capture_reference.py"
-        ],
-        "scope": "Explicit observed GPIO edges capture supplied counter, status bits, no timing or physical route",
-        "workflow": "Parallel hardware reference lanes"
+      "last_verified": {
+        "commit": "a110fecc3b62ef234c70410fdef694e668039f15",
+        "run": 47536862762,
+        "job": 145726125615,
+        "tests": 3,
+        "scope": "Explicit observed GPIO edges capture supplied counter, status bits, no timing or physical route"
       }
     },
     {
@@ -229,7 +253,9 @@
           "gpu_descriptor_probe.py"
         ],
         "scope": "Synthetic GPU command descriptor storage and negative draw/status accesses; no execution",
-        "workflow": "Native GPU command descriptor diagnostic"
+        "workflow": "Native GPU command descriptor diagnostic",
+        "run": 47536862833,
+        "job": 145726125628
       }
     },
     {
@@ -285,9 +311,9 @@
       "stages": [
         "H10"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Inventory actual component IDs, candidate buses and interrupt routing; implement only source-backed independent reference constraints.",
+      "next": "Identify physical peripheral chips and sensor buses from independent evidence; qualify isolated IOM transactions only for documented behavior.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Actual sensor/touch/audio IDs, pin map and physical traces"
@@ -297,13 +323,12 @@
         "test_output_reference.py",
         "test_iom_command_reference.py"
       ],
-      "pending": {
-        "files": [
-          "hardware/iom_command_reference.py",
-          "tests/test_iom_command_reference.py"
-        ],
-        "scope": "IOM SPI/I2C descriptor offset encoding and observed status; no actual sensor identity or transfer",
-        "workflow": "Parallel hardware reference lanes"
+      "last_verified": {
+        "commit": "a110fecc3b62ef234c70410fdef694e668039f15",
+        "run": 47536862762,
+        "job": 145726125917,
+        "tests": 3,
+        "scope": "IOM SPI/I2C descriptor offset encoding and observed status; no actual sensor identity or transfer"
       }
     },
     {

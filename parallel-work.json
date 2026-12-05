@@ -553,28 +553,40 @@
     {
       "id": "stimer_capture_reference",
       "stage": "H07",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/stimer_capture_reference.py",
         "tests/test_stimer_capture_reference.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Measured clock/edges, actual timer semantics"
-      ]
+      ],
+      "evidence": {
+        "commit": "a110fecc3b62ef234c70410fdef694e668039f15",
+        "run": 47536862762,
+        "job": 145726125615,
+        "tests": 3,
+        "scope": "Explicit observed GPIO edges capture supplied counter, status bits, no timing or physical route"
+      }
     },
     {
       "id": "iom_command_reference",
       "stage": "H10",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/iom_command_reference.py",
         "tests/test_iom_command_reference.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Actual sensor/touch/audio IDs, pin map and physical traces"
-      ]
+      ],
+      "evidence": {
+        "commit": "a110fecc3b62ef234c70410fdef694e668039f15",
+        "run": 47536862762,
+        "job": 145726125917,
+        "tests": 3,
+        "scope": "IOM SPI/I2C descriptor offset encoding and observed status; no actual sensor identity or transfer"
+      }
     },
     {
       "id": "native_gpu_descriptor",
@@ -593,9 +605,9 @@
   ],
   "release_qualified": false,
   "join": {
-    "run": 47536378774,
-    "job": 145724730783,
-    "tests": 127,
+    "run": 47536862762,
+    "job": 145726222039,
+    "tests": 133,
     "conclusion": "success",
     "qualification": "blocked"
   },
