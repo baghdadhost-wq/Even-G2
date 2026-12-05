@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "stock_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+  "code_commit": "4644a596a8c0db60bf5d90c3e6d4cde2905be14e",
+  "stock_ci": {
+    "run": 47528313181,
+    "job": 145699681766,
+    "conclusion": "success",
+    "host_tests": 58,
+    "pincfg_writes": 59,
+    "output_writes": 12,
+    "output_register_slots_verified": 42
+  },
+  "source": {
+    "revision": "5efc0228528a8adce5eae0d226fac85d2551eb3b",
+    "gpio_blob": "47c8d473d36add0ee07a7bbdb1d16b1537f1ef3e",
+    "gpio_hal_header_blob": "9cbc5ea43722c16ede6f577457db5da2c11ddad6",
+    "mcuctrl_blob": "6f5f288f18cf98d1e2d0f78227e3bfa040123a73"
+  },
+  "model": {
+    "scope": "explicit opt-in register subset; seven logical banks, 42 address slots verified; WT/EN status, WTS/WTC conditional on GPIO mode and tristate EN, EN/ENS/ENC storage. Output mode coupling is a reference interpretation, not measured silicon. Direct WT writes, alias reads, alternate/forced outputs and open drain are deliberately rejected. No electrical output, pin bonding, interrupts, or actual reset timing claimed."
+  },
+  "next_boot": {
+    "pc": "0x0042174e",
+    "address": "0x400201bc",
+    "operation": "read",
+    "width_bytes": 4,
+    "name": "MCUCTRL.SHADOWVALID",
+    "source_semantics": "Indicates validity of shadow registers loaded from Flash Information Space; includes OTP readiness, source selection and faults. No actual shadow contents, valid flag or successful OTP initialization assumed."
+  },
+  "main_blocker": {
+    "pc": "0x005055fe",
+    "address": "0x4000885c",
+    "status": "unresolved"
+  },
+  "firmware_boot": false,
+  "physical_parity": false,
+  "installable": false
+}
