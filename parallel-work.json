@@ -295,6 +295,21 @@
         "run": 47532276499,
         "job": 145711908608
       }
+    },
+    {
+      "id": "native_uart",
+      "stage": "H08",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/uart_native.cs",
+        "guest/uart.c",
+        "uart_probe.py"
+      ],
+      "integration_blocked_by": [
+        "native CI result",
+        "actual FIFO configuration, FPC wiring, baud and IRQ behavior",
+        "physical line timing"
+      ]
     }
   ],
   "release_qualified": false,
