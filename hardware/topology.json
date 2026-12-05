@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "physical_link": {
+    "type": "wired_fpc",
+    "status": "manufacturer_documented",
+    "source": "https://www.evenrealities.com/es-ES/blogs/even-insider/how-we-rebuilt-g2-from-the-inside-out",
+    "electrical_bus": null,
+    "baud": null,
+    "protocol": null
+  },
+  "temples": {
+    "status": "independent_research_candidate",
+    "source": "https://github.com/kalanihelekunihi/evenRealities-openCFW/",
+    "left": {
+      "mcu": "Apollo510B"
+    },
+    "right": {
+      "mcu": "Apollo510B"
+    },
+    "physical_ram_per_temple": null,
+    "role_mapping": null
+  },
+  "other_components": {
+    "status": "independent_research_candidate",
+    "ble": "EM9305",
+    "voice": "GX8002",
+    "touch": "PSoC 4000T",
+    "case": "STM32G0"
+  },
+  "fcc": {
+    "id": "2BFKR-G2",
+    "internal_photos": "https://fccid.io/2BFKR-G2/Internal-Photos/Internal-photos-8787893",
+    "status": "reference_not_yet_inspected"
+  },
+  "qualification": "blocked"
+}

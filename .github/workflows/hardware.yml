@@ -29,3 +29,4 @@ jobs:
       - uses: actions/checkout@v5
       - run: docker pull --platform linux/arm64 ghcr.io/hmmhmmhm/blackwall-renode@sha256:4f5f20c390e8c0d2b6336cdb708023cd2110e98ebaed9ae59f995bc057cbc0f8
       - run: python3 emulator.py native-probe
+      - run: python3 dual_probe.py
