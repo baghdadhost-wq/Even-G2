@@ -31,7 +31,10 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         public uint ReadDoubleWord(long offset)
         {
             if(offset < 0 || offset >= Size || (offset & 3) != 0 || !IsKnown((int)(offset / 4)))
+            {
+                Console.WriteLine("G2_GPIO_REJECT: unknown or unsupported input read");
                 throw new CpuAbortException("G2 GPIO unknown or unsupported input read");
+            }
             return values[(int)(offset / 4)];
         }
 
