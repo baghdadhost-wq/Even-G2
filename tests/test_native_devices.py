@@ -22,6 +22,8 @@ class NativeDeviceTests(unittest.TestCase):
             check(kind,f(expected),0)
             for bad in [expected[:-1],expected[:-1]+[1],[0]*len(expected)]:
                 with self.assertRaises(ValueError):check(kind,f(bad),0)
-        check("gpio-unknown","G2 GPIO unknown or unsupported input read\n"+f([0]*5),0)
+        check("gpio-unknown","G2_GPIO_REJECT: unknown or unsupported input read\nThis machine has aborted.\n"+f([0]*5),0)
         with self.assertRaises(ValueError):check("gpio-unknown",f([0]*5),0)
-        with self.assertRaises(ValueError):check("gpio-unknown","G2 GPIO unknown or unsupported input read\n"+f(GPIO_VALUES),0)
+        with self.assertRaises(ValueError):check("gpio-unknown","G2_GPIO_REJECT: unknown or unsupported input read",0)
+        with self.assertRaises(ValueError):check("gpio-unknown","G2_GPIO_REJECT: unknown or unsupported input read\nThis machine has aborted.\nOut of memory.",0)
+        with self.assertRaises(ValueError):check("gpio-unknown","G2_GPIO_REJECT: unknown or unsupported input read\nThis machine has aborted.\n"+f(GPIO_VALUES),0)
