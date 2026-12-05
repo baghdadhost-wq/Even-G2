@@ -56,6 +56,7 @@ def check(kind,output,returncode):
 def execute(cmd,name,kind,d):
     # Keep stdin open, matching the prior verified native startup harness.
     # An intentional CpuAbort stops virtual time; do not wait for RunFor to finish.
+    abort_marker={"gpio-unknown":"G2_GPIO_REJECT:","timer-unknown":"G2_TIMER_REJECT offset="}.get(kind)
     r,w=os.pipe()
     try:
         with (d/"console.log").open("wb") as sink:
@@ -66,12 +67,12 @@ def execute(cmd,name,kind,d):
                 while proc.poll() is None:
                     if time.monotonic()>=deadline:
                         raise TimeoutError("native diagnostic timed out")
-                    if kind=="gpio-unknown":
+                    if abort_marker:
                         out=(d/"console.log").read_text(errors="replace")
-                        if "G2_GPIO_REJECT:" in out and "This machine has aborted." in out:
+                        if abort_marker in out and "This machine has aborted." in out:
                             break
                     time.sleep(0.1)
-                if kind!="gpio-unknown" or proc.poll() is not None:
+                if not abort_marker or proc.poll() is not None:
                     proc.wait(timeout=5)
             finally:
                 if proc.poll() is None:
