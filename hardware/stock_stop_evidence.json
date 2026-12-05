@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "source_bundle_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+  "version": "2.4.0.24",
+  "commit": "0f2dd921785b0c07fdeeb524d0582346dc0d65dc",
+  "run": 47526045447,
+  "job": 145692707098,
+  "host_tests": 46,
+  "scope": "direct individual reset-vector entry on incomplete diagnostic board, not power-on, stock boot or physical qualification",
+  "fixture_clock_hz": 1000000,
+  "fixture_performance_mips": 10,
+  "unchanged_reference_ram_bytes": 3932160,
+  "limitations": [
+    "No Boot ROM or secure reset path; boot and main entry tested independently",
+    "Host page-aligned mapped backing within reference application MRAM; padding contents and write behavior not physically established",
+    "MMIO trap deliberately aborts without supplying a register value; not a simulated real bus fault",
+    "Only first trapped MMIO under this diagnostic; subsequent dependencies not yet observed"
+  ],
+  "first_access": [
+    {
+      "role": "boot",
+      "vector": "0x00432cb3",
+      "pc": "0x0041d1d4",
+      "address": "0x40021000",
+      "operation": "read",
+      "width_bytes": 4,
+      "literal_address": "0x0041d218",
+      "static_instruction": "ldr r1,[r1]",
+      "next_field": {
+        "lsb": 3,
+        "width": 2,
+        "comparison": 2
+      }
+    },
+    {
+      "role": "main",
+      "vector": "0x005fbe3f",
+      "pc": "0x00495e9c",
+      "address": "0x40021000",
+      "operation": "read",
+      "width_bytes": 4,
+      "literal_address": "0x00495ee0",
+      "static_instruction": "ldr r1,[r1]",
+      "next_field": {
+        "lsb": 3,
+        "width": 2,
+        "comparison": 2
+      }
+    }
+  ],
+  "manufacturer": {
+    "datasheet": "https://contentportal.ambiq.com/documents/20123/4530417/Apollo510B-SoC-Datasheet.pdf",
+    "revision": "DS-A510B-1p1p0",
+    "page": 36,
+    "table": 5,
+    "peripheral": "Power Control",
+    "start": "0x40021000",
+    "end": "0x400213ff"
+  },
+  "next": "Obtain exact register definition, reset values, status/transition semantics and clock coupling from matching Apollo510B AmbiqSuite and errata; implement independent candidate and negative tests before repeating stock trace. Never supply a guessed value.",
+  "physical_qualification": false
+}
