@@ -34,6 +34,12 @@
         "run": 47531110568,
         "job": 145708270727,
         "evidence": "hardware/timer_power_evidence.json"
+      },
+      "delayed_compare_diagnostic": {
+        "commit": "d7416c2fadbc1eb788615cc98a9f22edc6e0be6e",
+        "run": 47531453869,
+        "job": 145709342771,
+        "evidence": "hardware/compare_serial_evidence.json"
       }
     },
     {
@@ -63,7 +69,7 @@
     {
       "id": "HW04",
       "status": "blocked",
-      "scope": "GPU, radio, sensors, power, dual temples"
+      "scope": "GPU, radio, sensors, power, dual temples; isolated UART FIFO and BLEC pin reference tests verified, no live transport or physical wiring"
     },
     {
       "id": "HW05",
