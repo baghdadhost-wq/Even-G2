@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "source": {
+    "repo": "zephyrproject-rtos/hal_ambiq",
+    "revision": "5efc0228528a8adce5eae0d226fac85d2551eb3b",
+    "path": "docs/apollo510/pages/gpio_regs.html",
+    "blob": "47c8d473d36add0ee07a7bbdb1d16b1537f1ef3e"
+  },
+  "base": 1073807360,
+  "register_slots": 224,
+  "stride": 4,
+  "documented_mask": 209715199,
+  "default_reset": 3,
+  "reset_exceptions": {
+    "20": 0,
+    "21": 0
+  },
+  "scope": "Apollo510 family SDK register storage only; 224 documented address slots do not imply 224 bonded pins on G2. Reserved-bit writes and locked writes are diagnostic stops, not physical fault or proven silicon behavior. No electrical pin function or IRQ effects.",
+  "physical_parity": false
+}
