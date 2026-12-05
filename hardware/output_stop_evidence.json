@@ -36,5 +36,22 @@
   },
   "firmware_boot": false,
   "physical_parity": false,
-  "installable": false
+  "installable": false,
+  "native_ci": {
+    "commit": "8fc826d82f1094b390f70929338ec1e35f8d6adf",
+    "run": 47528434198,
+    "native_job": 145700060397,
+    "bounds_job": 145700060493,
+    "conclusion": "success",
+    "guest_samples": [
+      2,
+      6,
+      6,
+      4,
+      4,
+      0,
+      0
+    ],
+    "unchanged_foundation_board_sha256": "7d44625ed717d4d41717f94f37071dac4cd0f0258f8cd9b0c4544c8c14b1ec64"
+  }
 }
