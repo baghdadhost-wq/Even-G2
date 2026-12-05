@@ -1,7 +1,7 @@
 name: Stock first unsupported hardware access
 on:
   push:
-    paths: ['stock_stop.py','hardware/first_unsupported.cs','.github/workflows/stock-stop.yml']
+    paths: ['stock_stop.py','hardware/first_unsupported.cs','hardware/pwrctrl_reference.*','tests/test_stock_stop.py','tests/test_pwrctrl_reference.py','.github/workflows/stock-stop.yml']
   workflow_dispatch:
 permissions:
   contents: read
