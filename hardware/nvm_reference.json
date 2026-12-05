@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "source": "https://contentportal.ambiq.com/documents/20123/4530417/Apollo510B-SoC-Datasheet.pdf",
+  "scope": "reference SoC only; silicon and physical device unqualified",
+  "nvm": {
+    "start": 4194304,
+    "end_exclusive": 8388608,
+    "bytes": 4194304,
+    "secure_reserved_end": 4259840,
+    "app_bank_boundary": 6291456,
+    "boot_rom_start": 33554432,
+    "boot_rom_bytes": 131072
+  },
+  "stock_reference": {
+    "version": "2.4.0.24",
+    "source": "G2-Virtual-Lab emulation/pins.json",
+    "boot": {
+      "address": 4259840,
+      "bytes": 149773,
+      "sha256": "ecb91896234392e2b98ec80b1ac3ebf4aa27726d3cbed10927edf0b44d83d665",
+      "sp": 537393920,
+      "reset": 4402355
+    },
+    "main": {
+      "address": 4423680,
+      "bytes": 3700068,
+      "sha256": "df8cfddf3bd29a8351129a8364a8e0dafb347ffc7bfcbca5b52fdd973a7cce4a",
+      "sp": 537393920,
+      "reset": 6274623
+    }
+  },
+  "reset": {
+    "levels": [
+      "SYSRESETn",
+      "POR",
+      "POI",
+      "POA"
+    ],
+    "cpu_clock_por_hz": 96000000,
+    "implemented": false
+  },
+  "unknown": [
+    "boot_rom_content",
+    "secure_loader_content",
+    "MRAM programming and timing",
+    "erase/retention",
+    "actual reset state",
+    "TrustZone configuration"
+  ],
+  "qualification": "blocked"
+}
