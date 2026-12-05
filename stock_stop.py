@@ -29,6 +29,27 @@ def board():
 def classify(log,role):
     match=PATTERN.search(log)
     if not match:
+        # Allowlisted diagnostic categories, never publish the raw firmware trace.
+        reasons=[]
+        for key,pattern in {
+            "compile":r"Could not compile|error CS[0-9]+",
+            "platform":r"Error E[0-9]+|There was an error executing|Could not find|Could not create",
+            "alignment":r"align|page size|multiple of",
+            "loaded":r"Loading block",
+            "cpu_start":r"Setting initial values:",
+            "aborted":r"This machine has aborted",
+            "unmapped":UNMAPPED.pattern,
+            "fault":r"HardFault|UsageFault|BusFault|SecureFault",
+        }.items():
+            if re.search(pattern,log,re.I):reasons.append(key)
+        # Compiler errors are public diagnostic-source failures, not guest data.
+        cs_errors=sorted(set(re.findall(r"error (CS\d+)",log)))
+        # Setup error before a firmware load may contain only our own board/source.
+        if "loaded" not in reasons:
+            for line in log.splitlines():
+                if re.search(r"error CS\d+|Error E\d+|There was an error executing|Could not compile|must be.*align|multiple of",line,re.I):
+                    print(json.dumps({"setup_diagnostic":line[:350]}),flush=True)
+        print(json.dumps({"role":role,"diagnostic_categories":reasons,"compiler_codes":cs_errors}),flush=True)
         raise ValueError("no verified first unsupported MMIO")
     if UNMAPPED.search(log[:match.start()]) or "There was an error executing" in log or "Could not compile" in log:
         raise ValueError("earlier unmodeled access or setup error")
@@ -97,7 +118,7 @@ def run(upstream,bundle=None):
             try: print(json.dumps(execute(d,role)),flush=True)
             except Exception as exc:
                 # No raw private trace or vendor bytes in Actions.
-                print(json.dumps({"role":role,"status":"inconclusive","error_type":type(exc).__name__,"firmware_boot":False}),flush=True)
+                print(json.dumps({"role":role,"status":"inconclusive","error_type":type(exc).__name__,"reason":str(exc) if isinstance(exc,ValueError) else "execution or setup failure","firmware_boot":False}),flush=True)
                 failed=True
     return 1 if failed else 0
 
