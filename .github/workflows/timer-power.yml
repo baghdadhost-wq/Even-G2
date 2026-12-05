@@ -1,7 +1,7 @@
 name: Native timer and power observation
 on:
   push:
-    paths: ['hardware/stimer_delayed.cs','guest/timer_compare.c','timer_compare_probe.py','hardware/stimer_native.cs','guest/timer.c','timer_probe.py','hardware/stimer_constraints.py','hardware/power_observation.py','tests/test_stimer_constraints.py','tests/test_power_observation.py','.github/workflows/timer-power.yml']
+    paths: ['timer_negative_probe.py','native_devices.py','hardware/stimer_delayed.cs','guest/timer_compare.c','timer_compare_probe.py','hardware/stimer_native.cs','guest/timer.c','timer_probe.py','hardware/stimer_constraints.py','hardware/power_observation.py','tests/test_stimer_constraints.py','tests/test_power_observation.py','.github/workflows/timer-power.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +22,7 @@ jobs:
       - run: docker pull --platform linux/arm64 ghcr.io/hmmhmmhm/blackwall-renode@sha256:4f5f20c390e8c0d2b6336cdb708023cd2110e98ebaed9ae59f995bc057cbc0f8
       - run: sudo apt-get update && sudo apt-get install -y clang lld llvm
       - run: python3 timer_compare_probe.py
+      - run: python3 timer_negative_probe.py
   constraints-power:
     runs-on: ubuntu-latest
     strategy:
