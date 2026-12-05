@@ -1,0 +1,21 @@
+name: Stock first unsupported hardware access
+on:
+  push:
+    paths: ['stock_stop.py','hardware/first_unsupported.cs','.github/workflows/stock-stop.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  first-stop:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          git init "$RUNNER_TEMP/blackwall"
+          git -C "$RUNNER_TEMP/blackwall" remote add origin https://github.com/hmmhmmhm/blackwall.git
+          git -C "$RUNNER_TEMP/blackwall" fetch --depth 1 origin f8f632ae0a8e6146dfbbe6279b440ac8c82ccefa
+          git -C "$RUNNER_TEMP/blackwall" checkout --detach FETCH_HEAD
+      - run: docker pull --platform linux/arm64 ghcr.io/hmmhmmhm/blackwall-renode@sha256:4f5f20c390e8c0d2b6336cdb708023cd2110e98ebaed9ae59f995bc057cbc0f8
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 stock_stop.py "$RUNNER_TEMP/blackwall"
