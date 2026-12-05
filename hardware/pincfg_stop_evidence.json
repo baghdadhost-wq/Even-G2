@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "code_commit": "bea298024ed9db939d4739aa692365da59427eb6",
+  "stock_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+  "input": "Public vendor bundle matching the previously verified user attachment; no private upload to CI",
+  "ci": {
+    "stock_run": 47527772278,
+    "stock_job": 145698041279,
+    "host_tests": 55,
+    "conclusion": "success",
+    "foundation_run": 47527772152,
+    "foundation_jobs": [
+      145698040853,
+      145698041055
+    ],
+    "foundation_conclusion": "success"
+  },
+  "sdk": {
+    "revision": "5efc0228528a8adce5eae0d226fac85d2551eb3b",
+    "gpio_blob": "47c8d473d36add0ee07a7bbdb1d16b1537f1ef3e",
+    "gpio_hal_blob": "6cd2b65fe67f26ba14df0a7ee4ec56100c46a6ba",
+    "stimer_blob": "b4cb113c29d8e234a4d7bcb4a7d18ee6a0860796"
+  },
+  "pincfg": {
+    "register_slots": 224,
+    "reset_default": 3,
+    "reset_exceptions": [
+      20,
+      21
+    ],
+    "documented_mask": "0x0c7fffff",
+    "accepted_writes": 6,
+    "scope": "opt-in register storage only; no mux, electrical, output-enable, IRQ, or pin bonding claim; locked and reserved-bit writes stop diagnostic"
+  },
+  "next_boot": {
+    "pc": "0x0041d9d8",
+    "address": "0x40010458",
+    "operation": "write",
+    "width_bytes": 4,
+    "register": "WTC0",
+    "source_semantics": "Write-one clear corresponding enabled output in WT; zero has no effect; read status through WT. Must model output enable and latch, not unconditional write acceptance."
+  },
+  "main_blocker": {
+    "pc": "0x005055fe",
+    "address": "0x4000885c",
+    "operation": "read",
+    "width_bytes": 4,
+    "scope": "Absent in public pinned Apollo510 SDK register index; vendor lists AmbiqSuite 5.2.0 (2026-11-13) but download requires profile/login and license acceptance; not inspected."
+  },
+  "strict_baseline_unchanged": true,
+  "physical_parity": false,
+  "firmware_boot": false,
+  "installable": false
+}
