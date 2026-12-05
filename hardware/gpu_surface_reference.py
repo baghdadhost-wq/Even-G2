@@ -50,7 +50,7 @@ def verify_sdk(path):
         if end<0:raise ValueError("section boundary")
         section=re.sub(r"\s+"," ",re.sub(r"<[^>]*>"," ",s[start:end]))
         if f"0x{0x40090000+offset:08X}" not in section.upper().replace("0X","0x"):raise ValueError("address mismatch "+name)
-        fields={"BASE":(f"31:0 {(\"Base\",\"Base\",\"Drawing\",\"Image\")[offset//16]} RW","word aligned"),"STRIDE":("31:24 IMGFMT RW","23:16 IMGMODE RW","15:0 IMGSTRD RW","stride (signed)","RGBX8888 = 0x0","RGBA8888 = 0x1","XRGB8888 = 0x2","ARGB8888 = 0x3","RGBA565 = 0x4","RGBA5551 = 0x5","L8 = 0x9","POINTSAMPLE = 0x0","BILINEARFILTERING = 0x1"),"RES":("31:16 RESY RW","15:0 RESX RW")}
+        fields={"BASE":("31:0 "+("Base","Base","Drawing","Image")[offset//16]+" RW","word aligned"),"STRIDE":("31:24 IMGFMT RW","23:16 IMGMODE RW","15:0 IMGSTRD RW","stride (signed)","RGBX8888 = 0x0","RGBA8888 = 0x1","XRGB8888 = 0x2","ARGB8888 = 0x3","RGBA565 = 0x4","RGBA5551 = 0x5","L8 = 0x9","POINTSAMPLE = 0x0","BILINEARFILTERING = 0x1"),"RES":("31:16 RESY RW","15:0 RESX RW")}
         for suffix,terms in fields.items():
             if name.endswith(suffix) and any(term.lower() not in section.lower() for term in terms):raise ValueError("field mismatch "+name)
     return True
