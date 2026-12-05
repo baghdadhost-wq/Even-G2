@@ -13,6 +13,7 @@ from emulator import ROOT,PINS,render_probe_board
 from hardware import acquire_stock,nvm
 from hardware.components import inventory
 from native_devices import words
+from hardware.pwrctrl_reference import reset_word
 
 PATTERN=re.compile(r"G2_FIRST_UNSUPPORTED pc=([0-9a-fA-F]+) address=([0-9a-fA-F]+) operation=(read|write) width=([124])")
 UNMAPPED=re.compile(r"non existing peripheral|unmapped|unhandled (?:read|write)",re.I)
@@ -34,7 +35,7 @@ def board():
         images+=f"{role}image: Memory.MappedMemory @ sysbus {spec['address']:#x}\n    size: {aligned:#x}\n"
     return s.replace(marker,images)+"\nunsupported: Miscellaneous.G2FirstUnsupported @ sysbus 0x40000000\n"
 
-def classify(log,role):
+def classify(log,role,reference_reset=False):
     match=PATTERN.search(log)
     if not match:
         # Allowlisted diagnostic categories, never publish the raw firmware trace.
@@ -76,9 +77,14 @@ def classify(log,role):
     pc,address,width=int(pc,16),int(address,16),int(width)
     if not 0x410000<=pc<0x800000 or not 0x40000000<=address<0x50000000:
         raise ValueError("unexpected boundary")
-    return {"role":role,"status":"stopped_at_unsupported_mmio","pc":f"0x{pc:08x}","address":f"0x{address:08x}","operation":op,"width_bytes":width,"firmware_boot":False,"physical_parity":False}
+    snapshots=re.findall(r"G2_REFERENCE_RESET_READ address=40021000 value=([0-9A-Fa-f]{8})",log[:match.start()])
+    if reference_reset and snapshots!=[f"{reset_word():08X}"]:
+        raise ValueError("missing exact one-read reset snapshot")
+    if not reference_reset and snapshots:
+        raise ValueError("baseline unexpectedly enabled reset snapshot")
+    return {"role":role,"reference_reset_snapshot":reference_reset,"status":"stopped_at_unsupported_mmio","pc":f"0x{pc:08x}","address":f"0x{address:08x}","operation":op,"width_bytes":width,"firmware_boot":False,"physical_parity":False}
 
-def execute(d,role):
+def execute(d,role,reference_reset=False):
     p=PINS["renode"]
     name="g2-stock-stop-"+uuid.uuid4().hex
     cmd=["docker","run","-i","--name",name,"--rm","--pull","never","--platform",p["platform"],
@@ -102,12 +108,12 @@ def execute(d,role):
                     try:proc.wait(timeout=5)
                     except subprocess.TimeoutExpired:proc.kill();proc.wait()
         log=(d/"private.log").read_text(errors="replace")
-        return classify(log,role)
+        return classify(log,role,reference_reset)
     finally:
         if r is not None:os.close(r)
         os.close(w)
 
-def run(upstream,bundle=None):
+def run(upstream,bundle=None,reference_reset=False):
     data=Path(bundle).read_bytes() if bundle else acquire_stock.download()
     if len(data)!=acquire_stock.SIZE or hashlib.sha256(data).hexdigest()!=acquire_stock.SHA:
         raise ValueError("wrong stock bundle")
@@ -129,10 +135,11 @@ def run(upstream,bundle=None):
             (d/"stop.cs").write_bytes((ROOT/"hardware/first_unsupported.cs").read_bytes())
             (d/"board.repl").write_text(board())
             lines=['include @/work/stop.cs','mach create "g2-stock-entry-diagnostic"','machine LoadPlatformDescription @/work/board.repl',
+                   *(['sysbus.unsupported EnableReferenceResetSnapshot'] if reference_reset else []),
                    'sysbus LoadBinary @/work/boot.bin 0x410000','sysbus LoadBinary @/work/main.bin 0x438000',
                    f"cpu VectorTableOffset {pins[role]['address']:#x}",'emulation RunFor "1"','cpu PC','sysbus ReadDoubleWord 0xe000ed28','sysbus ReadDoubleWord 0xe000ed2c','quit','']
             (d/"probe.resc").write_text("\n".join(lines))
-            try: print(json.dumps(execute(d,role)),flush=True)
+            try: print(json.dumps(execute(d,role,reference_reset)),flush=True)
             except Exception as exc:
                 # No raw private trace or vendor bytes in Actions.
                 print(json.dumps({"role":role,"status":"inconclusive","error_type":type(exc).__name__,"reason":str(exc) if isinstance(exc,ValueError) else "execution or setup failure","firmware_boot":False}),flush=True)
@@ -140,9 +147,9 @@ def run(upstream,bundle=None):
     return 1 if failed else 0
 
 if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("blackwall");ap.add_argument("--bundle")
+    ap=argparse.ArgumentParser();ap.add_argument("blackwall");ap.add_argument("--bundle");ap.add_argument("--reference-reset-read",action="store_true")
     args=ap.parse_args()
-    try: raise SystemExit(run(args.blackwall,args.bundle))
+    try: raise SystemExit(run(args.blackwall,args.bundle,args.reference_reset_read))
     except Exception as e:
         print(json.dumps({"status":"setup_failed","error_type":type(e).__name__,"firmware_boot":False}))
         raise SystemExit(1)
