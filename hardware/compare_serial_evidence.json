@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "date": "2026-12-05",
+  "compare": {
+    "commit": "d7416c2fadbc1eb788615cc98a9f22edc6e0be6e",
+    "run": 47531453869,
+    "job": 145709342771,
+    "conclusion": "success",
+    "samples": [
+      259,
+      0,
+      0,
+      4660,
+      0,
+      0,
+      0,
+      0,
+      259,
+      0,
+      0,
+      4660,
+      3,
+      0,
+      257,
+      6,
+      259,
+      0,
+      0,
+      4660,
+      6,
+      0,
+      257,
+      6,
+      259,
+      1,
+      0,
+      4660,
+      7,
+      0,
+      257,
+      6,
+      0,
+      0
+    ],
+    "scope": "Single-shot channel0, stable source, explicit edges, delta=4; candidate samples counter at application after 2 edges, not measured silicon; readback after >=3 edges, IRQ32 delivered at edge7 not edge6; no STCFG transition, no recurring compare or native reset retention."
+  },
+  "serial": {
+    "commit": "c10af9afdd91314049ff44df7bd8e1e6fe305be1",
+    "run": 47531637670,
+    "uart_job": 145709919138,
+    "blec_job": 145709919139,
+    "join_job": 145709984072,
+    "tests": 88,
+    "source": {
+      "url": "https://contentportal.ambiq.com/documents/20123/4530417/Apollo510B-SoC-Datasheet.pdf",
+      "revision": "DS-A510B-1p1p0",
+      "pages": [
+        87,
+        92,
+        127
+      ]
+    },
+    "uart": "Four UART instances, 32x8 transmit and 32x12 receive storage; isolated bounded host queues only. Physical overrun/underrun, timing, flow control and FPC routing not modeled.",
+    "blec": "GPIO15 and GPIO136 internal reserved; GPIO93 BLE_ENABLE. Low means not operational, high requests initialization only. No automatic ready, transport or physical pin assumptions."
+  },
+  "physical_parity": false,
+  "stock_firmware_progress": false,
+  "firmware_boot": false,
+  "installable": false
+}
