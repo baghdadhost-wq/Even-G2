@@ -6,7 +6,6 @@ import re
 ADDRESS=0x400201bc
 SDK_BLOB="6f5f288f18cf98d1e2d0f78227e3bfa040123a73"
 RESET_REFERENCE=2
-KNOWN_MASK=0x1fdb
 class UnknownShadow(ValueError): pass
 @dataclass(frozen=True)
 class ShadowStatus:
