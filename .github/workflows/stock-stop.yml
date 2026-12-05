@@ -19,3 +19,8 @@ jobs:
       - run: docker pull --platform linux/arm64 ghcr.io/hmmhmmhm/blackwall-renode@sha256:4f5f20c390e8c0d2b6336cdb708023cd2110e98ebaed9ae59f995bc057cbc0f8
       - run: python3 -m unittest discover -s tests -v
       - run: python3 stock_stop.py "$RUNNER_TEMP/blackwall"
+      - name: Check pinned SDK register documentation
+        run: |
+          curl --fail --silent --show-error --location --max-time 45 https://raw.githubusercontent.com/zephyrproject-rtos/hal_ambiq/5efc0228528a8adce5eae0d226fac85d2551eb3b/docs/apollo510/pages/pwrctrl_regs.html -o "$RUNNER_TEMP/pwrctrl_regs.html"
+          python3 -m hardware.pwrctrl_reference "$RUNNER_TEMP/pwrctrl_regs.html"
+      - run: python3 stock_stop.py "$RUNNER_TEMP/blackwall" --reference-reset-read
