@@ -344,31 +344,36 @@
     {
       "id": "native_gpu_surfaces",
       "stage": "H09",
-      "status": "implementation_pending_ci",
+      "status": "native_diagnostic_verified",
       "files": [
         "hardware/gpu_surfaces_native.cs",
         "guest/gpu_surfaces.c",
         "gpu_probe.py"
       ],
       "integration_blocked_by": [
-        "native CI",
         "GPU command execution, DMA, panel and timing evidence"
-      ]
+      ],
+      "evidence": {
+        "commit": "67d23fd208632c95c7468af309a3abac35969239",
+        "run": 47533818214,
+        "job": 145716682470,
+        "scope": "12 explicitly written register words, negative stride storage, CFSR/HFSR zero; three diagnostic aborts (status, unwritten, misaligned base); no rendering or physical parity"
+      }
     }
   ],
   "release_qualified": false,
   "join": {
-    "run": 47533677960,
-    "job": 145716322524,
+    "run": 47533818706,
+    "job": 145716760993,
     "tests": 98,
     "conclusion": "success",
     "qualification": "blocked"
   },
   "foundation": {
-    "run": 47528965959,
+    "run": 47533818196,
     "jobs": [
-      145701689204,
-      145701689335
+      145716682286,
+      145716682538
     ],
     "conclusion": "success"
   },

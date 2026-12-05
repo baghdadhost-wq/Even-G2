@@ -1,0 +1,41 @@
+name: Cross-stage parallel hardware regressions
+on:
+  push:
+    paths: ['work-queue.json','work_queue.py','tests/**','hardware/**','milestones.json','.github/workflows/cross-stage.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s tests -p test_work_queue.py -v
+      - run: python3 work_queue.py
+      - id: plan
+        run: echo "matrix=$(python3 work_queue.py --matrix)" >> "$GITHUB_OUTPUT"
+  lane:
+    needs: plan
+    name: cross-stage-${{ matrix.track }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v5
+      - env:
+          TESTS: ${{ matrix.tests }}
+        run: |
+          set -e
+          for test in $TESTS; do python3 -m unittest discover -s tests -p "$test" -v; done
+  join:
+    needs: lane
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 milestones.py
+      - run: python3 work_queue.py

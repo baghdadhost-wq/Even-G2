@@ -3,3 +3,6 @@ Read hardware/contract.json, PLAN.md, HANDOFF.md and task-state.json. Implement 
 
 ## Parallel execution
 Run independent source research, isolated reference models and tests concurrently wherever their actual dependencies permit. Read `parallel-work.json` and preserve scoped evidence. Do not mark production milestones complete, alter shared hardware, or integrate unqualified behavior ahead of `milestones.json` acceptance gates. Use separate CI jobs with fail-fast disabled and a joint regression after completion; serialize conflicting writes and shared-board integration. Continue other eligible lanes when one is blocked.
+
+## Persistent resume and cross-stage queue
+Start every session with RESUME.md and work-queue.json; enforce the sole writable repository baghdadhost-wq/Even-G2. All companion repositories are read-only, without exceptions. Run work_queue.py; use independent eligible research/diagnostic tracks across all hardware stages. Record pending CI, reviewed commit/run/job, exact results and next work before ending every session. Preserve prior evidence and reconcile pending jobs on resume; never equate regression success with physical qualification. Cross-stage CI runs per-track regressions in parallel and joins all tests; it does not autonomously implement work.

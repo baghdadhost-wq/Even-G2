@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "write_repository": "baghdadhost-wq/Even-G2",
+  "read_only_repositories": [
+    "baghdadhost-wq/Faceclaw-Extended",
+    "baghdadhost-wq/G2-Virtual-Lab",
+    "baghdadhost-wq/G2-Development-Hub"
+  ],
+  "policy": "Parallel isolated work across hardware stages; shared-board integration serialized and acceptance dependencies unchanged. Ready means research/isolated implementation, not release approval.",
+  "checkpoint": {
+    "reviewed_commit": "67d23fd208632c95c7468af309a3abac35969239",
+    "host_tests": 98,
+    "host_run": 47533818706,
+    "native_gpu_run": 47533818214,
+    "native_uart_run": 47533819228,
+    "foundation_run": 47533818196,
+    "physical_parity": false,
+    "stock_full_boot": false,
+    "os_unlocked": false
+  },
+  "tracks": [
+    {
+      "id": "cpu-memory",
+      "stages": [
+        "H01",
+        "H05",
+        "H06"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Review companion alias/MPU diagnostics and exact Apollo510B alias/security map; implement isolated positive/negative probe without additional backing.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Physical stepping, aliases, TrustZone and measured CPU clock"
+      ],
+      "regression": [
+        "test_emulator.py",
+        "test_dual.py",
+        "test_native_devices.py"
+      ]
+    },
+    {
+      "id": "silicon-wiring",
+      "stages": [
+        "H05"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Reconcile FCC evidence, board roles, pin routing and part IDs; record sources and confidence, distinguish sample from user's revision.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Device-specific photographs or board observations, actual pin wiring"
+      ],
+      "regression": [
+        "test_variant_reference.py",
+        "test_gpio_input_reference.py"
+      ]
+    },
+    {
+      "id": "storage",
+      "stages": [
+        "H06"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Read G2-Virtual-Lab NOR/MRAM/MSPI evidence and pinned upstream code; reproduce isolated reference with explicit supplied geometry, no assumed installed capacity.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Exact physical NOR/MRAM geometry, controller timing and reset retention"
+      ],
+      "regression": [
+        "test_nvm.py",
+        "test_components.py"
+      ]
+    },
+    {
+      "id": "boot-reset",
+      "stages": [
+        "H06",
+        "H12"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Research reset/ROM and SHADOWVALID/OTP handoff; extend observation contracts and strict stock-stop tests only when independently supported.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Real reset handoff and private authorized device evidence; no fake OTP"
+      ],
+      "regression": [
+        "test_reset_reference.py",
+        "test_shadow_reference.py",
+        "test_info_reference.py",
+        "test_stock_stop.py",
+        "test_pwrctrl_reference.py"
+      ]
+    },
+    {
+      "id": "timers-irq",
+      "stages": [
+        "H07"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Investigate STIMER+0x5c, comparator sampling and synchronization; test explicit-clock candidate, keep unknowns rejected.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Measured clock/edges, actual timer semantics"
+      ],
+      "regression": [
+        "test_stimer_reference.py",
+        "test_stimer_compare_reference.py",
+        "test_stimer_constraints.py"
+      ]
+    },
+    {
+      "id": "dma-buses",
+      "stages": [
+        "H07"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Inventory documented DMA, IOM and MSPI register contracts; build bounded isolated access tests, no inferred completion.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Actual controller behavior and DMA/bus timing"
+      ],
+      "regression": [
+        "test_variant_reference.py"
+      ]
+    },
+    {
+      "id": "fpc-uart",
+      "stages": [
+        "H08"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Research FPC transport and UART configuration from pinned sources; add isolated native tests only for confirmed register behavior.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Actual both-temple routing, baud, IRQ, link/error traces"
+      ],
+      "regression": [
+        "test_uart_fifo_reference.py",
+        "test_uart_mmio_reference.py"
+      ]
+    },
+    {
+      "id": "gpu",
+      "stages": [
+        "H09"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Research command list and rasterizer semantics, implement bounded command descriptor validation without auto-completion; next native test only after evidence.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "GPU bus, execution, reset and timing"
+      ],
+      "regression": [
+        "test_gpu_surface_reference.py"
+      ]
+    },
+    {
+      "id": "display",
+      "stages": [
+        "H09"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Research display controller/DSI/panel interface and fetch constraints; keep optical and SDK dimensions distinct.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Panel controller IDs, both eyes, measured timing"
+      ],
+      "regression": [
+        "test_display_reference.py"
+      ]
+    },
+    {
+      "id": "ble",
+      "stages": [
+        "H10"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Identify supported BLEC/HCI registers and transport from authoritative sources; isolate explicit observations and error paths.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Controller readiness, actual HCI and physical radio traffic"
+      ],
+      "regression": [
+        "test_blec_pin_reference.py"
+      ]
+    },
+    {
+      "id": "sensors-touch-audio",
+      "stages": [
+        "H10"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Inventory actual component IDs, candidate buses and interrupt routing; implement only source-backed independent reference constraints.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Actual sensor/touch/audio IDs, pin map and physical traces"
+      ],
+      "regression": [
+        "test_gpio_input_reference.py",
+        "test_output_reference.py"
+      ]
+    },
+    {
+      "id": "power-battery",
+      "stages": [
+        "H11"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Research power domains, charging and battery observations; isolate known transition guards and retain unknown states.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Measured supply, wake, current, thermal and battery behavior"
+      ],
+      "regression": [
+        "test_power_observation.py",
+        "test_reset_reference.py",
+        "test_pwrctrl_reference.py"
+      ]
+    },
+    {
+      "id": "stock-boot",
+      "stages": [
+        "H12"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Maintain stock identity and first-stop regression; prepare observation comparison without changing base board or firmware.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Common board reset-to-runtime, H08-H11 accepted"
+      ],
+      "regression": [
+        "test_stock_stop.py",
+        "test_components.py"
+      ]
+    },
+    {
+      "id": "physical-recovery",
+      "stages": [
+        "H13"
+      ],
+      "status": "ready",
+      "kind": "isolated_research",
+      "next": "Prepare physical comparison checklist and trace schema; use only synthetic recovery experiments until exact hardware evidence is available.",
+      "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
+      "integration_blocked_by": [
+        "Real device traces, safe authorized recovery, H12 accepted"
+      ],
+      "regression": [
+        "test_milestones.py"
+      ]
+    }
+  ],
+  "locked": [
+    {
+      "id": "replacement-os",
+      "status": "blocked",
+      "requires": "H13 verified and explicit independent physical acceptance"
+    }
+  ]
+}
