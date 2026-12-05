@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "phase": 1,
+  "tasks": [
+    {
+      "id": "HW01",
+      "status": "implemented",
+      "scope": "reference memory and native probe; CI pending"
+    },
+    {
+      "id": "HW02",
+      "status": "ready",
+      "scope": "pin and compare previous board declarations and real silicon evidence"
+    },
+    {
+      "id": "HW03",
+      "status": "blocked",
+      "scope": "boot/NVM/interrupt/clock"
+    },
+    {
+      "id": "HW04",
+      "status": "blocked",
+      "scope": "GPU, radio, sensors, power, dual temples"
+    },
+    {
+      "id": "HW05",
+      "status": "blocked",
+      "scope": "stock boot and measured physical parity"
+    },
+    {
+      "id": "HW06",
+      "status": "blocked",
+      "scope": "same board other firmware and recovery"
+    },
+    {
+      "id": "OS01",
+      "status": "blocked",
+      "scope": "modified OS"
+    }
+  ]
+}

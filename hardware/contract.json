@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "board": "even-g2-candidate",
+  "soc": {
+    "family": "Apollo510/510B",
+    "architecture": "Cortex-M55",
+    "status": "reference_only",
+    "installed_variant": null,
+    "clock_hz": null,
+    "source": "https://ambiq.com/product/apollo510b/"
+  },
+  "memory": {
+    "status": "reference_only",
+    "source": "https://contentportal.ambiq.com/documents/20123/4530417/Apollo510B-SoC-Datasheet.pdf",
+    "regions": [
+      {
+        "name": "itcm",
+        "start": 0,
+        "bytes": 262144
+      },
+      {
+        "name": "dtcm",
+        "start": 536870912,
+        "bytes": 524288
+      },
+      {
+        "name": "sysram",
+        "start": 537395200,
+        "bytes": 3145728
+      }
+    ],
+    "installed_bytes": null,
+    "aliases": null,
+    "nvm_behavior": null,
+    "external_capacity": null
+  },
+  "display": {
+    "optical": [
+      640,
+      350
+    ],
+    "sdk_canvas": [
+      576,
+      288
+    ],
+    "eyes": 2,
+    "controller": null,
+    "source": "https://support.evenrealities.com/hc/en-us/articles/13499229138959-Specifications",
+    "sdk_source": "https://hub.evenrealities.com/docs/guides/display"
+  },
+  "radio": {
+    "advertised": "BLE 5.4",
+    "controller": null,
+    "link": null
+  },
+  "unknown": [
+    "silicon_revision",
+    "temple_topology",
+    "clock_tree",
+    "boot_rom",
+    "nvm_controller",
+    "external_storage",
+    "trustzone",
+    "gpio_irq",
+    "gpu",
+    "panel_bus",
+    "radio",
+    "inter_temple",
+    "sensors",
+    "touch",
+    "audio",
+    "power",
+    "reset",
+    "recovery",
+    "physical_comparison"
+  ],
+  "qualification": "blocked"
+}

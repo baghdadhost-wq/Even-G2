@@ -1,0 +1,24 @@
+name: Hardware foundation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  bounds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 -m unittest discover -s tests -v
+      - run: python3 emulator.py inventory
+      - name: Require honest qualification blocker
+        run: |
+          set +e
+          python3 emulator.py qualify
+          code=$?
+          test "$code" -eq 2
+  native:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker pull --platform linux/arm64 ghcr.io/hmmhmmhm/blackwall-renode@sha256:4f5f20c390e8c0d2b6336cdb708023cd2110e98ebaed9ae59f995bc057cbc0f8
+      - run: python3 emulator.py native-probe

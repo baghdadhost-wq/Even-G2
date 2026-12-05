@@ -1,0 +1,16 @@
+{
+  "lab": "4c957edbd2782ad79af5bedac5448bd57e58f9aa",
+  "blackwall": {
+    "repository": "https://github.com/hmmhmmhm/blackwall.git",
+    "revision": "f8f632ae0a8e6146dfbbe6279b440ac8c82ccefa",
+    "boards": {
+      "stock24": "394476165341baccf02f896eaee9720ba4af722f",
+      "faceclaw38": "a2b2e70cd689c1a2759f2ac0857667d719bafd4e"
+    }
+  },
+  "renode": {
+    "image": "ghcr.io/hmmhmmhm/blackwall-renode@sha256:4f5f20c390e8c0d2b6336cdb708023cd2110e98ebaed9ae59f995bc057cbc0f8",
+    "id": "sha256:e840c2b9a83dbf9be060047839aaaf6d434e7d4c52635191319afc14f4217649",
+    "platform": "linux/arm64"
+  }
+}
