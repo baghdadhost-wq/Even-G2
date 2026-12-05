@@ -1,7 +1,7 @@
 name: Parallel hardware reference lanes
 on:
   push:
-    paths: ['hardware/gpu_surface_reference.py','tests/test_gpu_surface_reference.py','hardware/uart_mmio_reference.py','hardware/display_reference.py','tests/test_uart_mmio_reference.py','tests/test_display_reference.py','hardware/uart_fifo_reference.py','hardware/blec_pin_reference.py','tests/test_uart_fifo_reference.py','tests/test_blec_pin_reference.py','hardware/shadow_reference.py','hardware/stimer_reference.py','hardware/gpio_input_reference.py','hardware/pincfg_reference.*','hardware/padkey_reference.*','hardware/gpio.py','tests/test_shadow_reference.py','tests/test_stimer_reference.py','tests/test_gpio_input_reference.py','hardware/variant_reference.py','hardware/info_reference.py','hardware/stimer_compare_reference.py','tests/test_variant_reference.py','tests/test_info_reference.py','tests/test_stimer_compare_reference.py','parallel-work.json','.github/workflows/parallel-reference.yml']
+    paths: ['hardware/sdk_register_evidence.py','hardware/gpu_command_reference.py','hardware/dsi_reference.py','hardware/iom_dma_reference.py','tests/test_gpu_command_reference.py','tests/test_dsi_reference.py','tests/test_iom_dma_reference.py','hardware/gpu_surface_reference.py','tests/test_gpu_surface_reference.py','hardware/uart_mmio_reference.py','hardware/display_reference.py','tests/test_uart_mmio_reference.py','tests/test_display_reference.py','hardware/uart_fifo_reference.py','hardware/blec_pin_reference.py','tests/test_uart_fifo_reference.py','tests/test_blec_pin_reference.py','hardware/shadow_reference.py','hardware/stimer_reference.py','hardware/gpio_input_reference.py','hardware/pincfg_reference.*','hardware/padkey_reference.*','hardware/gpio.py','tests/test_shadow_reference.py','tests/test_stimer_reference.py','tests/test_gpio_input_reference.py','hardware/variant_reference.py','hardware/info_reference.py','hardware/stimer_compare_reference.py','tests/test_variant_reference.py','tests/test_info_reference.py','tests/test_stimer_compare_reference.py','parallel-work.json','.github/workflows/parallel-reference.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 5
     strategy:
       fail-fast: false
-      max-parallel: 11
+      max-parallel: 14
       matrix:
         include:
           - lane: shadow
@@ -41,6 +41,15 @@ jobs:
           - lane: gpu-surfaces
             module: gpu_surface_reference
             source: gpu
+          - lane: gpu-commands
+            module: gpu_command_reference
+            source: gpu
+          - lane: dsi
+            module: dsi_reference
+            source: dsi
+          - lane: iom-dma
+            module: iom_dma_reference
+            source: iom
     steps:
       - uses: actions/checkout@v5
       - name: Verify pinned SDK evidence

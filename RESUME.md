@@ -13,3 +13,5 @@ Latest reviewed code: 93777c71615ea7925c68390ec7f8068f0ae990d1. Cross-stage CI 4
 ```text
 Resume Even-G2 from RESUME.md and current main. Review actual CI and logs, reconcile checkpoints, execute multiple independent ready hardware tracks, test and commit only in baghdadhost-wq/Even-G2. Keep supporting repos read-only and hardware specifications unchanged. Preserve scoped evidence and blockers; no OS work before H13.
 ```
+
+Pending batch: GPU command-list, DSI and IOM DMA reference models; inspect current main CI and reconcile work-queue.json before selecting next work.

@@ -13,7 +13,7 @@
     "host_run": 47534181069,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
-    "foundation_run": 47533818196,
+    "foundation_run": 47534269609,
     "physical_parity": false,
     "stock_full_boot": false,
     "os_unlocked": false,
@@ -23,12 +23,7 @@
       "tracks_passed": 14,
       "scope": "Existing scoped host regressions and queue validation; not new hardware implementation"
     },
-    "pending_runs": [
-      {
-        "run": 47534181153,
-        "scope": "foundation at queue introduction"
-      }
-    ]
+    "pending_runs": []
   },
   "tracks": [
     {
@@ -129,7 +124,7 @@
       "stages": [
         "H07"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Inventory documented DMA, IOM and MSPI register contracts; build bounded isolated access tests, no inferred completion.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -137,8 +132,17 @@
         "Actual controller behavior and DMA/bus timing"
       ],
       "regression": [
-        "test_variant_reference.py"
-      ]
+        "test_variant_reference.py",
+        "test_iom_dma_reference.py"
+      ],
+      "pending": {
+        "files": [
+          "hardware/iom_dma_reference.py",
+          "tests/test_iom_dma_reference.py"
+        ],
+        "scope": "IOM DMA descriptor width, direction and explicit progress; no address decode or transport",
+        "workflow": "Parallel hardware reference lanes / Cross-stage parallel hardware regressions"
+      }
     },
     {
       "id": "fpc-uart",
@@ -162,7 +166,7 @@
       "stages": [
         "H09"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Research command list and rasterizer semantics, implement bounded command descriptor validation without auto-completion; next native test only after evidence.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -170,15 +174,24 @@
         "GPU bus, execution, reset and timing"
       ],
       "regression": [
-        "test_gpu_surface_reference.py"
-      ]
+        "test_gpu_surface_reference.py",
+        "test_gpu_command_reference.py"
+      ],
+      "pending": {
+        "files": [
+          "hardware/gpu_command_reference.py",
+          "tests/test_gpu_command_reference.py"
+        ],
+        "scope": "Command descriptor word count and conservative span, unconditional draw code identification; no execution",
+        "workflow": "Parallel hardware reference lanes / Cross-stage parallel hardware regressions"
+      }
     },
     {
       "id": "display",
       "stages": [
         "H09"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Research display controller/DSI/panel interface and fetch constraints; keep optical and SDK dimensions distinct.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -186,8 +199,17 @@
         "Panel controller IDs, both eyes, measured timing"
       ],
       "regression": [
-        "test_display_reference.py"
-      ]
+        "test_display_reference.py",
+        "test_dsi_reference.py"
+      ],
+      "pending": {
+        "files": [
+          "hardware/dsi_reference.py",
+          "tests/test_dsi_reference.py"
+        ],
+        "scope": "DSI video count constraints, explicit byte-clock count and polarity mask; no panel config",
+        "workflow": "Parallel hardware reference lanes / Cross-stage parallel hardware regressions"
+      }
     },
     {
       "id": "ble",
