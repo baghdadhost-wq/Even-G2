@@ -46,8 +46,12 @@
       "deps": [
         "H01"
       ],
-      "status": "in_progress",
-      "acceptance": "Implement reference reset effects, delay and negative controls; no physical claim"
+      "status": "verified",
+      "acceptance": "Reference reset effects and isolated POR 500-us deadline verified by host tests only; no native reset controller or physical behavior",
+      "evidence": {
+        "commit": "77d247e3d50460600d449353656c512b45deb918",
+        "run": 47525110595
+      }
     },
     {
       "id": "H05",
