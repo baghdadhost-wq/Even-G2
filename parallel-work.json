@@ -181,13 +181,73 @@
         "job": 145708271027,
         "tests": 3
       }
+    },
+    {
+      "id": "delayed_compare",
+      "stage": "H07",
+      "status": "native_diagnostic_verified",
+      "files": [
+        "hardware/stimer_delayed.cs",
+        "guest/timer_compare.c",
+        "timer_compare_probe.py"
+      ],
+      "integration_blocked_by": [
+        "actual counter sample order",
+        "STCFG synchronization",
+        "repeat compare and measured source clocks",
+        "unknown 0x5c"
+      ],
+      "evidence": {
+        "commit": "d7416c2fadbc1eb788615cc98a9f22edc6e0be6e",
+        "run": 47531453869,
+        "job": 145709342771,
+        "scope": "Single-shot channel0, stable source, explicit edges, delta=4; candidate samples counter at application after 2 edges, not measured silicon; readback after >=3 edges, IRQ32 delivered at edge7 not edge6; no STCFG transition, no recurring compare or native reset retention."
+      }
+    },
+    {
+      "id": "uart",
+      "stage": "H08",
+      "status": "reference_tests_verified",
+      "files": [
+        "hardware/uart_fifo_reference.py",
+        "tests/test_uart_fifo_reference.py"
+      ],
+      "integration_blocked_by": [
+        "register behavior",
+        "actual FPC transport and physical pin map"
+      ],
+      "evidence": {
+        "commit": "c10af9afdd91314049ff44df7bd8e1e6fe305be1",
+        "run": 47531637670,
+        "job": 145709919138,
+        "tests": 3
+      }
+    },
+    {
+      "id": "blec",
+      "stage": "H10",
+      "status": "reference_tests_verified",
+      "files": [
+        "hardware/blec_pin_reference.py",
+        "tests/test_blec_pin_reference.py"
+      ],
+      "integration_blocked_by": [
+        "actual BLEC readiness and HCI transport",
+        "board wiring"
+      ],
+      "evidence": {
+        "commit": "c10af9afdd91314049ff44df7bd8e1e6fe305be1",
+        "run": 47531637670,
+        "job": 145709919139,
+        "tests": 3
+      }
     }
   ],
   "release_qualified": false,
   "join": {
-    "job": 145708449886,
-    "run": 47531110568,
-    "tests": 82,
+    "run": 47531637670,
+    "job": 145709984072,
+    "tests": 88,
     "conclusion": "success",
     "qualification": "blocked"
   },
