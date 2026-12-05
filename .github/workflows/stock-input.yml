@@ -1,0 +1,21 @@
+name: Stock reference input identity
+on:
+  push:
+    paths: ['hardware/acquire_stock.py', 'hardware/nvm.py', 'hardware/nvm_reference.json', '.github/workflows/stock-input.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  input-identity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch exact upstream offline parser
+        run: |
+          git init "$RUNNER_TEMP/blackwall"
+          git -C "$RUNNER_TEMP/blackwall" remote add origin https://github.com/hmmhmmhm/blackwall.git
+          git -C "$RUNNER_TEMP/blackwall" fetch --depth 1 origin f8f632ae0a8e6146dfbbe6279b440ac8c82ccefa
+          git -C "$RUNNER_TEMP/blackwall" checkout --detach FETCH_HEAD
+      - name: Verify vendor input identity only
+        run: python3 -m hardware.acquire_stock "$RUNNER_TEMP/blackwall"
