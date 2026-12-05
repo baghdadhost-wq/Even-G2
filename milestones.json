@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "board_fixture_sha256": "7d44625ed717d4d41717f94f37071dac4cd0f0258f8cd9b0c4544c8c14b1ec64",
+  "release_qualified": false,
+  "stages": [
+    {
+      "id": "H01",
+      "title": "Reference CPU and bounded RAM",
+      "deps": [],
+      "status": "verified",
+      "acceptance": "Synthetic Cortex-M55 and RAM boundaries only",
+      "evidence": {
+        "commit": "8644992215891b0825073193ae86892304fef9ca",
+        "run": 47522670960
+      }
+    },
+    {
+      "id": "H02",
+      "title": "Exact stock package and input identity",
+      "deps": [
+        "H01"
+      ],
+      "status": "verified",
+      "acceptance": "Exact vendor bundle, private extraction; no boot",
+      "evidence": {
+        "commit": "74364f21160302c1547b013b2a9683ed7d75efc1",
+        "run": 47523885598
+      }
+    },
+    {
+      "id": "H03",
+      "title": "Dual core, architectural IRQ and GPIO inputs",
+      "deps": [
+        "H01"
+      ],
+      "status": "verified",
+      "acceptance": "Isolated CPUs and input-only GPIO; no electrical parity",
+      "evidence": {
+        "commit": "e8f67eeac71df36d308835c1cbc1feaeaca89d12",
+        "run": 47523672029
+      }
+    },
+    {
+      "id": "H04",
+      "title": "Reset-domain reference contract",
+      "deps": [
+        "H01"
+      ],
+      "status": "in_progress",
+      "acceptance": "Implement reference reset effects, delay and negative controls; no physical claim"
+    },
+    {
+      "id": "H05",
+      "title": "Actual silicon, wiring, role and clocks",
+      "deps": [
+        "H03"
+      ],
+      "status": "blocked",
+      "acceptance": "Independent device identification, FPC/pin and timing evidence"
+    },
+    {
+      "id": "H06",
+      "title": "NVM controller, secure ROM and reset path",
+      "deps": [
+        "H04",
+        "H05",
+        "H02"
+      ],
+      "status": "blocked",
+      "acceptance": "Real retention, aliases, authorization and reset path; no direct vector shortcut"
+    },
+    {
+      "id": "H07",
+      "title": "Interrupts, timers, DMA and bus controllers",
+      "deps": [
+        "H06"
+      ],
+      "status": "blocked",
+      "acceptance": "Register-level and timing equivalence with independent evidence"
+    },
+    {
+      "id": "H08",
+      "title": "FPC inter-temple link",
+      "deps": [
+        "H07"
+      ],
+      "status": "blocked",
+      "acceptance": "Both roles, electrical/protocol timing and failure behavior"
+    },
+    {
+      "id": "H09",
+      "title": "GPU and display",
+      "deps": [
+        "H07"
+      ],
+      "status": "blocked",
+      "acceptance": "Both panels, real GPU operations and physical timing"
+    },
+    {
+      "id": "H10",
+      "title": "BLE and companion components",
+      "deps": [
+        "H07"
+      ],
+      "status": "blocked",
+      "acceptance": "HCI controller, touch, audio, sensors and case interfaces"
+    },
+    {
+      "id": "H11",
+      "title": "Power and battery",
+      "deps": [
+        "H07"
+      ],
+      "status": "blocked",
+      "acceptance": "Power modes, retention, current and wake behavior"
+    },
+    {
+      "id": "H12",
+      "title": "Stock boot on common board",
+      "deps": [
+        "H08",
+        "H09",
+        "H10",
+        "H11"
+      ],
+      "status": "blocked",
+      "acceptance": "Exact stock reset to functional operation without firmware-specific board changes"
+    },
+    {
+      "id": "H13",
+      "title": "Physical parity and recovery",
+      "deps": [
+        "H12"
+      ],
+      "status": "blocked",
+      "acceptance": "Independent device traces; interrupted update and stock restoration"
+    },
+    {
+      "id": "O01",
+      "title": "Production startup, memory, exceptions",
+      "deps": [
+        "H13"
+      ],
+      "status": "blocked",
+      "acceptance": "Original OS with exact compatible boot handoff, bounded memory"
+    },
+    {
+      "id": "O02",
+      "title": "Scheduler and core services",
+      "deps": [
+        "O01"
+      ],
+      "status": "blocked",
+      "acceptance": "Task switching, IPC, time and storage with resource limits"
+    },
+    {
+      "id": "O03",
+      "title": "Hardware drivers",
+      "deps": [
+        "O02"
+      ],
+      "status": "blocked",
+      "acceptance": "All physical interfaces and dual roles supported"
+    },
+    {
+      "id": "O04",
+      "title": "UI and Arabic RTL",
+      "deps": [
+        "O03"
+      ],
+      "status": "blocked",
+      "acceptance": "Original interface, Arabic shaping, applications and host communication"
+    },
+    {
+      "id": "O05",
+      "title": "Replacement boot and recovery",
+      "deps": [
+        "O04"
+      ],
+      "status": "blocked",
+      "acceptance": "Boot on same qualified board, verify authorization and recovery"
+    },
+    {
+      "id": "O06",
+      "title": "Real device acceptance",
+      "deps": [
+        "O05"
+      ],
+      "status": "blocked",
+      "acceptance": "Independent physical execution, validated update and rollback before release"
+    }
+  ]
+}
