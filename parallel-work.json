@@ -475,6 +475,63 @@
         "tests": 3,
         "scope": "Explicit BLEC mode and HCI ready observations; no SPI traffic or auto-ready"
       }
+    },
+    {
+      "id": "native_tcm_alias",
+      "stage": "H05",
+      "status": "native_diagnostic_verified",
+      "files": [
+        "alias_probe.py",
+        "guest/alias.c"
+      ],
+      "integration_blocked_by": [
+        "physical alias and TrustZone"
+      ],
+      "evidence": {
+        "commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
+        "run": 47536039534,
+        "job": 145723572163,
+        "scope": "8 guest and 8 host readbacks, zero additional backing and fault status; no TrustZone parity"
+      }
+    },
+    {
+      "id": "native_mpu",
+      "stage": "H05",
+      "status": "implementation_pending_ci",
+      "files": [
+        "mpu_probe.py",
+        "guest/mpu.c"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Physical stepping, aliases, TrustZone and measured CPU clock"
+      ]
+    },
+    {
+      "id": "mram_request_reference",
+      "stage": "H06",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/mram_request_reference.py",
+        "tests/test_mram_request_reference.py"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Exact physical NOR/MRAM geometry, controller timing and reset retention"
+      ]
+    },
+    {
+      "id": "uart_config_reference",
+      "stage": "H08",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/uart_config_reference.py",
+        "tests/test_uart_config_reference.py"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Actual both-temple routing, baud, IRQ, link/error traces"
+      ]
     }
   ],
   "release_qualified": false,

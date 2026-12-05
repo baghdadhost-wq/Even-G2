@@ -17,3 +17,5 @@ Resume Even-G2 from RESUME.md and current main. Review actual CI and logs, recon
 Latest batch: GPU command-list, DSI and IOM DMA reference models verified in host CI; follow their next steps in work-queue.json. Continue independent tracks.
 
 Latest batch: three TCM/errata/BLE host reference lanes passed; inspect pending native alias and joint run status in work-queue.json. Continue the next tasks, not the previously completed reference checks.
+
+Native alias and foundation succeeded. Pending batch: MPU native permission tests, MRAM HAL request constraints, UART config fields. Reconcile current CI before advancing.

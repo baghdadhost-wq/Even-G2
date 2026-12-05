@@ -13,7 +13,7 @@
     "host_run": 47536039510,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
-    "foundation_run": 47535678136,
+    "foundation_run": 47536039579,
     "physical_parity": false,
     "stock_full_boot": false,
     "os_unlocked": false,
@@ -23,20 +23,7 @@
       "tracks_passed": 14,
       "scope": "host regressions"
     },
-    "pending_runs": [
-      {
-        "run": 47536039534,
-        "scope": "native alias",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "run": 47536039579,
-        "scope": "foundation",
-        "status": "in_progress",
-        "conclusion": null
-      }
-    ]
+    "pending_runs": []
   },
   "tracks": [
     {
@@ -61,15 +48,11 @@
       ],
       "pending": {
         "files": [
-          "hardware/alias_reference.py",
-          "tests/test_alias_reference.py",
-          "alias_probe.py",
-          "guest/alias.c"
+          "mpu_probe.py",
+          "guest/mpu.c"
         ],
-        "scope": "Native TCM alias readbacks",
-        "workflow": "Native TCM alias diagnostic / cross-stage",
-        "run": 47536039534,
-        "job": 145723572163
+        "scope": "Actual guest MPU RW/RO store and MemManage exception on unchanged isolated reference board",
+        "workflow": "Native Cortex-M55 MPU diagnostic"
       },
       "last_verified": {
         "commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
@@ -77,6 +60,12 @@
         "job": 145723572758,
         "tests": 3,
         "scope": "Host alias/security guards only"
+      },
+      "native_evidence": {
+        "commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
+        "run": 47536039534,
+        "job": 145723572163,
+        "scope": "8 guest and 8 host readbacks, zero additional backing and fault status; no TrustZone parity"
       }
     },
     {
@@ -101,7 +90,7 @@
       "stages": [
         "H06"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Investigate source-backed NOR geometry/MSPI and isolated MRAM programming.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -111,7 +100,8 @@
       "regression": [
         "test_nvm.py",
         "test_components.py",
-        "test_memory_errata_reference.py"
+        "test_memory_errata_reference.py",
+        "test_mram_request_reference.py"
       ],
       "last_verified": {
         "commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
@@ -119,6 +109,14 @@
         "job": 145723572796,
         "tests": 3,
         "scope": "ERR014/043/044 conservative guards; no MRAM programming or NOR geometry"
+      },
+      "pending": {
+        "files": [
+          "hardware/mram_request_reference.py",
+          "tests/test_mram_request_reference.py"
+        ],
+        "scope": "Pinned HAL alignment and word offset; no ROM or write execution",
+        "workflow": "Parallel hardware reference lanes"
       }
     },
     {
@@ -189,7 +187,7 @@
       "stages": [
         "H08"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Research FPC transport and UART configuration from pinned sources; add isolated native tests only for confirmed register behavior.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -198,8 +196,17 @@
       ],
       "regression": [
         "test_uart_fifo_reference.py",
-        "test_uart_mmio_reference.py"
-      ]
+        "test_uart_mmio_reference.py",
+        "test_uart_config_reference.py"
+      ],
+      "pending": {
+        "files": [
+          "hardware/uart_config_reference.py",
+          "tests/test_uart_config_reference.py"
+        ],
+        "scope": "Stable UART line configuration and divisor fields, no clock or FPC timing",
+        "workflow": "Parallel hardware reference lanes"
+      }
     },
     {
       "id": "gpu",

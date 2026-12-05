@@ -1,0 +1,16 @@
+name: Native Cortex-M55 MPU diagnostic
+on:
+  push:
+    paths: ['mpu_probe.py','guest/mpu.c','.github/workflows/mpu-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-mpu:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker pull --platform linux/arm64 ghcr.io/hmmhmmhm/blackwall-renode@sha256:4f5f20c390e8c0d2b6336cdb708023cd2110e98ebaed9ae59f995bc057cbc0f8
+      - run: sudo apt-get update && sudo apt-get install -y clang lld llvm
+      - run: python3 mpu_probe.py

@@ -1,7 +1,7 @@
 name: Parallel hardware reference lanes
 on:
   push:
-    paths: ['hardware/alias_reference.py','hardware/memory_errata_reference.py','hardware/ble_hci_reference.py','tests/test_alias_reference.py','tests/test_memory_errata_reference.py','tests/test_ble_hci_reference.py','hardware/sdk_register_evidence.py','hardware/gpu_command_reference.py','hardware/dsi_reference.py','hardware/iom_dma_reference.py','tests/test_gpu_command_reference.py','tests/test_dsi_reference.py','tests/test_iom_dma_reference.py','hardware/gpu_surface_reference.py','tests/test_gpu_surface_reference.py','hardware/uart_mmio_reference.py','hardware/display_reference.py','tests/test_uart_mmio_reference.py','tests/test_display_reference.py','hardware/uart_fifo_reference.py','hardware/blec_pin_reference.py','tests/test_uart_fifo_reference.py','tests/test_blec_pin_reference.py','hardware/shadow_reference.py','hardware/stimer_reference.py','hardware/gpio_input_reference.py','hardware/pincfg_reference.*','hardware/padkey_reference.*','hardware/gpio.py','tests/test_shadow_reference.py','tests/test_stimer_reference.py','tests/test_gpio_input_reference.py','hardware/variant_reference.py','hardware/info_reference.py','hardware/stimer_compare_reference.py','tests/test_variant_reference.py','tests/test_info_reference.py','tests/test_stimer_compare_reference.py','parallel-work.json','.github/workflows/parallel-reference.yml']
+    paths: ['hardware/mram_request_reference.py','hardware/uart_config_reference.py','tests/test_mram_request_reference.py','tests/test_uart_config_reference.py','hardware/alias_reference.py','hardware/memory_errata_reference.py','hardware/ble_hci_reference.py','tests/test_alias_reference.py','tests/test_memory_errata_reference.py','tests/test_ble_hci_reference.py','hardware/sdk_register_evidence.py','hardware/gpu_command_reference.py','hardware/dsi_reference.py','hardware/iom_dma_reference.py','tests/test_gpu_command_reference.py','tests/test_dsi_reference.py','tests/test_iom_dma_reference.py','hardware/gpu_surface_reference.py','tests/test_gpu_surface_reference.py','hardware/uart_mmio_reference.py','hardware/display_reference.py','tests/test_uart_mmio_reference.py','tests/test_display_reference.py','hardware/uart_fifo_reference.py','hardware/blec_pin_reference.py','tests/test_uart_fifo_reference.py','tests/test_blec_pin_reference.py','hardware/shadow_reference.py','hardware/stimer_reference.py','hardware/gpio_input_reference.py','hardware/pincfg_reference.*','hardware/padkey_reference.*','hardware/gpio.py','tests/test_shadow_reference.py','tests/test_stimer_reference.py','tests/test_gpio_input_reference.py','hardware/variant_reference.py','hardware/info_reference.py','hardware/stimer_compare_reference.py','tests/test_variant_reference.py','tests/test_info_reference.py','tests/test_stimer_compare_reference.py','parallel-work.json','.github/workflows/parallel-reference.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 5
     strategy:
       fail-fast: false
-      max-parallel: 17
+      max-parallel: 19
       matrix:
         include:
           - lane: shadow
@@ -56,6 +56,10 @@ jobs:
             module: memory_errata_reference
           - lane: ble-hci
             module: ble_hci_reference
+          - lane: mram-request
+            module: mram_request_reference
+          - lane: uart-config
+            module: uart_config_reference
     steps:
       - uses: actions/checkout@v5
       - name: Verify pinned SDK evidence
@@ -71,6 +75,16 @@ jobs:
         run: |
           curl --fail --silent --show-error --location --max-time 45 https://raw.githubusercontent.com/zephyrproject-rtos/hal_ambiq/5efc0228528a8adce5eae0d226fac85d2551eb3b/CMSIS/AmbiqMicro/Include/apollo510.h -o "$RUNNER_TEMP/apollo510.h"
           python3 -m hardware.uart_mmio_reference "$RUNNER_TEMP/apollo510.h"
+      - name: Verify pinned MRAM HAL
+        if: matrix.lane == 'mram-request'
+        run: |
+          curl --fail --silent --show-error --location --max-time 45 https://raw.githubusercontent.com/zephyrproject-rtos/hal_ambiq/5efc0228528a8adce5eae0d226fac85d2551eb3b/mcu/apollo510/hal/mcu/am_hal_mram.c -o "$RUNNER_TEMP/mram.c"
+          python3 -m hardware.mram_request_reference "$RUNNER_TEMP/mram.c"
+      - name: Verify pinned UART configuration header
+        if: matrix.lane == 'uart-config'
+        run: |
+          curl --fail --silent --show-error --location --max-time 45 https://raw.githubusercontent.com/zephyrproject-rtos/hal_ambiq/5efc0228528a8adce5eae0d226fac85d2551eb3b/CMSIS/AmbiqMicro/Include/apollo510.h -o "$RUNNER_TEMP/uart.h"
+          python3 -m hardware.uart_config_reference "$RUNNER_TEMP/uart.h"
       - name: Test independent reference lane
         env:
           MODULE: ${{ matrix.module }}
