@@ -610,48 +610,65 @@
     {
       "id": "native_mpu_xn",
       "stage": "H05",
-      "status": "implementation_pending_ci",
+      "status": "native_diagnostic_verified",
       "files": [
         "mpu_xn_probe.py",
         "guest/mpu_xn.c"
       ],
       "integration_blocked_by": [
-        "CI",
         "Physical stepping, aliases, TrustZone and measured CPU clock"
-      ]
+      ],
+      "evidence": {
+        "commit": "c13ff96656e9eb1724fa185b420dbb18c7e34b93",
+        "run": 47537659236,
+        "job": 145728596284,
+        "scope": "Synthetic native MPU executable versus XN; real MemManage expected"
+      }
     },
     {
       "id": "nor_window_reference",
       "stage": "H06",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/nor_window_reference.py",
         "tests/test_nor_window_reference.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Exact physical NOR/MRAM geometry, controller timing and reset retention"
-      ]
+      ],
+      "evidence": {
+        "commit": "c13ff96656e9eb1724fa185b420dbb18c7e34b93",
+        "run": 47537659177,
+        "job": 145728596713,
+        "tests": 3,
+        "scope": "Explicit geometry NOR window, one-to-zero program, wrap, erase, pending and committed snapshot; not installed chip or physical latency"
+      }
     },
     {
       "id": "memory_power_reference",
       "stage": "H11",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/memory_power_reference.py",
         "tests/test_memory_power_reference.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Measured supply, wake, current, thermal and battery behavior"
-      ]
+      ],
+      "evidence": {
+        "commit": "c13ff96656e9eb1724fa185b420dbb18c7e34b93",
+        "run": 47537659177,
+        "job": 145728596786,
+        "tests": 3,
+        "scope": "SDK memory-bank request/status and deep sleep retention constraints; no measured electrical behavior"
+      }
     }
   ],
   "release_qualified": false,
   "join": {
-    "run": 47536862762,
-    "job": 145726222039,
-    "tests": 133,
+    "run": 47537659177,
+    "job": 145728671214,
+    "tests": 139,
     "conclusion": "success",
     "qualification": "blocked"
   },

@@ -8,7 +8,7 @@ Only write to baghdadhost-wq/Even-G2. Faceclaw-Extended, G2-Virtual-Lab and G2-D
 4. Before pushing code, record candidate scope, affected files, pending CI and actual blockers. Update HANDOFF.md and work-queue.json; keep the prior proven checkpoint and failures. After CI finishes, record exact commit/run/job, positive and negative results, limitations, and next step in parallel-work.json and work-queue.json. No fake success or physical parity from synthetic tests.
 5. Serialize common-board integration and run joint regression. Keep original firmware and resources unchanged; no skipped boot checks or automatic successful device replies. No replacement OS until H13 physical qualification. Never flash from CI.
 
-Latest reviewed code: a110fecc3b62ef234c70410fdef694e668039f15. Reference CI 47536862762 passed 133/133 host tests. STIMER capture/IOM descriptor reference lanes verified. GPU descriptor and other CI statuses in work-queue.json. Physical parity, stock boot and OS remain blocked.
+Latest reviewed code: c13ff96656e9eb1724fa185b420dbb18c7e34b93. Reference join 139/139 passed. See work-queue.json for pending native and cross-stage/foundation jobs. Physical parity, stock boot and OS remain blocked.
 
 ```text
 Resume Even-G2 from RESUME.md and current main. Review actual CI and logs, reconcile checkpoints, execute multiple independent ready hardware tracks, test and commit only in baghdadhost-wq/Even-G2. Keep supporting repos read-only and hardware specifications unchanged. Preserve scoped evidence and blockers; no OS work before H13.
@@ -22,4 +22,4 @@ Native alias and foundation succeeded. Pending batch: MPU native permission test
 
 Latest batch: STIMER capture and IOM reference verified; reconcile native GPU descriptor and remaining CI, then proceed with next work in queue.
 
-Previous GPU descriptor and foundation passed. New pending batch: isolated NOR backing, memory power observation and native MPU execute-never. Reconcile CI before promotion.
+Previous GPU descriptor and foundation passed. NOR and memory power reference tests passed. Check outstanding native MPU XN and other jobs in work-queue.json before promotion.

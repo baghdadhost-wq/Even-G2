@@ -8,9 +8,9 @@
   ],
   "policy": "Parallel isolated work across hardware stages; shared-board integration serialized and acceptance dependencies unchanged. Ready means research/isolated implementation, not release approval.",
   "checkpoint": {
-    "reviewed_commit": "a110fecc3b62ef234c70410fdef694e668039f15",
-    "host_tests": 133,
-    "host_run": 47536862762,
+    "reviewed_commit": "c13ff96656e9eb1724fa185b420dbb18c7e34b93",
+    "host_tests": 139,
+    "host_run": 47537659177,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
     "foundation_run": 47536862831,
@@ -18,12 +18,25 @@
     "stock_full_boot": false,
     "os_unlocked": false,
     "cross_stage": {
-      "run": 47536862781,
-      "join_job": 145726235501,
+      "run": 47537659217,
+      "join_job": 145728717809,
       "tracks_passed": 14,
       "scope": "host regressions"
     },
-    "pending_runs": []
+    "pending_runs": [
+      {
+        "run": 47537659153,
+        "scope": "foundation",
+        "jobs": [
+          {
+            "id": 145728596558,
+            "name": "native",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      }
+    ]
   },
   "tracks": [
     {
@@ -33,9 +46,9 @@
         "H05",
         "H06"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Extend native MPU execute-never and privilege controls; real security attribution still unknown.",
+      "next": "Extend native MPU unprivileged access controls; TrustZone unqualified.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Physical stepping, aliases, TrustZone and measured CPU clock"
@@ -47,24 +60,16 @@
         "test_alias_reference.py"
       ],
       "last_verified": {
-        "commit": "6050739cc8454aedc142f45d8f520aee81d5001d",
-        "run": 47536378580,
-        "job": 145724655593,
-        "scope": "Actual guest MPU RW/RO store and MemManage exception on unchanged isolated reference board"
+        "commit": "c13ff96656e9eb1724fa185b420dbb18c7e34b93",
+        "run": 47537659236,
+        "job": 145728596284,
+        "scope": "Synthetic native MPU executable versus XN; real MemManage expected"
       },
       "native_evidence": {
         "commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
         "run": 47536039534,
         "job": 145723572163,
         "scope": "8 guest and 8 host readbacks, zero additional backing and fault status; no TrustZone parity"
-      },
-      "pending": {
-        "files": [
-          "mpu_xn_probe.py",
-          "guest/mpu_xn.c"
-        ],
-        "scope": "Synthetic native MPU executable versus XN; real MemManage expected",
-        "workflow": "Native Cortex-M55 MPU execute-never diagnostic"
       }
     },
     {
@@ -89,9 +94,9 @@
       "stages": [
         "H06"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Investigate NOR geometry and actual MRAM ROM programming evidence.",
+      "next": "Qualify isolated native NOR/controller path using pinned geometry evidence; identify installed part and real timing.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Exact physical NOR/MRAM geometry, controller timing and reset retention"
@@ -104,19 +109,11 @@
         "test_nor_window_reference.py"
       ],
       "last_verified": {
-        "commit": "6050739cc8454aedc142f45d8f520aee81d5001d",
-        "run": 47536378774,
-        "job": 145724656779,
-        "scope": "Pinned HAL alignment and word offset; no ROM or write execution",
-        "tests": 3
-      },
-      "pending": {
-        "files": [
-          "hardware/nor_window_reference.py",
-          "tests/test_nor_window_reference.py"
-        ],
-        "scope": "Explicit geometry NOR window, one-to-zero program, wrap, erase, pending and committed snapshot; not installed chip or physical latency",
-        "workflow": "Parallel hardware reference lanes"
+        "commit": "c13ff96656e9eb1724fa185b420dbb18c7e34b93",
+        "run": 47537659177,
+        "job": 145728596713,
+        "tests": 3,
+        "scope": "Explicit geometry NOR window, one-to-zero program, wrap, erase, pending and committed snapshot; not installed chip or physical latency"
       }
     },
     {
@@ -316,9 +313,9 @@
       "stages": [
         "H11"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Research power domains, charging and battery observations; isolate known transition guards and retain unknown states.",
+      "next": "Extend isolated native power request/status and explicit retention observations; physical wake/current evidence needed.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Measured supply, wake, current, thermal and battery behavior"
@@ -329,13 +326,12 @@
         "test_pwrctrl_reference.py",
         "test_memory_power_reference.py"
       ],
-      "pending": {
-        "files": [
-          "hardware/memory_power_reference.py",
-          "tests/test_memory_power_reference.py"
-        ],
-        "scope": "SDK memory-bank request/status and deep sleep retention constraints; no measured electrical behavior",
-        "workflow": "Parallel hardware reference lanes"
+      "last_verified": {
+        "commit": "c13ff96656e9eb1724fa185b420dbb18c7e34b93",
+        "run": 47537659177,
+        "job": 145728596786,
+        "tests": 3,
+        "scope": "SDK memory-bank request/status and deep sleep retention constraints; no measured electrical behavior"
       }
     },
     {
