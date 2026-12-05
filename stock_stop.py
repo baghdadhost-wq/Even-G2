@@ -1,0 +1,110 @@
+"""Exact stock entry-point diagnostics; NOT power-on, NVM or full hardware emulation."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+import time
+import uuid
+from emulator import ROOT,PINS,render_probe_board
+from hardware import acquire_stock,nvm
+from hardware.components import inventory
+
+PATTERN=re.compile(r"G2_FIRST_UNSUPPORTED pc=([0-9a-fA-F]+) address=([0-9a-fA-F]+) operation=(read|write) width=([124])")
+UNMAPPED=re.compile(r"non existing peripheral|unmapped|unhandled (?:read|write)",re.I)
+
+def board():
+    # Same CPU/RAM/fixture clock; replace only synthetic code window with exact
+    # file-backed ranges INSIDE the already documented application NVM.
+    s=render_probe_board()
+    marker="testcode: Memory.MappedMemory @ sysbus 0x438000\n    size: 0x10000\n"
+    if s.count(marker)!=1: raise ValueError("unexpected reference board")
+    pins=nvm.REFERENCE["stock_reference"]
+    images="".join(f"{role}image: Memory.MappedMemory @ sysbus {pins[role]['address']:#x}\n    size: {pins[role]['bytes']:#x}\n" for role in ("boot","main"))
+    return s.replace(marker,images)+"\nunsupported: Miscellaneous.G2FirstUnsupported @ sysbus 0x40000000\n"
+
+def classify(log,role):
+    match=PATTERN.search(log)
+    if not match:
+        raise ValueError("no verified first unsupported MMIO")
+    if UNMAPPED.search(log[:match.start()]) or "There was an error executing" in log or "Could not compile" in log:
+        raise ValueError("earlier unmodeled access or setup error")
+    if "This machine has aborted." not in log[match.end():] or "OutOfMemoryException" in log:
+        raise ValueError("missing clean diagnostic abort")
+    pc,address,op,width=match.groups()
+    pc,address,width=int(pc,16),int(address,16),int(width)
+    if not 0x410000<=pc<0x800000 or not 0x40000000<=address<0x50000000:
+        raise ValueError("unexpected boundary")
+    return {"role":role,"status":"stopped_at_unsupported_mmio","pc":f"0x{pc:08x}","address":f"0x{address:08x}","operation":op,"width_bytes":width,"firmware_boot":False,"physical_parity":False}
+
+def execute(d,role):
+    p=PINS["renode"]
+    name="g2-stock-stop-"+uuid.uuid4().hex
+    cmd=["docker","run","-i","--name",name,"--rm","--pull","never","--platform",p["platform"],
+         "--network","none","--memory","1g","--cpus","1","--pids-limit","128","--cap-drop","ALL","--security-opt","no-new-privileges",
+         "--mount",f"type=bind,source={d},target=/work,readonly",p["image"],"--disable-gui","--console","-p","-e","quit","/work/probe.resc"]
+    r,w=os.pipe()
+    try:
+        with (d/"private.log").open("wb") as sink:
+            proc=subprocess.Popen(cmd,stdin=r,stdout=sink,stderr=subprocess.STDOUT)
+            os.close(r);r=None
+            try:
+                deadline=time.monotonic()+60
+                while proc.poll() is None:
+                    log=(d/"private.log").read_text(errors="replace")
+                    if PATTERN.search(log) and "This machine has aborted." in log: break
+                    if time.monotonic()>deadline: raise TimeoutError("diagnostic time limit")
+                    time.sleep(.1)
+            finally:
+                if proc.poll() is None:
+                    subprocess.run(["docker","rm","-f",name],capture_output=True,timeout=15)
+                    try:proc.wait(timeout=5)
+                    except subprocess.TimeoutExpired:proc.kill();proc.wait()
+        log=(d/"private.log").read_text(errors="replace")
+        return classify(log,role)
+    finally:
+        if r is not None:os.close(r)
+        os.close(w)
+
+def run(upstream,bundle=None):
+    data=Path(bundle).read_bytes() if bundle else acquire_stock.download()
+    if len(data)!=acquire_stock.SIZE or hashlib.sha256(data).hexdigest()!=acquire_stock.SHA:
+        raise ValueError("wrong stock bundle")
+    m=acquire_stock.parser(upstream)
+    parsed=m.parse_bundle(data);inventory(parsed)
+    files={c.name:c.payload for c in parsed}
+    boot=files["ota/s200_bootloader.bin"];main=files["ota/s200_firmware_ota.bin"][32:]
+    pins=nvm.REFERENCE["stock_reference"]
+    nvm.validate_bytes(boot,pins["boot"],nvm.BOOT_BOUNDARY)
+    nvm.validate_bytes(main,pins["main"],nvm.APP_END)
+    p=PINS["renode"]
+    ident=subprocess.check_output(["docker","image","inspect",p["image"],"--format","{{.Id}} {{.Os}}/{{.Architecture}}"],text=True).strip()
+    if ident!=p["id"]+" "+p["platform"]: raise ValueError("wrong native image")
+    failed=False
+    for role in ("boot","main"):
+        with tempfile.TemporaryDirectory(prefix="g2-stock-stop-") as folder:
+            d=Path(folder);d.chmod(0o755)
+            (d/"boot.bin").write_bytes(boot);(d/"main.bin").write_bytes(main)
+            (d/"stop.cs").write_bytes((ROOT/"hardware/first_unsupported.cs").read_bytes())
+            (d/"board.repl").write_text(board())
+            lines=['include @/work/stop.cs','mach create "g2-stock-entry-diagnostic"','machine LoadPlatformDescription @/work/board.repl',
+                   'sysbus LoadBinary @/work/boot.bin 0x410000','sysbus LoadBinary @/work/main.bin 0x438000',
+                   f"cpu VectorTableOffset {pins[role]['address']:#x}",'emulation RunFor "0.010"','quit','']
+            (d/"probe.resc").write_text("\n".join(lines))
+            try: print(json.dumps(execute(d,role)),flush=True)
+            except Exception as exc:
+                # No raw private trace or vendor bytes in Actions.
+                print(json.dumps({"role":role,"status":"inconclusive","error_type":type(exc).__name__,"firmware_boot":False}),flush=True)
+                failed=True
+    return 1 if failed else 0
+
+if __name__=="__main__":
+    ap=argparse.ArgumentParser();ap.add_argument("blackwall");ap.add_argument("--bundle")
+    args=ap.parse_args()
+    try: raise SystemExit(run(args.blackwall,args.bundle))
+    except Exception as e:
+        print(json.dumps({"status":"setup_failed","error_type":type(e).__name__,"firmware_boot":False}))
+        raise SystemExit(1)
