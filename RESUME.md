@@ -8,7 +8,7 @@ Only write to baghdadhost-wq/Even-G2. Faceclaw-Extended, G2-Virtual-Lab and G2-D
 4. Before pushing code, record candidate scope, affected files, pending CI and actual blockers. Update HANDOFF.md and work-queue.json; keep the prior proven checkpoint and failures. After CI finishes, record exact commit/run/job, positive and negative results, limitations, and next step in parallel-work.json and work-queue.json. No fake success or physical parity from synthetic tests.
 5. Serialize common-board integration and run joint regression. Keep original firmware and resources unchanged; no skipped boot checks or automatic successful device replies. No replacement OS until H13 physical qualification. Never flash from CI.
 
-Latest reviewed code: 0898d6a8ef1200403d6e5ff618abc1b8874425b2. Reference joint regression 145/145 passed. Integrated MSPI and exact-stock boundary results tracked in work-queue.json; reconcile actual CI. Physical parity, stock full boot and OS remain blocked.
+Latest reviewed code: c5dad0e21789cd3c02525fc9c6a389ba140b2210. Reference regression 145/145 passed. Reconcile integration run 47539046077 (MSPI IRQ/reset, paired UART, stock boundaries) and other pending CI in work-queue.json. Physical parity and OS remain blocked.
 
 ```text
 Resume Even-G2 from RESUME.md and current main. Review actual CI and logs, reconcile checkpoints, execute multiple independent ready hardware tracks, test and commit only in baghdadhost-wq/Even-G2. Keep supporting repos read-only and hardware specifications unchanged. Preserve scoped evidence and blockers; no OS work before H13.

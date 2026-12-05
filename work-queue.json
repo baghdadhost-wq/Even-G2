@@ -8,9 +8,9 @@
   ],
   "policy": "Parallel isolated work across hardware stages; shared-board integration serialized and acceptance dependencies unchanged. Ready means research/isolated implementation, not release approval.",
   "checkpoint": {
-    "reviewed_commit": "0898d6a8ef1200403d6e5ff618abc1b8874425b2",
+    "reviewed_commit": "c5dad0e21789cd3c02525fc9c6a389ba140b2210",
     "host_tests": 145,
-    "host_run": 47538565160,
+    "host_run": 47539046057,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
     "foundation_run": 47538565189,
@@ -18,12 +18,43 @@
     "stock_full_boot": false,
     "os_unlocked": false,
     "cross_stage": {
-      "run": 47538043956,
-      "join_job": 145729928929,
+      "run": 47539046054,
+      "join_job": 145733052932,
       "tracks_passed": 14,
       "scope": "host regressions"
     },
-    "pending_runs": []
+    "pending_runs": [
+      {
+        "run": 47539046077,
+        "scope": "integration",
+        "jobs": [
+          {
+            "id": 145732917935,
+            "name": "native-mspi",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "id": 145733164041,
+            "name": "join",
+            "status": "completed",
+            "conclusion": "skipped"
+          }
+        ]
+      },
+      {
+        "run": 47539046073,
+        "scope": "foundation",
+        "jobs": [
+          {
+            "id": 145732917969,
+            "name": "native",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      }
+    ]
   },
   "tracks": [
     {
@@ -110,7 +141,10 @@
           "hardware/mspi_irq_evidence.py"
         ],
         "scope": "MSPI command completion IRQ, mask/clear, pending erase cancellation and committed retention in isolated fixture",
-        "workflow": "Integrated controller and stock boundary diagnostics"
+        "workflow": "Integrated controller and stock boundary diagnostics",
+        "run": 47539046077,
+        "job": 145732917935,
+        "conclusion": "failure"
       }
     },
     {
@@ -189,9 +223,9 @@
       "stages": [
         "H08"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Research actual FPC wiring, clock and baud configuration.",
+      "next": "Compare actual inter-temple wiring and transport; add documented FIFO error and IRQ behavior.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Actual both-temple routing, baud, IRQ, link/error traces"
@@ -202,20 +236,10 @@
         "test_uart_config_reference.py"
       ],
       "last_verified": {
-        "commit": "6050739cc8454aedc142f45d8f520aee81d5001d",
-        "run": 47536378774,
-        "job": 145724656759,
-        "scope": "Stable UART line configuration and divisor fields, no clock or FPC timing",
-        "tests": 3
-      },
-      "pending": {
-        "files": [
-          "hardware/uart_pair_native.cs",
-          "guest/uart_pair.c",
-          "uart_pair_probe.py"
-        ],
-        "scope": "Two independent CPU guests exchange 32 FIFO bytes each direction under explicit host delivery; no physical FPC",
-        "workflow": "Integrated controller and stock boundary diagnostics"
+        "commit": "c5dad0e21789cd3c02525fc9c6a389ba140b2210",
+        "run": 47539046077,
+        "job": 145732917671,
+        "scope": "Two independent CPU guests exchange 32 FIFO bytes each direction under explicit host delivery; no physical FPC"
       }
     },
     {
