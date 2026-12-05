@@ -1,0 +1,32 @@
+using System;
+using Antmicro.Renode.Core;
+using Antmicro.Renode.Peripherals;
+using Antmicro.Renode.Peripherals.Bus;
+using Antmicro.Renode.Peripherals.CPU;
+
+namespace Antmicro.Renode.Peripherals.Miscellaneous
+{
+    // Diagnostic rejection only. Never implements a register or returns a value.
+    public sealed class G2FirstUnsupported : IBytePeripheral, IWordPeripheral, IDoubleWordPeripheral, IKnownSize
+    {
+        public G2FirstUnsupported(IMachine machine) { this.machine = machine; }
+        private readonly IMachine machine;
+        public long Size => 0x10000000;
+        private void Reject(long offset, string operation, int width)
+        {
+            ICPU cpu;
+            var pc = "unknown";
+            if(machine.SystemBus.TryGetCurrentCPU(out cpu) && cpu is IControllableCPU)
+                pc = ((IControllableCPU)cpu).PC.RawValue.ToString("X");
+            Console.WriteLine("G2_FIRST_UNSUPPORTED pc={0} address={1:X} operation={2} width={3}", pc, 0x40000000L+offset, operation, width);
+            throw new CpuAbortException("G2 diagnostic unsupported MMIO");
+        }
+        public byte ReadByte(long offset) { Reject(offset,"read",1); throw new InvalidOperationException(); }
+        public ushort ReadWord(long offset) { Reject(offset,"read",2); throw new InvalidOperationException(); }
+        public uint ReadDoubleWord(long offset) { Reject(offset,"read",4); throw new InvalidOperationException(); }
+        public void WriteByte(long offset, byte value) { Reject(offset,"write",1); }
+        public void WriteWord(long offset, ushort value) { Reject(offset,"write",2); }
+        public void WriteDoubleWord(long offset, uint value) { Reject(offset,"write",4); }
+        public void Reset() {}
+    }
+}
