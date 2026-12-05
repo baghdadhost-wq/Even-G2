@@ -60,10 +60,25 @@ def classify(log,role,reference_reset=False):
                     print(json.dumps({"setup_diagnostic":line[:350]}),flush=True)
         final_words=words(log)
         report={"role":role,"diagnostic_categories":reasons,"compiler_codes":cs_errors}
-        if len(final_words)==3 and "cpu_start" in reasons:
+        if len(final_words)==5 and "cpu_start" in reasons:
             report["last_pc"]=f"0x{final_words[0]:08x}"
             report["cfsr"]=f"0x{final_words[1]:08x}"
             report["hfsr"]=f"0x{final_words[2]:08x}"
+            report["itcm_40_zero"]=final_words[3]==0
+            report["itcm_44_zero"]=final_words[4]==0
+        # Explicit hypothesis only. A completed bounded window in zero ITCM is
+        # evidence of missing initialization in this diagnostic, not hardware failure.
+        snapshots=re.findall(r"G2_REFERENCE_RESET_READ address=40021000 value=([0-9A-Fa-f]{8})",log)
+        if (reference_reset and snapshots==[f"{reset_word():08X}"]
+                and reasons==["loaded","cpu_start"]
+                and len(final_words)==5 and final_words[0] in (0x40,0x42,0x44,0x46)
+                and final_words[1:]==[0,0,0,0]
+                and "OutOfMemoryException" not in log and "Out of memory" not in log):
+            return {"role":role,"reference_reset_snapshot":True,
+                    "status":"bounded_window_ended_in_zero_itcm","last_pc":report["last_pc"],
+                    "itcm_range":"0x00000040-0x00000047","itcm_zero_bytes":8,
+                    "cfsr":report["cfsr"],"hfsr":report["hfsr"],
+                    "firmware_boot":False,"physical_parity":False}
         # Expose only first unmapped address/PC, never guest data.
         m=re.search(r"\[cpu:\s*(0x[0-9a-f]+)\].*?(?:from|to) non existing peripheral at (0x[0-9a-f]+)",log,re.I)
         if m: report["first_unmapped"]={"pc":m.group(1),"address":m.group(2)}
@@ -137,7 +152,7 @@ def run(upstream,bundle=None,reference_reset=False):
             lines=['include @/work/stop.cs','mach create "g2-stock-entry-diagnostic"','machine LoadPlatformDescription @/work/board.repl',
                    *(['sysbus.unsupported EnableReferenceResetSnapshot'] if reference_reset else []),
                    'sysbus LoadBinary @/work/boot.bin 0x410000','sysbus LoadBinary @/work/main.bin 0x438000',
-                   f"cpu VectorTableOffset {pins[role]['address']:#x}",'emulation RunFor "1"','cpu PC','sysbus ReadDoubleWord 0xe000ed28','sysbus ReadDoubleWord 0xe000ed2c','quit','']
+                   f"cpu VectorTableOffset {pins[role]['address']:#x}",'emulation RunFor "1"','cpu PC','sysbus ReadDoubleWord 0xe000ed28','sysbus ReadDoubleWord 0xe000ed2c','sysbus ReadDoubleWord 0x40','sysbus ReadDoubleWord 0x44','quit','']
             (d/"probe.resc").write_text("\n".join(lines))
             try: print(json.dumps(execute(d,role,reference_reset)),flush=True)
             except Exception as exc:
