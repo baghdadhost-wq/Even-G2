@@ -24,3 +24,22 @@ class ConfiguredInputs:
             if level is None:raise UnknownInput("unknown external input")
             word|=int(level)<<bit
         return word
+
+def verify_sdk(path):
+    import hashlib
+    from pathlib import Path
+    import re
+    raw=Path(path).read_bytes()
+    if hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()!="47c8d473d36add0ee07a7bbdb1d16b1537f1ef3e":
+        raise ValueError("SDK identity")
+    doc=raw.decode()
+    for i in range(7):
+        a=doc.index('id="RD'+str(i)+'"')
+        b=doc.index('class="panel-title"',a+40)
+        s=" ".join(re.sub(r"<[^>]+>"," ",doc[a:b]).replace("&#160;"," ").split())
+        for marker in (f"0x{RD+4*i:08X}","INPEN","RDZERO","read only"):
+            if marker not in s:raise ValueError(f"RD{i} source mismatch")
+    return 7
+if __name__=="__main__":
+    import sys
+    print("Verified GPIO input bank slots:",verify_sdk(sys.argv[1]))
