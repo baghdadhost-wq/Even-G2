@@ -363,48 +363,66 @@
     {
       "id": "gpu_command_reference",
       "stage": "H09",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/gpu_command_reference.py",
         "tests/test_gpu_command_reference.py"
       ],
       "integration_blocked_by": [
-        "source and test CI",
         "GPU bus, execution, reset and timing"
-      ]
+      ],
+      "evidence": {
+        "commit": "307617a0fcf08af4ff98e3bc21b0ee01adfc959f",
+        "run": 47535678077,
+        "job": 145722412750,
+        "tests": 3,
+        "scope": "Command descriptor word count and conservative span, unconditional draw code identification; no execution"
+      }
     },
     {
       "id": "dsi_reference",
       "stage": "H09",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/dsi_reference.py",
         "tests/test_dsi_reference.py"
       ],
       "integration_blocked_by": [
-        "source and test CI",
         "Panel controller IDs, both eyes, measured timing"
-      ]
+      ],
+      "evidence": {
+        "commit": "307617a0fcf08af4ff98e3bc21b0ee01adfc959f",
+        "run": 47535678077,
+        "job": 145722412657,
+        "tests": 3,
+        "scope": "DSI video count constraints, explicit byte-clock count and polarity mask; no panel config"
+      }
     },
     {
       "id": "iom_dma_reference",
       "stage": "H07",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/iom_dma_reference.py",
         "tests/test_iom_dma_reference.py"
       ],
       "integration_blocked_by": [
-        "source and test CI",
         "Actual controller behavior and DMA/bus timing"
-      ]
+      ],
+      "evidence": {
+        "commit": "307617a0fcf08af4ff98e3bc21b0ee01adfc959f",
+        "run": 47535678077,
+        "job": 145722412754,
+        "tests": 3,
+        "scope": "IOM DMA descriptor width, direction and explicit progress; no address decode or transport"
+      }
     }
   ],
   "release_qualified": false,
   "join": {
-    "run": 47533818706,
-    "job": 145716760993,
-    "tests": 98,
+    "run": 47535678077,
+    "job": 145722481421,
+    "tests": 112,
     "conclusion": "success",
     "qualification": "blocked"
   },
