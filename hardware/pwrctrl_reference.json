@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "scope": "Apollo510 family SDK register reset snapshot; Apollo510B datasheet confirms protocol but exact device handoff value unmeasured",
+  "source": {
+    "repo": "https://github.com/zephyrproject-rtos/hal_ambiq",
+    "revision": "5efc0228528a8adce5eae0d226fac85d2551eb3b",
+    "path": "docs/apollo510/pages/pwrctrl_regs.html",
+    "blob": "ba786c310085c21827963b09c629ad90d0538ecf",
+    "hal_path": "mcu/apollo510/hal/am_hal_pwrctrl.c",
+    "hal_blob": "056cdd69214cb68a47e0dd0837480c6e583f1ce9",
+    "sdk": "5.1.0"
+  },
+  "datasheet": {
+    "url": "https://contentportal.ambiq.com/documents/20123/4530417/Apollo510B-SoC-Datasheet.pdf",
+    "pages": [
+      47,
+      48
+    ],
+    "erratum": "ERR024"
+  },
+  "register": {
+    "name": "MCUPERFREQ",
+    "address": 1073876992,
+    "fields": [
+      {
+        "name": "MCUPERFREQ",
+        "lsb": 0,
+        "width": 2,
+        "reset": 1,
+        "access": "RW"
+      },
+      {
+        "name": "MCUPERFACK",
+        "lsb": 2,
+        "width": 1,
+        "reset": 0,
+        "access": "RO"
+      },
+      {
+        "name": "MCUPERFSTATUS",
+        "lsb": 3,
+        "width": 2,
+        "reset": 1,
+        "access": "RO"
+      },
+      {
+        "name": "RSVD",
+        "lsb": 5,
+        "width": 24,
+        "reset": 0,
+        "access": "RO"
+      },
+      {
+        "name": "PWRENMCUE",
+        "lsb": 29,
+        "width": 1,
+        "reset": 1,
+        "access": "RW"
+      },
+      {
+        "name": "PWRSTMCUE",
+        "lsb": 30,
+        "width": 2,
+        "reset": 0,
+        "access": "RO"
+      }
+    ],
+    "reset_word": 536870921
+  },
+  "unknown": [
+    "actual stock handoff state",
+    "transition latency and eligibility",
+    "MCUE domain dynamics",
+    "clock coupling",
+    "actual register reset scope"
+  ],
+  "native_scope": "one explicitly opted-in diagnostic reset snapshot read; subsequent accesses remain trapped; not an actual power-controller implementation",
+  "physical_qualification": false
+}
