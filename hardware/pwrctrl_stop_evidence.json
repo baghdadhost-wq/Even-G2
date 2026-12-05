@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-05",
+  "code_commit": "db648b595973624e39483dea4790afe0f4584f31",
+  "stock_bundle_sha256": "363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05",
+  "stock_bundle_bytes": 4482361,
+  "source": "Locally inspected user attachment; CI downloaded matching vendor bundle. No proprietary binary committed.",
+  "ci": {
+    "stock_run": 47527295952,
+    "stock_job": 145696564784,
+    "host_tests_passed": 52,
+    "foundation_run": 47527296008,
+    "foundation_jobs": [
+      145696564897,
+      145696565143
+    ],
+    "conclusion": "success"
+  },
+  "sdk": {
+    "repository": "zephyrproject-rtos/hal_ambiq",
+    "revision": "5efc0228528a8adce5eae0d226fac85d2551eb3b",
+    "pwrctrl_blob": "ba786c310085c21827963b09c629ad90d0538ecf",
+    "gpio_blob": "47c8d473d36add0ee07a7bbdb1d16b1537f1ef3e",
+    "stimer_blob": "b4cb113c29d8e234a4d7bcb4a7d18ee6a0860796",
+    "header_blob": "a63686ff4feb43e97a33fcc0787e76b748a783e6"
+  },
+  "reference_reset": {
+    "address": "0x40021000",
+    "word": "0x20000009",
+    "scope": "Opt-in one-read SDK reference only; not measured device state or full PWRCTRL controller. No automatic ACK or clock change."
+  },
+  "itcm": {
+    "address": "0x40",
+    "decoded_bytes": 24,
+    "decoded_sha256": "0676154418085b0630f2a20cc50fbbe3967dd2d9b7794fe1aad3f6af14f2fb83",
+    "scope": "Both stock images contain matching compressed startup routine; observed initialized ITCM in earlier native diagnostic. Initial short window inconclusive; longer virtual windows advanced without increasing clock. No injected routine."
+  },
+  "observations": [
+    {
+      "scenario": "strict_baseline",
+      "role": "boot",
+      "pc": "0x0041d1d4",
+      "address": "0x40021000",
+      "operation": "read"
+    },
+    {
+      "scenario": "strict_baseline",
+      "role": "main",
+      "pc": "0x00495e9c",
+      "address": "0x40021000",
+      "operation": "read"
+    },
+    {
+      "scenario": "reference_reset_read",
+      "role": "boot",
+      "pc": "0x0041d996",
+      "address": "0x40010400",
+      "operation": "write"
+    },
+    {
+      "scenario": "reference_reset_read",
+      "role": "main",
+      "pc": "0x005055fe",
+      "address": "0x4000885c",
+      "operation": "read"
+    },
+    {
+      "scenario": "reference_reset_read_and_padkey",
+      "role": "boot",
+      "pc": "0x0041d998",
+      "address": "0x40010004",
+      "operation": "write"
+    }
+  ],
+  "padkey": {
+    "address": "0x40010400",
+    "unlock": "0x73",
+    "scope": "Opt-in bounded register subset, accepts 0 and documented unlock key; no pad configuration, physical inputs, or actual IRQ effects."
+  },
+  "unknowns": [
+    "actual MCUPERFREQ at device handoff",
+    "PWRCTRL state transitions and clocks",
+    "PINCFG write semantics and pin wiring",
+    "STIMER offset 0x5c is absent from pinned SDK register table and reserved in its header; no guessed read value",
+    "real reset/boot chain and physical parity"
+  ],
+  "firmware_boot": false,
+  "physical_parity": false,
+  "installable": false
+}
