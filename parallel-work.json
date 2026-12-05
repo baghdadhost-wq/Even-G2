@@ -416,6 +416,47 @@
         "tests": 3,
         "scope": "IOM DMA descriptor width, direction and explicit progress; no address decode or transport"
       }
+    },
+    {
+      "id": "alias_reference",
+      "stage": "H05",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/alias_reference.py",
+        "tests/test_alias_reference.py",
+        "alias_probe.py",
+        "guest/alias.c"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Physical stepping, aliases, TrustZone and measured CPU clock"
+      ]
+    },
+    {
+      "id": "memory_errata_reference",
+      "stage": "H06",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/memory_errata_reference.py",
+        "tests/test_memory_errata_reference.py"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Exact physical NOR/MRAM geometry, controller timing and reset retention"
+      ]
+    },
+    {
+      "id": "ble_hci_reference",
+      "stage": "H10",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/ble_hci_reference.py",
+        "tests/test_ble_hci_reference.py"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Controller readiness, actual HCI and physical radio traffic"
+      ]
     }
   ],
   "release_qualified": false,

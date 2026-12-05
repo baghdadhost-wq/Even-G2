@@ -15,3 +15,5 @@ Resume Even-G2 from RESUME.md and current main. Review actual CI and logs, recon
 ```
 
 Latest batch: GPU command-list, DSI and IOM DMA reference models verified in host CI; follow their next steps in work-queue.json. Continue independent tracks.
+
+Pending independent batch: TCM alias shared backing, memory errata, BLEC HCI observation. Check actual CI before promotion; no physical parity or OS work.

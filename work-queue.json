@@ -13,26 +13,17 @@
     "host_run": 47535678077,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
-    "foundation_run": 47534269609,
+    "foundation_run": 47535678136,
     "physical_parity": false,
     "stock_full_boot": false,
     "os_unlocked": false,
     "cross_stage": {
-      "run": 47534181069,
-      "join_job": 145717910979,
+      "run": 47535678271,
+      "join_job": 145722533855,
       "tracks_passed": 14,
-      "scope": "Existing scoped host regressions and queue validation; not new hardware implementation"
+      "scope": "host regressions"
     },
-    "pending_runs": [
-      {
-        "run": 47535678271,
-        "scope": "cross-stage join"
-      },
-      {
-        "run": 47535678136,
-        "scope": "foundation"
-      }
-    ]
+    "pending_runs": []
   },
   "tracks": [
     {
@@ -42,7 +33,7 @@
         "H05",
         "H06"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Review companion alias/MPU diagnostics and exact Apollo510B alias/security map; implement isolated positive/negative probe without additional backing.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -52,8 +43,19 @@
       "regression": [
         "test_emulator.py",
         "test_dual.py",
-        "test_native_devices.py"
-      ]
+        "test_native_devices.py",
+        "test_alias_reference.py"
+      ],
+      "pending": {
+        "files": [
+          "hardware/alias_reference.py",
+          "tests/test_alias_reference.py",
+          "alias_probe.py",
+          "guest/alias.c"
+        ],
+        "scope": "Reference shared backing and security-context guard; synthetic native alias readbacks, no TrustZone parity",
+        "workflow": "Native TCM alias diagnostic / cross-stage"
+      }
     },
     {
       "id": "silicon-wiring",
@@ -77,7 +79,7 @@
       "stages": [
         "H06"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Read G2-Virtual-Lab NOR/MRAM/MSPI evidence and pinned upstream code; reproduce isolated reference with explicit supplied geometry, no assumed installed capacity.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -86,8 +88,17 @@
       ],
       "regression": [
         "test_nvm.py",
-        "test_components.py"
-      ]
+        "test_components.py",
+        "test_memory_errata_reference.py"
+      ],
+      "pending": {
+        "files": [
+          "hardware/memory_errata_reference.py",
+          "tests/test_memory_errata_reference.py"
+        ],
+        "scope": "ERR014/043/044 conservative guards; no MRAM programming or NOR geometry",
+        "workflow": "Cross-stage parallel hardware regressions"
+      }
     },
     {
       "id": "boot-reset",
@@ -222,7 +233,7 @@
       "stages": [
         "H10"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Identify supported BLEC/HCI registers and transport from authoritative sources; isolate explicit observations and error paths.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -230,8 +241,17 @@
         "Controller readiness, actual HCI and physical radio traffic"
       ],
       "regression": [
-        "test_blec_pin_reference.py"
-      ]
+        "test_blec_pin_reference.py",
+        "test_ble_hci_reference.py"
+      ],
+      "pending": {
+        "files": [
+          "hardware/ble_hci_reference.py",
+          "tests/test_ble_hci_reference.py"
+        ],
+        "scope": "Explicit BLEC mode and HCI ready observations; no SPI traffic or auto-ready",
+        "workflow": "Cross-stage parallel hardware regressions"
+      }
     },
     {
       "id": "sensors-touch-audio",
