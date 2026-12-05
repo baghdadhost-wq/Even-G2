@@ -8,9 +8,9 @@
   ],
   "policy": "Parallel isolated work across hardware stages; shared-board integration serialized and acceptance dependencies unchanged. Ready means research/isolated implementation, not release approval.",
   "checkpoint": {
-    "reviewed_commit": "c5dad0e21789cd3c02525fc9c6a389ba140b2210",
+    "reviewed_commit": "2a5e64443b18e33bb073fafa11d6021b83f7026c",
     "host_tests": 145,
-    "host_run": 47539046057,
+    "host_run": 47539510896,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
     "foundation_run": 47539193605,
@@ -18,12 +18,37 @@
     "stock_full_boot": false,
     "os_unlocked": false,
     "cross_stage": {
-      "run": 47539193614,
-      "join_job": 145733475425,
+      "run": 47539510942,
+      "join_job": 145734501832,
       "tracks_passed": 14,
       "scope": "host regressions"
     },
-    "pending_runs": []
+    "pending_runs": [
+      {
+        "run": 47539510911,
+        "scope": "integration",
+        "jobs": [
+          {
+            "id": 145734368472,
+            "name": "native-mspi",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      },
+      {
+        "run": 47539510884,
+        "scope": "foundation",
+        "jobs": [
+          {
+            "id": 145734368402,
+            "name": "native",
+            "status": "in_progress",
+            "conclusion": null
+          }
+        ]
+      }
+    ]
   },
   "tracks": [
     {
@@ -110,7 +135,10 @@
           "hardware/mspi_irq_evidence.py"
         ],
         "scope": "Guest PIO programs NOR, then DMA P2M copies 8 bytes to actual SYSRAM, completion IRQ and sentinel guards; host event, candidate only",
-        "workflow": "Integrated controller and stock boundary diagnostics"
+        "workflow": "Integrated controller and stock boundary diagnostics",
+        "run": 47539510911,
+        "job": 145734368472,
+        "conclusion": null
       }
     },
     {
@@ -215,7 +243,7 @@
       ],
       "status": "ready",
       "kind": "isolated_research",
-      "next": "Investigate GPU command-list fetch and execution semantics, no fake completion.",
+      "next": "Audit pinned upstream GPU command interpreter and extract only independently supported command semantics; legacy target_display.py scenario and shader hooks cannot qualify production GPU.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "GPU bus, execution, reset and timing"
