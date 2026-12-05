@@ -1,5 +1,6 @@
 """Isolated future-tick compare reference, with explicit selected-source edges.
-Compare event at equality (SCMPR description); no zero-delta or physical timing claim.
+Ideal mathematical oracle only: omits ERR029 synchronization delays.
+Not eligible for native/stock integration; see stimer_constraints.py.
 """
 from .stimer_reference import STimer,BASE,FREEZE,CLEAR,WORD,UnknownTimer
 class CompareTimer(STimer):
