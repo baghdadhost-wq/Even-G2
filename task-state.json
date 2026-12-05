@@ -69,7 +69,12 @@
     {
       "id": "HW04",
       "status": "blocked",
-      "scope": "GPU, radio, sensors, power, dual temples; isolated UART FIFO and BLEC pin reference tests verified, no live transport or physical wiring"
+      "scope": "GPU, radio, sensors, power, dual temples; isolated UART FIFO and BLEC pin reference tests verified, no live transport or physical wiring; native UART0 stable FIFO DR/FR isolated guest diagnostic passed, GPU surface subset pending CI; no actual FPC, GPU execution or physical evidence",
+      "native_uart": {
+        "commit": "b757c014bf27444f889a9aa931f814c9adc9cad8",
+        "run": 47533305703,
+        "job": 145715104409
+      }
     },
     {
       "id": "HW05",

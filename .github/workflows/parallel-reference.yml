@@ -1,7 +1,7 @@
 name: Parallel hardware reference lanes
 on:
   push:
-    paths: ['hardware/uart_mmio_reference.py','hardware/display_reference.py','tests/test_uart_mmio_reference.py','tests/test_display_reference.py','hardware/uart_fifo_reference.py','hardware/blec_pin_reference.py','tests/test_uart_fifo_reference.py','tests/test_blec_pin_reference.py','hardware/shadow_reference.py','hardware/stimer_reference.py','hardware/gpio_input_reference.py','hardware/pincfg_reference.*','hardware/padkey_reference.*','hardware/gpio.py','tests/test_shadow_reference.py','tests/test_stimer_reference.py','tests/test_gpio_input_reference.py','hardware/variant_reference.py','hardware/info_reference.py','hardware/stimer_compare_reference.py','tests/test_variant_reference.py','tests/test_info_reference.py','tests/test_stimer_compare_reference.py','parallel-work.json','.github/workflows/parallel-reference.yml']
+    paths: ['hardware/gpu_surface_reference.py','tests/test_gpu_surface_reference.py','hardware/uart_mmio_reference.py','hardware/display_reference.py','tests/test_uart_mmio_reference.py','tests/test_display_reference.py','hardware/uart_fifo_reference.py','hardware/blec_pin_reference.py','tests/test_uart_fifo_reference.py','tests/test_blec_pin_reference.py','hardware/shadow_reference.py','hardware/stimer_reference.py','hardware/gpio_input_reference.py','hardware/pincfg_reference.*','hardware/padkey_reference.*','hardware/gpio.py','tests/test_shadow_reference.py','tests/test_stimer_reference.py','tests/test_gpio_input_reference.py','hardware/variant_reference.py','hardware/info_reference.py','hardware/stimer_compare_reference.py','tests/test_variant_reference.py','tests/test_info_reference.py','tests/test_stimer_compare_reference.py','parallel-work.json','.github/workflows/parallel-reference.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 5
     strategy:
       fail-fast: false
-      max-parallel: 10
+      max-parallel: 11
       matrix:
         include:
           - lane: shadow
@@ -38,6 +38,9 @@ jobs:
             module: uart_mmio_reference
           - lane: display
             module: display_reference
+          - lane: gpu-surfaces
+            module: gpu_surface_reference
+            source: gpu
     steps:
       - uses: actions/checkout@v5
       - name: Verify pinned SDK evidence

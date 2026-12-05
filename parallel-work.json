@@ -299,23 +299,41 @@
     {
       "id": "native_uart",
       "stage": "H08",
-      "status": "implementation_pending_ci",
+      "status": "native_diagnostic_verified",
       "files": [
         "hardware/uart_native.cs",
         "guest/uart.c",
         "uart_probe.py"
       ],
       "integration_blocked_by": [
-        "native CI result",
         "actual FIFO configuration, FPC wiring, baud and IRQ behavior",
         "physical line timing"
+      ],
+      "evidence": {
+        "commit": "b757c014bf27444f889a9aa931f814c9adc9cad8",
+        "run": 47533305703,
+        "job": 145715104409,
+        "scope": "Cortex-M55 guest DR/FR positive and unsupported +0x2c abort; 32 TX and RX ordered words, CFSR/HFSR zero; no timing or physical proof"
+      }
+    },
+    {
+      "id": "gpu_surfaces",
+      "stage": "H09",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/gpu_surface_reference.py",
+        "tests/test_gpu_surface_reference.py"
+      ],
+      "integration_blocked_by": [
+        "source verification and reference CI",
+        "actual GPU reset/power/command processing, memory bus and physical panel timing"
       ]
     }
   ],
   "release_qualified": false,
   "join": {
-    "run": 47532296629,
-    "job": 145712060200,
+    "run": 47533305638,
+    "job": 145715162396,
     "tests": 94,
     "conclusion": "success",
     "qualification": "blocked"
