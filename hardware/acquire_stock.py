@@ -9,6 +9,7 @@ import sys
 import tempfile
 import urllib.request
 from . import audit,nvm
+from .components import inventory as component_inventory
 
 URL="https://cdn.evenreal.co/firmware/a0d486afe862a9121657477b98667c95.bin"
 SHA="363198f8d543a5c1181d8a213e9077285cb865700a1885c8dc7c1b9324fd0e05"
@@ -38,7 +39,9 @@ def parser(repo):
 def run(repo):
     m=parser(repo)
     data=download()
-    components={c.name:c.payload for c in m.parse_bundle(data)}
+    parsed=m.parse_bundle(data)
+    verified=component_inventory(parsed)
+    components={c.name:c.payload for c in parsed}
     pins=nvm.REFERENCE["stock_reference"]
     with tempfile.TemporaryDirectory(prefix="even-g2-private-") as temp:
         p=Path(temp)
@@ -46,6 +49,7 @@ def run(repo):
         (p/"main.bin").write_bytes(components["ota/s200_firmware_ota.bin"][32:])
         nvm.preflight(p/"boot.bin",p/"main.bin")
     return {"status":"verified_stock_input_identity","version":pins["version"],
+            "component_names":verified,"component_count":len(verified),
             "bundle_bytes":len(data),"bundle_sha256":SHA,
             "boot_bytes":pins["boot"]["bytes"],"main_bytes":pins["main"]["bytes"],
             "firmware_boot":False,"physical_parity":False}
