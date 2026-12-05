@@ -138,13 +138,16 @@
           "hardware/mspi_nor_native.cs",
           "guest/mspi_irq.c",
           "mspi_irq_probe.py",
-          "hardware/mspi_irq_evidence.py"
+          "hardware/mspi_irq_evidence.py",
+          "guest/mspi_irq.ld"
         ],
         "scope": "MSPI command completion IRQ, mask/clear, pending erase cancellation and committed retention in isolated fixture",
         "workflow": "Integrated controller and stock boundary diagnostics",
-        "run": 47539046077,
-        "job": 145732917935,
-        "conclusion": "failure"
+        "previous_failure": {
+          "run": 47539046077,
+          "job": 145732917935,
+          "reason": "linker fixed 64-byte vector assertion; IRQ21 needs 38 entries (152 bytes)"
+        }
       }
     },
     {

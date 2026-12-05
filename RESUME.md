@@ -29,3 +29,5 @@ Latest batch: NOR commands, MPU privilege, DSI configuration. See exact per-lane
 Integration priority: check native MSPI/NOR and stock-boundary diagnostic CI, then extend actual guest-visible controller behavior and resolve stock blockers without guesses. See work-queue.json.
 
 Prior integrated MSPI and exact-stock boundaries passed. New batch MSPI IRQ/reset and paired native UART pending CI; verify actual jobs and preserve blockers.
+
+Paired UART passed. MSPI IRQ link failure corrected with separate exact-size vector linker; check new CI before marking IRQ/reset verified.

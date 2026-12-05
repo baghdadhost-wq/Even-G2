@@ -13,7 +13,7 @@ def run():
     if ident!=p["id"]+" "+p["platform"]:raise ValueError("native image mismatch")
     with tempfile.TemporaryDirectory(prefix="g2-mspi-") as folder:
         d=Path(folder);d.chmod(0o755)
-        subprocess.run(["clang","--target=arm-none-eabi","-mcpu=cortex-m55","-mthumb","-mfloat-abi=soft","-ffreestanding","-fno-builtin","-fno-stack-protector","-nostdlib","-fuse-ld=lld","-O2","-Wall","-Wextra","-Werror",f"-Wl,-T,{ROOT/'guest/probe.ld'}",str(ROOT/"guest/mspi_irq.c"),"-o",str(d/"guest.elf")],check=True)
+        subprocess.run(["clang","--target=arm-none-eabi","-mcpu=cortex-m55","-mthumb","-mfloat-abi=soft","-ffreestanding","-fno-builtin","-fno-stack-protector","-nostdlib","-fuse-ld=lld","-O2","-Wall","-Wextra","-Werror",f"-Wl,-T,{ROOT/'guest/mspi_irq.ld'}",str(ROOT/"guest/mspi_irq.c"),"-o",str(d/"guest.elf")],check=True)
         subprocess.run(["llvm-objcopy","-O","binary",str(d/"guest.elf"),str(d/"program.bin")],check=True)
         raw=(d/"program.bin").read_bytes()
         if not 64<len(raw)<=65536:raise ValueError("fixture size")
