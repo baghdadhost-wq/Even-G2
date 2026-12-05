@@ -20,9 +20,11 @@ class PowerReferenceTests(unittest.TestCase):
         for log in (stop,marker+marker+stop,marker.replace("20000009","2000000D")+stop):
             with self.assertRaises(ValueError):classify(log,"boot",True)
         with self.assertRaises(ValueError):classify(marker+stop,"boot")
-    def test_zero_itcm_diagnostic(self):
+    def test_delay_progress(self):
         prefix="Loading block\nSetting initial values:\nG2_REFERENCE_RESET_READ address=40021000 value=20000009\n"
-        result=classify(prefix+"0x42\n0x0\n0x0\n0x0\n0x0\n","main",True)
-        self.assertEqual(result["status"],"bounded_window_ended_in_zero_itcm")
-        for words in ([0x42,0,0,1,0],[0x42,0,0,0,1],[0x42,0,1,0,0],[0x80,0,0,0,0]):
-            with self.assertRaises(ValueError):classify(prefix+"\n".join(map(hex,words)),"main",True)
+        a=[0x42,100,0,0,0xd1fd3801,0x4770]
+        b=[0x42,90,0,0,0xd1fd3801,0x4770]
+        def log(x,y):return prefix+"\n".join(map(hex,x+y))
+        self.assertEqual(classify(log(a,b),"main",True)["status"],"bounded_window_delay_loop_progress")
+        for bad in ([0x42,100,0,0,0xd1fd3801,0x4770],[0x42,101,0,0,0xd1fd3801,0x4770],[0x42,90,0,0,0,0],[0x80,90,0,0,0xd1fd3801,0x4770]):
+            with self.assertRaises(ValueError):classify(log(a,bad),"main",True)
