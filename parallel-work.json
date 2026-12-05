@@ -61,12 +61,75 @@
         "tests": 3,
         "scope": "host reference only"
       }
+    },
+    {
+      "id": "variant",
+      "stage": "H05",
+      "status": "reference_tests_verified",
+      "files": [
+        "hardware/variant_reference.py",
+        "tests/test_variant_reference.py"
+      ],
+      "integration_blocked_by": [
+        "actual G2 stepping",
+        "device pin map and wiring"
+      ],
+      "evidence": {
+        "commit": "c562e6c3a217968e311ffb7240e418d21ddd642d",
+        "run": 47530641888,
+        "job": 145706816428,
+        "tests": 3,
+        "scope": "host reference only"
+      }
+    },
+    {
+      "id": "info",
+      "stage": "H06",
+      "status": "reference_tests_verified",
+      "files": [
+        "hardware/info_reference.py",
+        "tests/test_info_reference.py"
+      ],
+      "integration_blocked_by": [
+        "actual information space availability",
+        "observed OTP/CPU power state",
+        "authorized non-secret hardware evidence"
+      ],
+      "evidence": {
+        "commit": "c562e6c3a217968e311ffb7240e418d21ddd642d",
+        "run": 47530641888,
+        "job": 145706816389,
+        "tests": 3,
+        "scope": "host reference only"
+      }
+    },
+    {
+      "id": "compare",
+      "stage": "H07",
+      "status": "reference_tests_verified",
+      "files": [
+        "hardware/stimer_compare_reference.py",
+        "tests/test_stimer_compare_reference.py"
+      ],
+      "integration_blocked_by": [
+        "actual timer clock and compare edge behavior",
+        "native NVIC integration",
+        "unidentified offset 0x5c"
+      ],
+      "evidence": {
+        "commit": "c562e6c3a217968e311ffb7240e418d21ddd642d",
+        "run": 47530641888,
+        "job": 145706816350,
+        "tests": 3,
+        "scope": "host reference only"
+      }
     }
   ],
   "release_qualified": false,
   "join": {
-    "job": 145701736237,
-    "tests": 67,
+    "job": 145706866077,
+    "run": 47530641888,
+    "tests": 76,
     "conclusion": "success",
     "qualification": "blocked"
   },
@@ -77,5 +140,6 @@
       145701689335
     ],
     "conclusion": "success"
-  }
+  },
+  "latest_static_evidence": "hardware/parallel_dependencies_evidence.json"
 }
