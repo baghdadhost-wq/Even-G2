@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Antmicro.Renode.Core;
 using Antmicro.Renode.Peripherals;
 using Antmicro.Renode.Peripherals.Bus;
 using Antmicro.Renode.Peripherals.CPU;
@@ -13,11 +14,13 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         private readonly byte[] data=new byte[8192];
         private readonly Queue<uint> rx=new Queue<uint>();
         private readonly List<byte> tx=new List<byte>();
-        private uint ctrl, cfg, address, instruction, ctl1;
+        private uint ctrl, cfg, address, instruction, ctl1, irqEnable, irqStatus;
+        public GPIO IRQ21 { get; private set; }
+        private void UpdateIrq(){IRQ21.Set((irqEnable&irqStatus&1)!=0);}
         private bool ready, four, wel, transfer, pending;
         private uint op, count, target;
         private const uint Start=0x1000;
-        public G2MspiNor(){for(int i=0;i<data.Length;i++)data[i]=255;}
+        public G2MspiNor(){IRQ21=new GPIO();for(int i=0;i<data.Length;i++)data[i]=255;}
         private void Reject(long offset)
         {
             Console.WriteLine("G2_MSPI_REJECT offset={0:X}",offset);
@@ -29,6 +32,8 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         {
             switch(offset){
                 case 0:return ctrl;
+                case 0x200:return irqEnable;
+                case 0x204:return irqStatus;
                 case 0x18:return (uint)((tx.Count+3)/4);
                 case 0x1c:return (uint)rx.Count;
                 case 0x14:if(rx.Count>0)return rx.Dequeue();break;
@@ -38,6 +43,11 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         public void WriteDoubleWord(long offset,uint value)
         {
             if(!ready){Reject(offset);return;}
+            if(offset==0x200 || offset==0x208 || offset==0x20c){
+                if(value>1){Reject(offset);return;}
+                if(offset==0x200)irqEnable=value;else if(offset==0x208)irqStatus&=~value;else irqStatus|=value;
+                UpdateIrq();return;
+            }
             if(offset==0x10){
                 if(!transfer||op!=2||tx.Count>=count){Reject(offset);return;}
                 for(int i=0;i<4 && tx.Count<count;i++)tx.Add((byte)(value>>(8*i)));
@@ -78,7 +88,7 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
                     rx.Enqueue(v);
                 }
             }
-            transfer=false;ctrl=(ctrl&~7u)|2u;tx.Clear();
+            transfer=false;ctrl=(ctrl&~7u)|2u;tx.Clear();irqStatus|=1;UpdateIrq();
         }
         private uint flashOp,flashTarget;
         private byte[] flashBytes;
@@ -93,6 +103,6 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
             }
             pending=false;wel=false;flashBytes=null;
         }
-        public void Reset(){ready=four=wel=transfer=pending=false;ctrl=cfg=address=instruction=ctl1=0;rx.Clear();tx.Clear();flashBytes=null;}
+        public void Reset(){ready=four=wel=transfer=pending=false;ctrl=cfg=address=instruction=ctl1=0;rx.Clear();tx.Clear();flashBytes=null;irqEnable=irqStatus=0;UpdateIrq();}
     }
 }

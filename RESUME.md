@@ -27,3 +27,5 @@ Previous GPU descriptor and foundation passed. NOR and memory power reference te
 Latest batch: NOR commands, MPU privilege, DSI configuration. See exact per-lane evidence and outstanding runs in work-queue.json. No physical parity or OS work.
 
 Integration priority: check native MSPI/NOR and stock-boundary diagnostic CI, then extend actual guest-visible controller behavior and resolve stock blockers without guesses. See work-queue.json.
+
+Prior integrated MSPI and exact-stock boundaries passed. New batch MSPI IRQ/reset and paired native UART pending CI; verify actual jobs and preserve blockers.

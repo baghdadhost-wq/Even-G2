@@ -722,16 +722,21 @@
     {
       "id": "native_mspi_nor",
       "stage": "H06",
-      "status": "implementation_pending_ci",
+      "status": "native_diagnostic_verified",
       "files": [
         "hardware/mspi_nor_native.cs",
         "guest/mspi_nor.c",
         "mspi_nor_probe.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Exact physical NOR/MRAM geometry, controller timing and reset retention"
-      ]
+      ],
+      "evidence": {
+        "commit": "0898d6a8ef1200403d6e5ff618abc1b8874425b2",
+        "run": 47538565167,
+        "job": 145731420050,
+        "scope": "Integrated guest MMIO, PIO, FIFO and candidate NOR backing; explicit service/commit events only"
+      }
     },
     {
       "id": "stock_boundary_regression",
@@ -750,6 +755,35 @@
         "job": 145731419766,
         "scope": "Re-execute exact stock entry diagnostics and require both historical stops; no real reset/boot"
       }
+    },
+    {
+      "id": "native_mspi_irq",
+      "stage": "H06",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/mspi_nor_native.cs",
+        "guest/mspi_irq.c",
+        "mspi_irq_probe.py",
+        "hardware/mspi_irq_evidence.py"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Exact physical NOR/MRAM geometry, controller timing and reset retention"
+      ]
+    },
+    {
+      "id": "native_uart_pair",
+      "stage": "H08",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/uart_pair_native.cs",
+        "guest/uart_pair.c",
+        "uart_pair_probe.py"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Actual both-temple routing, baud, IRQ, link/error traces"
+      ]
     }
   ],
   "release_qualified": false,

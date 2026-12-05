@@ -13,7 +13,7 @@
     "host_run": 47538565160,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
-    "foundation_run": 47538044058,
+    "foundation_run": 47538565189,
     "physical_parity": false,
     "stock_full_boot": false,
     "os_unlocked": false,
@@ -23,50 +23,7 @@
       "tracks_passed": 14,
       "scope": "host regressions"
     },
-    "pending_runs": [
-      {
-        "run": 47538565154,
-        "scope": "Native GPU reference diagnostic",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "run": 47538565235,
-        "scope": "Native GPU command descriptor diagnostic",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "run": 47538565189,
-        "scope": "Hardware foundation",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "run": 47538565170,
-        "scope": "Native UART reference diagnostic",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "run": 47538565182,
-        "scope": "Native DSI configuration diagnostic",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "run": 47538565167,
-        "scope": "Integrated controller and stock boundary diagnostics",
-        "status": "in_progress",
-        "conclusion": null
-      },
-      {
-        "run": 47538565184,
-        "scope": "Native timer and power observation",
-        "status": "queued",
-        "conclusion": null
-      }
-    ]
+    "pending_runs": []
   },
   "tracks": [
     {
@@ -140,23 +97,20 @@
         "test_nor_command_reference.py"
       ],
       "last_verified": {
-        "commit": "23de2b77e3da342f9d89d2dda24d97672a3c220e",
-        "run": 47538043947,
-        "job": 145729802733,
-        "scope": "Logical NOR command subset; no native MMIO",
-        "tests": 3
+        "commit": "0898d6a8ef1200403d6e5ff618abc1b8874425b2",
+        "run": 47538565167,
+        "job": 145731420050,
+        "scope": "Integrated guest MMIO, PIO, FIFO and candidate NOR backing; explicit service/commit events only"
       },
       "pending": {
         "files": [
           "hardware/mspi_nor_native.cs",
-          "guest/mspi_nor.c",
-          "mspi_nor_probe.py"
+          "guest/mspi_irq.c",
+          "mspi_irq_probe.py",
+          "hardware/mspi_irq_evidence.py"
         ],
-        "scope": "Integrated guest MMIO, PIO, FIFO and candidate NOR backing; explicit service/commit events only",
-        "workflow": "Integrated controller and stock boundary diagnostics",
-        "run": 47538565167,
-        "job": 145731420050,
-        "conclusion": null
+        "scope": "MSPI command completion IRQ, mask/clear, pending erase cancellation and committed retention in isolated fixture",
+        "workflow": "Integrated controller and stock boundary diagnostics"
       }
     },
     {
@@ -167,7 +121,7 @@
       ],
       "status": "ready",
       "kind": "isolated_research",
-      "next": "Research reset/ROM and SHADOWVALID/OTP handoff; extend observation contracts and strict stock-stop tests only when independently supported.",
+      "next": "Obtain independently observed SHADOWVALID/OTP handoff; CMSIS still reserves STIMER+0x5c. Do not synthesize either.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Real reset handoff and private authorized device evidence; no fake OTP"
@@ -235,7 +189,7 @@
       "stages": [
         "H08"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Research actual FPC wiring, clock and baud configuration.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -253,6 +207,15 @@
         "job": 145724656759,
         "scope": "Stable UART line configuration and divisor fields, no clock or FPC timing",
         "tests": 3
+      },
+      "pending": {
+        "files": [
+          "hardware/uart_pair_native.cs",
+          "guest/uart_pair.c",
+          "uart_pair_probe.py"
+        ],
+        "scope": "Two independent CPU guests exchange 32 FIFO bytes each direction under explicit host delivery; no physical FPC",
+        "workflow": "Integrated controller and stock boundary diagnostics"
       }
     },
     {

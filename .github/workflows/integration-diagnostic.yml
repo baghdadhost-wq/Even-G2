@@ -1,7 +1,7 @@
 name: Integrated controller and stock boundary diagnostics
 on:
   push:
-    paths: ['hardware/mspi_nor_native.cs','guest/mspi_nor.c','mspi_nor_probe.py','stock_boundary_regression.py','tests/test_stock_boundary_regression.py','.github/workflows/integration-diagnostic.yml']
+    paths: ['guest/mspi_irq.c','mspi_irq_probe.py','hardware/uart_pair_native.cs','guest/uart_pair.c','uart_pair_probe.py','hardware/mspi_irq_evidence.py','hardware/mspi_nor_native.cs','guest/mspi_nor.c','mspi_nor_probe.py','stock_boundary_regression.py','tests/test_stock_boundary_regression.py','.github/workflows/integration-diagnostic.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +18,19 @@ jobs:
           curl --fail --silent --show-error --location --max-time 45 https://raw.githubusercontent.com/hmmhmmhm/blackwall/f8f632ae0a8e6146dfbbe6279b440ac8c82ccefa/tools/renode-mspi1-pio.cs -o "$RUNNER_TEMP/mspi.cs"
           test "$(git hash-object "$RUNNER_TEMP/mspi.cs")" = a3e3e25f1d853b92efccef5e06393bc4b3e162ab
       - run: python3 mspi_nor_probe.py
+      - name: Verify interrupt layout and reserved timer offset
+        run: |
+          curl --fail --silent --show-error --location --max-time 45 https://raw.githubusercontent.com/zephyrproject-rtos/hal_ambiq/5efc0228528a8adce5eae0d226fac85d2551eb3b/CMSIS/AmbiqMicro/Include/apollo510.h -o "$RUNNER_TEMP/apollo510.h"
+          python3 hardware/mspi_irq_evidence.py "$RUNNER_TEMP/apollo510.h"
+      - run: python3 mspi_irq_probe.py
+  uart-pair:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker pull --platform linux/arm64 ghcr.io/hmmhmmhm/blackwall-renode@sha256:4f5f20c390e8c0d2b6336cdb708023cd2110e98ebaed9ae59f995bc057cbc0f8
+      - run: sudo apt-get update && sudo apt-get install -y clang lld llvm
+      - run: python3 uart_pair_probe.py
   stock-boundaries:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
@@ -31,7 +44,7 @@ jobs:
       - run: docker pull --platform linux/arm64 ghcr.io/hmmhmmhm/blackwall-renode@sha256:4f5f20c390e8c0d2b6336cdb708023cd2110e98ebaed9ae59f995bc057cbc0f8
       - run: python3 stock_boundary_regression.py "$RUNNER_TEMP/blackwall"
   join:
-    needs: [native-mspi, stock-boundaries]
+    needs: [native-mspi, uart-pair, stock-boundaries]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
