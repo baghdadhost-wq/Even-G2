@@ -12,7 +12,7 @@
     {
       "id": "HW02",
       "status": "in_progress",
-      "scope": "Historical audit, dual CPU, native GPIO known and unknown diagnostic, architectural IRQ verified; physical wiring, actual GPIO IRQ, FPC and silicon evidence open",
+      "scope": "Historical audit, dual CPU, native GPIO known and unknown diagnostic, architectural IRQ verified; physical wiring, actual GPIO IRQ, FPC and silicon evidence open; FCC sample AP510BFA markings on two board sets and separate BLE antennas corroborated; role/clock/wiring and user revision still open",
       "evidence": {
         "commit": "e8f67eeac71df36d308835c1cbc1feaeaca89d12",
         "run": 47523672029
@@ -21,10 +21,18 @@
     {
       "id": "HW03",
       "status": "blocked",
-      "scope": "NVM reference map, exact stock input identity and read-only image validation verified; real NVM controller, Boot ROM, reset, actual clocks and TrustZone remain blocked",
+      "scope": "NVM reference map, exact stock input identity and read-only image validation verified; real NVM controller, Boot ROM, reset, actual clocks and TrustZone remain blocked; reference reset-domain effects and POR 500-us deadline tested in isolation, native reset path not implemented",
       "preflight": {
         "commit": "74364f21160302c1547b013b2a9683ed7d75efc1",
         "run": 47523885598
+      },
+      "reset_reference": {
+        "commit": "77d247e3d50460600d449353656c512b45deb918",
+        "run": 47525110595
+      },
+      "stock_components": {
+        "commit": "e00134414d34969923061d5955d5c3a7e9397180",
+        "run": 47525198975
       }
     },
     {
@@ -54,5 +62,6 @@
       "status": "blocked",
       "scope": "Actual replacement main firmware remains gated by phase 1; original guest qualification source and replacement acceptance plan exist"
     }
-  ]
+  ],
+  "milestone_graph": "milestones.json"
 }
