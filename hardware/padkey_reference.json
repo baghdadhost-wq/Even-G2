@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "source": {
+    "repository": "https://github.com/zephyrproject-rtos/hal_ambiq",
+    "revision": "5efc0228528a8adce5eae0d226fac85d2551eb3b",
+    "path": "docs/apollo510/pages/gpio_regs.html",
+    "blob": "47c8d473d36add0ee07a7bbdb1d16b1537f1ef3e"
+  },
+  "register": "PADKEY",
+  "address": "0x40010400",
+  "reset": 0,
+  "unlock_key": 115,
+  "scope": "Only documented key register state, not PINCFG or electrical state; other writes rejected as diagnostic unknown",
+  "unknown": [
+    "actual pad configuration",
+    "physical pins",
+    "other key values",
+    "native GPIO write protection effects"
+  ],
+  "physical_qualification": false
+}
