@@ -35,7 +35,7 @@ def board():
         images+=f"{role}image: Memory.MappedMemory @ sysbus {spec['address']:#x}\n    size: {aligned:#x}\n"
     return s.replace(marker,images)+"\nunsupported: Miscellaneous.G2FirstUnsupported @ sysbus 0x40000000\n"
 
-def classify(log,role,reference_reset=False,padkey_reference=False):
+def classify(log,role,reference_reset=False,padkey_reference=False,pincfg_reference=False):
     match=PATTERN.search(log)
     if not match:
         # Allowlisted diagnostic categories, never publish the raw firmware trace.
@@ -72,7 +72,7 @@ def classify(log,role,reference_reset=False,padkey_reference=False):
                            "itcm_initialized":all(x[4]!=0 and x[5]!=0 for x in (a,b)),
                            "delay_opcodes_match":delay_opcodes(a) and delay_opcodes(b),
                            "counter_decreased":0<b[1]<a[1]})
-            if (reference_reset and snapshots==[f"{reset_word():08X}"]
+            if (reference_reset and not padkey_reference and not pincfg_reference and snapshots==[f"{reset_word():08X}"]
                     and reasons==["loaded","cpu_start"]
                     and a[0] in (0x40,0x42) and b[0] in (0x40,0x42)
                     and report["faults_zero"] and report["delay_opcodes_match"]
@@ -102,13 +102,23 @@ def classify(log,role,reference_reset=False,padkey_reference=False):
     if not reference_reset and snapshots:
         raise ValueError("baseline unexpectedly enabled reset snapshot")
     pad_writes=re.findall(r"G2_PADKEY_WRITE value=([0-9A-Fa-f]{8})",log[:match.start()])
-    if padkey_reference and (role!="boot" or pad_writes!=["00000073"]):
+    pins=re.findall(r"G2_PINCFG_WRITE pin=(\d+)",log[:match.start()])
+    if pincfg_reference:
+        if not padkey_reference or not reference_reset or role!="boot" or not pins or any(int(x)>=224 for x in pins):
+            raise ValueError("missing PINCFG reference evidence")
+        # Verify every reported pin write occurred under an explicit unlock.
+        unlocked=False
+        for event in re.finditer(r"G2_PADKEY_WRITE value=([0-9A-Fa-f]{8})|G2_PINCFG_WRITE pin=(\d+)",log[:match.start()]):
+            if event[1] is not None:unlocked=event[1]=="00000073"
+            elif not unlocked:raise ValueError("PINCFG write without unlock")
+    elif pins:raise ValueError("unexpected PINCFG reference")
+    if padkey_reference and not pincfg_reference and (role!="boot" or pad_writes!=["00000073"]):
         raise ValueError("missing expected documented PADKEY unlock before next boundary")
     if not padkey_reference and pad_writes:
         raise ValueError("unexpected PADKEY reference")
-    return {"role":role,"reference_reset_snapshot":reference_reset,"padkey_reference":padkey_reference,"status":"stopped_at_unsupported_mmio","pc":f"0x{pc:08x}","address":f"0x{address:08x}","operation":op,"width_bytes":width,"firmware_boot":False,"physical_parity":False}
+    return {"role":role,"reference_reset_snapshot":reference_reset,"padkey_reference":padkey_reference,"pincfg_reference":pincfg_reference,"pincfg_writes":len(pins),"status":"stopped_at_unsupported_mmio","pc":f"0x{pc:08x}","address":f"0x{address:08x}","operation":op,"width_bytes":width,"firmware_boot":False,"physical_parity":False}
 
-def execute(d,role,reference_reset=False,padkey_reference=False):
+def execute(d,role,reference_reset=False,padkey_reference=False,pincfg_reference=False):
     p=PINS["renode"]
     name="g2-stock-stop-"+uuid.uuid4().hex
     cmd=["docker","run","-i","--name",name,"--rm","--pull","never","--platform",p["platform"],
@@ -132,12 +142,13 @@ def execute(d,role,reference_reset=False,padkey_reference=False):
                     try:proc.wait(timeout=5)
                     except subprocess.TimeoutExpired:proc.kill();proc.wait()
         log=(d/"private.log").read_text(errors="replace")
-        return classify(log,role,reference_reset,padkey_reference)
+        return classify(log,role,reference_reset,padkey_reference,pincfg_reference)
     finally:
         if r is not None:os.close(r)
         os.close(w)
 
-def run(upstream,bundle=None,reference_reset=False,padkey_reference=False,selected_role=None):
+def run(upstream,bundle=None,reference_reset=False,padkey_reference=False,selected_role=None,pincfg_reference=False):
+    if pincfg_reference and not padkey_reference:raise ValueError('PINCFG requires PADKEY reference')
     if padkey_reference and (not reference_reset or selected_role!='boot'):raise ValueError('PADKEY requires explicit boot-only reference scenario')
     data=Path(bundle).read_bytes() if bundle else acquire_stock.download()
     if len(data)!=acquire_stock.SIZE or hashlib.sha256(data).hexdigest()!=acquire_stock.SHA:
@@ -162,11 +173,12 @@ def run(upstream,bundle=None,reference_reset=False,padkey_reference=False,select
             lines=['include @/work/stop.cs','mach create "g2-stock-entry-diagnostic"','machine LoadPlatformDescription @/work/board.repl',
                    *(['sysbus.unsupported EnableReferenceResetSnapshot'] if reference_reset else []),
                    *(['sysbus.unsupported EnablePadKeyReference'] if padkey_reference else []),
+                   *(['sysbus.unsupported EnablePinConfigReference'] if pincfg_reference else []),
                    'sysbus LoadBinary @/work/boot.bin 0x410000','sysbus LoadBinary @/work/main.bin 0x438000',
                    f"cpu VectorTableOffset {pins[role]['address']:#x}",'emulation RunFor "1"','cpu PC','cpu GetRegister "R0"','sysbus ReadDoubleWord 0xe000ed28','sysbus ReadDoubleWord 0xe000ed2c','sysbus ReadDoubleWord 0x40','sysbus ReadDoubleWord 0x44',
                    'emulation RunFor "4"','cpu PC','cpu GetRegister "R0"','sysbus ReadDoubleWord 0xe000ed28','sysbus ReadDoubleWord 0xe000ed2c','sysbus ReadDoubleWord 0x40','sysbus ReadDoubleWord 0x44','quit','']
             (d/"probe.resc").write_text("\n".join(lines))
-            try: print(json.dumps(execute(d,role,reference_reset,padkey_reference)),flush=True)
+            try: print(json.dumps(execute(d,role,reference_reset,padkey_reference,pincfg_reference)),flush=True)
             except Exception as exc:
                 # No raw private trace or vendor bytes in Actions.
                 print(json.dumps({"role":role,"status":"inconclusive","error_type":type(exc).__name__,"reason":str(exc) if isinstance(exc,ValueError) else "execution or setup failure","firmware_boot":False}),flush=True)
@@ -174,9 +186,9 @@ def run(upstream,bundle=None,reference_reset=False,padkey_reference=False,select
     return 1 if failed else 0
 
 if __name__=="__main__":
-    ap=argparse.ArgumentParser();ap.add_argument("blackwall");ap.add_argument("--bundle");ap.add_argument("--reference-reset-read",action="store_true");ap.add_argument("--padkey-reference",action="store_true");ap.add_argument("--role",choices=["boot","main"])
+    ap=argparse.ArgumentParser();ap.add_argument("blackwall");ap.add_argument("--bundle");ap.add_argument("--reference-reset-read",action="store_true");ap.add_argument("--padkey-reference",action="store_true");ap.add_argument("--role",choices=["boot","main"]);ap.add_argument("--pincfg-reference",action="store_true")
     args=ap.parse_args()
-    try: raise SystemExit(run(args.blackwall,args.bundle,args.reference_reset_read,args.padkey_reference,args.role))
+    try: raise SystemExit(run(args.blackwall,args.bundle,args.reference_reset_read,args.padkey_reference,args.role,args.pincfg_reference))
     except Exception as e:
         print(json.dumps({"status":"setup_failed","error_type":type(e).__name__,"firmware_boot":False}))
         raise SystemExit(1)
