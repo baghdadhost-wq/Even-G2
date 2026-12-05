@@ -4,13 +4,15 @@
   "tasks": [
     {
       "id": "HW01",
-      "status": "implemented",
-      "scope": "reference memory and native probe; CI pending"
+      "status": "verified",
+      "scope": "synthetic CPU/reference memory only",
+      "commit": "8644992215891b0825073193ae86892304fef9ca",
+      "run": 47522670960
     },
     {
       "id": "HW02",
-      "status": "ready",
-      "scope": "pin and compare previous board declarations and real silicon evidence"
+      "status": "in_progress",
+      "scope": "exact board audit and host GPIO candidate implemented; physical evidence and native integration open"
     },
     {
       "id": "HW03",
