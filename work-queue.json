@@ -8,9 +8,9 @@
   ],
   "policy": "Parallel isolated work across hardware stages; shared-board integration serialized and acceptance dependencies unchanged. Ready means research/isolated implementation, not release approval.",
   "checkpoint": {
-    "reviewed_commit": "23de2b77e3da342f9d89d2dda24d97672a3c220e",
-    "host_tests": 142,
-    "host_run": 47538043947,
+    "reviewed_commit": "0898d6a8ef1200403d6e5ff618abc1b8874425b2",
+    "host_tests": 145,
+    "host_run": 47538565160,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
     "foundation_run": 47538044058,
@@ -23,7 +23,50 @@
       "tracks_passed": 14,
       "scope": "host regressions"
     },
-    "pending_runs": []
+    "pending_runs": [
+      {
+        "run": 47538565154,
+        "scope": "Native GPU reference diagnostic",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "run": 47538565235,
+        "scope": "Native GPU command descriptor diagnostic",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "run": 47538565189,
+        "scope": "Hardware foundation",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "run": 47538565170,
+        "scope": "Native UART reference diagnostic",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "run": 47538565182,
+        "scope": "Native DSI configuration diagnostic",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "run": 47538565167,
+        "scope": "Integrated controller and stock boundary diagnostics",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "run": 47538565184,
+        "scope": "Native timer and power observation",
+        "status": "queued",
+        "conclusion": null
+      }
+    ]
   },
   "tracks": [
     {
@@ -110,7 +153,10 @@
           "mspi_nor_probe.py"
         ],
         "scope": "Integrated guest MMIO, PIO, FIFO and candidate NOR backing; explicit service/commit events only",
-        "workflow": "Integrated controller and stock boundary diagnostics"
+        "workflow": "Integrated controller and stock boundary diagnostics",
+        "run": 47538565167,
+        "job": 145731420050,
+        "conclusion": null
       }
     },
     {
@@ -335,9 +381,9 @@
       "stages": [
         "H12"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Maintain stock identity and first-stop regression; prepare observation comparison without changing base board or firmware.",
+      "next": "Resolve actual shadow/OTP handoff and undocumented timer register before advancing stock path.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Common board reset-to-runtime, H08-H11 accepted"
@@ -347,13 +393,11 @@
         "test_components.py",
         "test_stock_boundary_regression.py"
       ],
-      "pending": {
-        "files": [
-          "stock_boundary_regression.py",
-          "tests/test_stock_boundary_regression.py"
-        ],
-        "scope": "Re-execute exact stock entry diagnostics and require both historical stops; no real reset/boot",
-        "workflow": "Integrated controller and stock boundary diagnostics"
+      "last_verified": {
+        "commit": "0898d6a8ef1200403d6e5ff618abc1b8874425b2",
+        "run": 47538565167,
+        "job": 145731419766,
+        "scope": "Re-execute exact stock entry diagnostics and require both historical stops; no real reset/boot"
       }
     },
     {

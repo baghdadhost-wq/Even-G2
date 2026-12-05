@@ -736,22 +736,27 @@
     {
       "id": "stock_boundary_regression",
       "stage": "H12",
-      "status": "implementation_pending_ci",
+      "status": "native_diagnostic_verified",
       "files": [
         "stock_boundary_regression.py",
         "tests/test_stock_boundary_regression.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Common board reset-to-runtime, H08-H11 accepted"
-      ]
+      ],
+      "evidence": {
+        "commit": "0898d6a8ef1200403d6e5ff618abc1b8874425b2",
+        "run": 47538565167,
+        "job": 145731419766,
+        "scope": "Re-execute exact stock entry diagnostics and require both historical stops; no real reset/boot"
+      }
     }
   ],
   "release_qualified": false,
   "join": {
-    "run": 47538043947,
-    "job": 145729888548,
-    "tests": 142,
+    "run": 47538565160,
+    "job": 145731519479,
+    "tests": 145,
     "conclusion": "success",
     "qualification": "blocked"
   },
