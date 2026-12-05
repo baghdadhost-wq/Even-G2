@@ -8,15 +8,27 @@
   ],
   "policy": "Parallel isolated work across hardware stages; shared-board integration serialized and acceptance dependencies unchanged. Ready means research/isolated implementation, not release approval.",
   "checkpoint": {
-    "reviewed_commit": "67d23fd208632c95c7468af309a3abac35969239",
-    "host_tests": 98,
-    "host_run": 47533818706,
+    "reviewed_commit": "93777c71615ea7925c68390ec7f8068f0ae990d1",
+    "host_tests": 103,
+    "host_run": 47534181069,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
     "foundation_run": 47533818196,
     "physical_parity": false,
     "stock_full_boot": false,
-    "os_unlocked": false
+    "os_unlocked": false,
+    "cross_stage": {
+      "run": 47534181069,
+      "join_job": 145717910979,
+      "tracks_passed": 14,
+      "scope": "Existing scoped host regressions and queue validation; not new hardware implementation"
+    },
+    "pending_runs": [
+      {
+        "run": 47534181153,
+        "scope": "foundation at queue introduction"
+      }
+    ]
   },
   "tracks": [
     {
