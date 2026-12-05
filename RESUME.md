@@ -8,7 +8,7 @@ Only write to baghdadhost-wq/Even-G2. Faceclaw-Extended, G2-Virtual-Lab and G2-D
 4. Before pushing code, record candidate scope, affected files, pending CI and actual blockers. Update HANDOFF.md and work-queue.json; keep the prior proven checkpoint and failures. After CI finishes, record exact commit/run/job, positive and negative results, limitations, and next step in parallel-work.json and work-queue.json. No fake success or physical parity from synthetic tests.
 5. Serialize common-board integration and run joint regression. Keep original firmware and resources unchanged; no skipped boot checks or automatic successful device replies. No replacement OS until H13 physical qualification. Never flash from CI.
 
-Latest reviewed code: bfcb42d3c38f830a2c64e3636bf530db81dfe6a7. Joint reference CI 47536039510: 121/121 host tests. Native alias and cross-stage/foundation status recorded in work-queue.json. Physical parity, stock boot and OS remain blocked.
+Latest reviewed code: 6050739cc8454aedc142f45d8f520aee81d5001d. 127/127 host tests, native MPU RW/RO, cross-stage and foundation passed. Physical parity, stock boot and OS remain blocked.
 
 ```text
 Resume Even-G2 from RESUME.md and current main. Review actual CI and logs, reconcile checkpoints, execute multiple independent ready hardware tracks, test and commit only in baghdadhost-wq/Even-G2. Keep supporting repos read-only and hardware specifications unchanged. Preserve scoped evidence and blockers; no OS work before H13.
@@ -19,3 +19,5 @@ Latest batch: GPU command-list, DSI and IOM DMA reference models verified in hos
 Latest batch: three TCM/errata/BLE host reference lanes passed; inspect pending native alias and joint run status in work-queue.json. Continue the next tasks, not the previously completed reference checks.
 
 Native alias and foundation succeeded. Pending batch: MPU native permission tests, MRAM HAL request constraints, UART config fields. Reconcile current CI before advancing.
+
+Pending batch: STIMER capture, IOM command descriptor and native GPU command descriptor diagnostics. Check actual CI.

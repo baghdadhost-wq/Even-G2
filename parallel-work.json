@@ -497,56 +497,113 @@
     {
       "id": "native_mpu",
       "stage": "H05",
-      "status": "implementation_pending_ci",
+      "status": "native_diagnostic_verified",
       "files": [
         "mpu_probe.py",
         "guest/mpu.c"
       ],
       "integration_blocked_by": [
-        "CI",
         "Physical stepping, aliases, TrustZone and measured CPU clock"
-      ]
+      ],
+      "evidence": {
+        "commit": "6050739cc8454aedc142f45d8f520aee81d5001d",
+        "run": 47536378580,
+        "job": 145724655593,
+        "scope": "Actual guest MPU RW/RO store and MemManage exception on unchanged isolated reference board"
+      }
     },
     {
       "id": "mram_request_reference",
       "stage": "H06",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/mram_request_reference.py",
         "tests/test_mram_request_reference.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Exact physical NOR/MRAM geometry, controller timing and reset retention"
-      ]
+      ],
+      "evidence": {
+        "commit": "6050739cc8454aedc142f45d8f520aee81d5001d",
+        "run": 47536378774,
+        "job": 145724656779,
+        "scope": "Pinned HAL alignment and word offset; no ROM or write execution",
+        "tests": 3
+      }
     },
     {
       "id": "uart_config_reference",
       "stage": "H08",
-      "status": "implementation_pending_ci",
+      "status": "reference_tests_verified",
       "files": [
         "hardware/uart_config_reference.py",
         "tests/test_uart_config_reference.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Actual both-temple routing, baud, IRQ, link/error traces"
+      ],
+      "evidence": {
+        "commit": "6050739cc8454aedc142f45d8f520aee81d5001d",
+        "run": 47536378774,
+        "job": 145724656759,
+        "scope": "Stable UART line configuration and divisor fields, no clock or FPC timing",
+        "tests": 3
+      }
+    },
+    {
+      "id": "stimer_capture_reference",
+      "stage": "H07",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/stimer_capture_reference.py",
+        "tests/test_stimer_capture_reference.py"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Measured clock/edges, actual timer semantics"
+      ]
+    },
+    {
+      "id": "iom_command_reference",
+      "stage": "H10",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/iom_command_reference.py",
+        "tests/test_iom_command_reference.py"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Actual sensor/touch/audio IDs, pin map and physical traces"
+      ]
+    },
+    {
+      "id": "native_gpu_descriptor",
+      "stage": "H09",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/gpu_descriptor_native.cs",
+        "guest/gpu_descriptor.c",
+        "gpu_descriptor_probe.py"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "GPU bus, execution, reset and timing"
       ]
     }
   ],
   "release_qualified": false,
   "join": {
-    "run": 47536039510,
-    "job": 145723662867,
-    "tests": 121,
+    "run": 47536378774,
+    "job": 145724730783,
+    "tests": 127,
     "conclusion": "success",
     "qualification": "blocked"
   },
   "foundation": {
-    "run": 47533818196,
+    "run": 47536378622,
     "jobs": [
-      145716682286,
-      145716682538
+      145724655851,
+      145724656079
     ],
     "conclusion": "success"
   },

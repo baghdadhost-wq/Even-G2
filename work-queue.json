@@ -8,18 +8,18 @@
   ],
   "policy": "Parallel isolated work across hardware stages; shared-board integration serialized and acceptance dependencies unchanged. Ready means research/isolated implementation, not release approval.",
   "checkpoint": {
-    "reviewed_commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
-    "host_tests": 121,
-    "host_run": 47536039510,
+    "reviewed_commit": "6050739cc8454aedc142f45d8f520aee81d5001d",
+    "host_tests": 127,
+    "host_run": 47536378774,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
-    "foundation_run": 47536039579,
+    "foundation_run": 47536378622,
     "physical_parity": false,
     "stock_full_boot": false,
     "os_unlocked": false,
     "cross_stage": {
-      "run": 47536039622,
-      "join_job": 145723668499,
+      "run": 47536378577,
+      "join_job": 145724778071,
       "tracks_passed": 14,
       "scope": "host regressions"
     },
@@ -33,9 +33,9 @@
         "H05",
         "H06"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Continue physical security attribution and MPU negative controls after alias native result.",
+      "next": "Extend native MPU execute-never and privilege controls; real security attribution still unknown.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Physical stepping, aliases, TrustZone and measured CPU clock"
@@ -46,20 +46,11 @@
         "test_native_devices.py",
         "test_alias_reference.py"
       ],
-      "pending": {
-        "files": [
-          "mpu_probe.py",
-          "guest/mpu.c"
-        ],
-        "scope": "Actual guest MPU RW/RO store and MemManage exception on unchanged isolated reference board",
-        "workflow": "Native Cortex-M55 MPU diagnostic"
-      },
       "last_verified": {
-        "commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
-        "run": 47536039510,
-        "job": 145723572758,
-        "tests": 3,
-        "scope": "Host alias/security guards only"
+        "commit": "6050739cc8454aedc142f45d8f520aee81d5001d",
+        "run": 47536378580,
+        "job": 145724655593,
+        "scope": "Actual guest MPU RW/RO store and MemManage exception on unchanged isolated reference board"
       },
       "native_evidence": {
         "commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
@@ -90,9 +81,9 @@
       "stages": [
         "H06"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Investigate source-backed NOR geometry/MSPI and isolated MRAM programming.",
+      "next": "Investigate NOR geometry and actual MRAM ROM programming evidence.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Exact physical NOR/MRAM geometry, controller timing and reset retention"
@@ -104,19 +95,11 @@
         "test_mram_request_reference.py"
       ],
       "last_verified": {
-        "commit": "bfcb42d3c38f830a2c64e3636bf530db81dfe6a7",
-        "run": 47536039510,
-        "job": 145723572796,
-        "tests": 3,
-        "scope": "ERR014/043/044 conservative guards; no MRAM programming or NOR geometry"
-      },
-      "pending": {
-        "files": [
-          "hardware/mram_request_reference.py",
-          "tests/test_mram_request_reference.py"
-        ],
+        "commit": "6050739cc8454aedc142f45d8f520aee81d5001d",
+        "run": 47536378774,
+        "job": 145724656779,
         "scope": "Pinned HAL alignment and word offset; no ROM or write execution",
-        "workflow": "Parallel hardware reference lanes"
+        "tests": 3
       }
     },
     {
@@ -145,7 +128,7 @@
       "stages": [
         "H07"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Investigate STIMER+0x5c, comparator sampling and synchronization; test explicit-clock candidate, keep unknowns rejected.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -155,8 +138,17 @@
       "regression": [
         "test_stimer_reference.py",
         "test_stimer_compare_reference.py",
-        "test_stimer_constraints.py"
-      ]
+        "test_stimer_constraints.py",
+        "test_stimer_capture_reference.py"
+      ],
+      "pending": {
+        "files": [
+          "hardware/stimer_capture_reference.py",
+          "tests/test_stimer_capture_reference.py"
+        ],
+        "scope": "Explicit observed GPIO edges capture supplied counter, status bits, no timing or physical route",
+        "workflow": "Parallel hardware reference lanes"
+      }
     },
     {
       "id": "dma-buses",
@@ -187,9 +179,9 @@
       "stages": [
         "H08"
       ],
-      "status": "pending_ci",
+      "status": "ready",
       "kind": "isolated_research",
-      "next": "Research FPC transport and UART configuration from pinned sources; add isolated native tests only for confirmed register behavior.",
+      "next": "Research actual FPC wiring, clock and baud configuration.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
       "integration_blocked_by": [
         "Actual both-temple routing, baud, IRQ, link/error traces"
@@ -199,13 +191,12 @@
         "test_uart_mmio_reference.py",
         "test_uart_config_reference.py"
       ],
-      "pending": {
-        "files": [
-          "hardware/uart_config_reference.py",
-          "tests/test_uart_config_reference.py"
-        ],
+      "last_verified": {
+        "commit": "6050739cc8454aedc142f45d8f520aee81d5001d",
+        "run": 47536378774,
+        "job": 145724656759,
         "scope": "Stable UART line configuration and divisor fields, no clock or FPC timing",
-        "workflow": "Parallel hardware reference lanes"
+        "tests": 3
       }
     },
     {
@@ -213,7 +204,7 @@
       "stages": [
         "H09"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Qualify isolated native command descriptor MMIO and investigate documented command execution/IRQ semantics.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -230,6 +221,15 @@
         "job": 145722412750,
         "tests": 3,
         "scope": "Command descriptor word count and conservative span, unconditional draw code identification; no execution"
+      },
+      "pending": {
+        "files": [
+          "hardware/gpu_descriptor_native.cs",
+          "guest/gpu_descriptor.c",
+          "gpu_descriptor_probe.py"
+        ],
+        "scope": "Synthetic GPU command descriptor storage and negative draw/status accesses; no execution",
+        "workflow": "Native GPU command descriptor diagnostic"
       }
     },
     {
@@ -285,7 +285,7 @@
       "stages": [
         "H10"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Inventory actual component IDs, candidate buses and interrupt routing; implement only source-backed independent reference constraints.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -294,8 +294,17 @@
       ],
       "regression": [
         "test_gpio_input_reference.py",
-        "test_output_reference.py"
-      ]
+        "test_output_reference.py",
+        "test_iom_command_reference.py"
+      ],
+      "pending": {
+        "files": [
+          "hardware/iom_command_reference.py",
+          "tests/test_iom_command_reference.py"
+        ],
+        "scope": "IOM SPI/I2C descriptor offset encoding and observed status; no actual sensor identity or transfer",
+        "workflow": "Parallel hardware reference lanes"
+      }
     },
     {
       "id": "power-battery",
