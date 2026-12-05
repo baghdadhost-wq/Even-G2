@@ -241,13 +241,67 @@
         "job": 145709919139,
         "tests": 3
       }
+    },
+    {
+      "id": "uart_mmio",
+      "stage": "H08",
+      "status": "reference_tests_verified",
+      "files": [
+        "hardware/uart_mmio_reference.py",
+        "tests/test_uart_mmio_reference.py"
+      ],
+      "integration_blocked_by": [
+        "actual FIFO mode and modem states",
+        "UART configuration and FPC link"
+      ],
+      "evidence": {
+        "commit": "b8ceabd2c36a9ccf9822d813852cdd74b406070b",
+        "run": 47532296629,
+        "job": 145711968194,
+        "tests": 3
+      }
+    },
+    {
+      "id": "display_fetch",
+      "stage": "H09",
+      "status": "reference_tests_verified",
+      "files": [
+        "hardware/display_reference.py",
+        "tests/test_display_reference.py"
+      ],
+      "integration_blocked_by": [
+        "GPU register semantics and display DMA",
+        "actual panel interface and timing"
+      ],
+      "evidence": {
+        "commit": "b8ceabd2c36a9ccf9822d813852cdd74b406070b",
+        "run": 47532296629,
+        "job": 145711968138,
+        "tests": 3
+      }
+    },
+    {
+      "id": "timer_negative",
+      "stage": "H07",
+      "status": "native_diagnostic_verified",
+      "files": [
+        "timer_negative_probe.py"
+      ],
+      "integration_blocked_by": [
+        "unknown offset 0x5c and actual comparator sample order"
+      ],
+      "evidence": {
+        "commit": "bc7c7685e04455ae979a9391beaffb7ea1d19668",
+        "run": 47532276499,
+        "job": 145711908608
+      }
     }
   ],
   "release_qualified": false,
   "join": {
-    "run": 47531637670,
-    "job": 145709984072,
-    "tests": 88,
+    "run": 47532296629,
+    "job": 145712060200,
+    "tests": 94,
     "conclusion": "success",
     "qualification": "blocked"
   },
