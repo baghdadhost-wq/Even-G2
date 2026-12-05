@@ -12,12 +12,20 @@
     {
       "id": "HW02",
       "status": "in_progress",
-      "scope": "exact board audit and host GPIO candidate implemented; physical evidence and native integration open"
+      "scope": "Historical audit, dual CPU, native GPIO known and unknown diagnostic, architectural IRQ verified; physical wiring, actual GPIO IRQ, FPC and silicon evidence open",
+      "evidence": {
+        "commit": "e8f67eeac71df36d308835c1cbc1feaeaca89d12",
+        "run": 47523672029
+      }
     },
     {
       "id": "HW03",
       "status": "blocked",
-      "scope": "boot/NVM/interrupt/clock"
+      "scope": "NVM reference map, exact stock input identity and read-only image validation verified; real NVM controller, Boot ROM, reset, actual clocks and TrustZone remain blocked",
+      "preflight": {
+        "commit": "74364f21160302c1547b013b2a9683ed7d75efc1",
+        "run": 47523885598
+      }
     },
     {
       "id": "HW04",
