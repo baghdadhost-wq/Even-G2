@@ -14,6 +14,9 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         public long Size => 0x10000000;
         // Explicit one-read diagnostic only. Never auto-ack or simulate a transition.
         private bool resetSnapshotAvailable;
+        private bool padKeyEnabled;
+        private uint padKey;
+        public void EnablePadKeyReference() { padKeyEnabled = true; padKey = 0; }
         private const uint McuPerfResetSnapshot = 0x20000009;
         public void EnableReferenceResetSnapshot() { resetSnapshotAvailable = true; }
         private void Reject(long offset, string operation, int width)
@@ -29,6 +32,7 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         public ushort ReadWord(long offset) { Reject(offset,"read",2); throw new InvalidOperationException(); }
         public uint ReadDoubleWord(long offset)
         {
+            if(offset == 0x10400 && padKeyEnabled) return padKey;
             if(offset == 0x21000 && resetSnapshotAvailable)
             {
                 resetSnapshotAvailable = false;
@@ -39,7 +43,16 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         }
         public void WriteByte(long offset, byte value) { Reject(offset,"write",1); }
         public void WriteWord(long offset, ushort value) { Reject(offset,"write",2); }
-        public void WriteDoubleWord(long offset, uint value) { Reject(offset,"write",4); }
-        public void Reset() { resetSnapshotAvailable = false; }
+        public void WriteDoubleWord(long offset, uint value)
+        {
+            if(offset == 0x10400 && padKeyEnabled && (value == 0 || value == 0x73))
+            {
+                padKey = value;
+                Console.WriteLine("G2_PADKEY_WRITE value={0:X8}", value);
+                return;
+            }
+            Reject(offset,"write",4);
+        }
+        public void Reset() { resetSnapshotAvailable = false; padKeyEnabled = false; padKey = 0; }
     }
 }
