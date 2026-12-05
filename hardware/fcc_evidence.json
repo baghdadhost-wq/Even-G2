@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "scope": "FCC tested sample only; not the user's individual production revision",
+  "fcc_id": "2BFKR-G2",
+  "internal_photos": {
+    "document": 8787893,
+    "url": "https://fccid.io/m/9f8f3d4455013a4961198b5436a35d9c400225ad5a714ce5b32fb58419b31081.pdf",
+    "sha256": "9f8f3d4455013a4961198b5436a35d9c400225ad5a714ce5b32fb58419b31081",
+    "pages_reviewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "observations": [
+      {
+        "photos": [
+          3,
+          6,
+          8
+        ],
+        "marking": "AP510BFA",
+        "interpretation": "Apollo510B family corroborated on two board sets; precise revision and role unestablished"
+      },
+      {
+        "photos": [
+          2
+        ],
+        "markings": [
+          "BLE L TX",
+          "BLE R TX"
+        ],
+        "interpretation": "separate labelled left and right antenna positions; no controller transport conclusion"
+      },
+      {
+        "photos": [
+          11
+        ],
+        "cell_label": {
+          "nominal_mv": 3870,
+          "mah": 96,
+          "mwh": 372
+        },
+        "interpretation": "cell label, not a verified aggregate glasses capacity"
+      }
+    ]
+  },
+  "radio_test": {
+    "document": 8787899,
+    "url": "https://fccid.io/m/73e6013ce00491d34277d5d403151f3241f63f7d1e2b3933f8846c359b02f713.pdf",
+    "page": 6,
+    "report": "N25071003936E",
+    "rf_mhz": [
+      2402,
+      2480
+    ],
+    "antenna_type": "LDS",
+    "antenna_gain_dbi": {
+      "left": -1.81,
+      "right": -2.06
+    },
+    "glasses_battery_reported": {
+      "mv": 3870,
+      "mah": 96,
+      "mwh": 372
+    },
+    "case_battery_options": [
+      {
+        "model": "112375",
+        "mv": 3700,
+        "mah": 2000,
+        "mwh": 7400
+      },
+      {
+        "model": "GSP112375",
+        "mv": 3700,
+        "mah": 2000,
+        "mwh": 7400
+      }
+    ],
+    "warning": "report does not establish combined capacity, runtime current, rail sequencing or user's individual hardware revision"
+  },
+  "unknown": [
+    "actual clock tree",
+    "FPC wiring and protocol",
+    "board role mapping",
+    "actual silicon stepping",
+    "storage and battery topology",
+    "GPIO levels",
+    "boot ROM and reset path",
+    "measured real-device traces"
+  ],
+  "physical_qualification": false
+}
