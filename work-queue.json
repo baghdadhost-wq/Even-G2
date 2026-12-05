@@ -13,7 +13,7 @@
     "host_run": 47537659177,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
-    "foundation_run": 47536862831,
+    "foundation_run": 47537659153,
     "physical_parity": false,
     "stock_full_boot": false,
     "os_unlocked": false,
@@ -23,20 +23,7 @@
       "tracks_passed": 14,
       "scope": "host regressions"
     },
-    "pending_runs": [
-      {
-        "run": 47537659153,
-        "scope": "foundation",
-        "jobs": [
-          {
-            "id": 145728596558,
-            "name": "native",
-            "status": "in_progress",
-            "conclusion": null
-          }
-        ]
-      }
-    ]
+    "pending_runs": []
   },
   "tracks": [
     {
@@ -46,7 +33,7 @@
         "H05",
         "H06"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Extend native MPU unprivileged access controls; TrustZone unqualified.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -70,6 +57,14 @@
         "run": 47536039534,
         "job": 145723572163,
         "scope": "8 guest and 8 host readbacks, zero additional backing and fault status; no TrustZone parity"
+      },
+      "pending": {
+        "files": [
+          "mpu_privilege_probe.py",
+          "guest/mpu_privilege.c"
+        ],
+        "scope": "Native unprivileged thread store permission comparison with four nonoverlapping regions",
+        "workflow": "Native Cortex-M55 MPU privilege diagnostic"
       }
     },
     {
@@ -94,7 +89,7 @@
       "stages": [
         "H06"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Qualify isolated native NOR/controller path using pinned geometry evidence; identify installed part and real timing.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -106,7 +101,8 @@
         "test_components.py",
         "test_memory_errata_reference.py",
         "test_mram_request_reference.py",
-        "test_nor_window_reference.py"
+        "test_nor_window_reference.py",
+        "test_nor_command_reference.py"
       ],
       "last_verified": {
         "commit": "c13ff96656e9eb1724fa185b420dbb18c7e34b93",
@@ -114,6 +110,14 @@
         "job": 145728596713,
         "tests": 3,
         "scope": "Explicit geometry NOR window, one-to-zero program, wrap, erase, pending and committed snapshot; not installed chip or physical latency"
+      },
+      "pending": {
+        "files": [
+          "hardware/nor_command_reference.py",
+          "tests/test_nor_command_reference.py"
+        ],
+        "scope": "Logical NOR command framing WREN/WRDI/RDSR/EN4B/PP/SE and explicit completion, no MMIO or physical timing",
+        "workflow": "Parallel hardware reference lanes"
       }
     },
     {
@@ -240,7 +244,7 @@
       "stages": [
         "H09"
       ],
-      "status": "ready",
+      "status": "pending_ci",
       "kind": "isolated_research",
       "next": "Identify physical panel/controller and qualify source-backed DSI register access without assuming an active link.",
       "acceptance": "Pinned source or scoped diagnostic evidence; record exact commit, test result and limitations; never promote hardware milestone from this lane alone.",
@@ -257,6 +261,15 @@
         "job": 145722412657,
         "tests": 3,
         "scope": "DSI video count constraints, explicit byte-clock count and polarity mask; no panel config"
+      },
+      "pending": {
+        "files": [
+          "hardware/dsi_config_native.cs",
+          "guest/dsi_config.c",
+          "dsi_config_probe.py"
+        ],
+        "scope": "Native DSI configuration words only; positive readback and four diagnostic rejections, no panel link",
+        "workflow": "Native DSI configuration diagnostic"
       }
     },
     {

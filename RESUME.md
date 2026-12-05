@@ -23,3 +23,5 @@ Native alias and foundation succeeded. Pending batch: MPU native permission test
 Latest batch: STIMER capture and IOM reference verified; reconcile native GPU descriptor and remaining CI, then proceed with next work in queue.
 
 Previous GPU descriptor and foundation passed. NOR and memory power reference tests passed. Check outstanding native MPU XN and other jobs in work-queue.json before promotion.
+
+Pending new batch: NOR logical command framing, native MPU unprivileged store and DSI configuration. Check current CI and update evidence. No physical parity or OS work.
