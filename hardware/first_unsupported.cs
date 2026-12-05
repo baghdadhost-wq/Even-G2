@@ -17,6 +17,48 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         private bool padKeyEnabled;
         private uint padKey;
         private bool pinConfigEnabled;
+        private bool outputEnabled;
+        private readonly uint[] wt = new uint[7], en = new uint[7];
+        public void EnableOutputReference()
+        {
+            if(!pinConfigEnabled) throw new InvalidOperationException("PINCFG required");
+            Array.Clear(wt,0,wt.Length); Array.Clear(en,0,en.Length);
+            outputEnabled=true;
+        }
+        private int OutputReg(long offset, out int bank)
+        {
+            bank=-1;
+            if(!outputEnabled || offset<0x10420 || offset>=0x104c8 || (offset&3)!=0) return -1;
+            var index=(int)((offset-0x10420)/4);
+            bank=index%7; return index/7;
+        }
+        private bool TryOutputWrite(long offset,uint value)
+        {
+            int bank; var reg=OutputReg(offset,out bank);
+            if(reg<=0) return false;
+            if(reg==3) en[bank]=value;
+            else if(reg==4) en[bank]|=value;
+            else if(reg==5) en[bank]&=~value;
+            else
+            {
+                uint enabled=0;
+                for(int bit=0;bit<32;bit++)
+                {
+                    uint mask=1u<<bit;
+                    if((value&mask)==0) continue;
+                    uint cfg=pinConfig[bank*32+bit];
+                    if((cfg&0x08000000)!=0 || (cfg&15)!=3) return false;
+                    uint mode=(cfg>>8)&3;
+                    if(mode==2) return false;
+                    if(mode==1 || (mode==3 && (en[bank]&mask)!=0)) enabled|=mask;
+                }
+                if(reg==1) wt[bank]|=enabled;
+                else if(reg==2) wt[bank]&=~enabled;
+                else return false;
+            }
+            Console.WriteLine("G2_OUTPUT_WRITE reg={0} bank={1}",reg,bank);
+            return true;
+        }
         private readonly uint[] pinConfig = new uint[224];
         private void ResetPinConfig()
         {
@@ -45,6 +87,9 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         public ushort ReadWord(long offset) { Reject(offset,"read",2); throw new InvalidOperationException(); }
         public uint ReadDoubleWord(long offset)
         {
+            int bank; var reg=OutputReg(offset,out bank);
+            if(reg==0) return wt[bank];
+            if(reg==3) return en[bank];
             if(pinConfigEnabled && IsPinConfig(offset)) return pinConfig[(int)((offset-0x10000)/4)];
             if(offset == 0x10400 && padKeyEnabled) return padKey;
             if(offset == 0x21000 && resetSnapshotAvailable)
@@ -59,6 +104,7 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         public void WriteWord(long offset, ushort value) { Reject(offset,"write",2); }
         public void WriteDoubleWord(long offset, uint value)
         {
+            if(TryOutputWrite(offset,value)) return;
             if(pinConfigEnabled && IsPinConfig(offset) && padKey==0x73 && (value & ~0x0c7fffffu)==0)
             {
                 var index=(int)((offset-0x10000)/4);
@@ -74,6 +120,6 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
             }
             Reject(offset,"write",4);
         }
-        public void Reset() { resetSnapshotAvailable = false; padKeyEnabled = false; padKey = 0; pinConfigEnabled=false; ResetPinConfig(); }
+        public void Reset() { resetSnapshotAvailable = false; padKeyEnabled = false; padKey = 0; pinConfigEnabled=false; outputEnabled=false; Array.Clear(wt,0,wt.Length); Array.Clear(en,0,en.Length); ResetPinConfig(); }
     }
 }
