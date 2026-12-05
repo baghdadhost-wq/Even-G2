@@ -327,7 +327,13 @@
       "integration_blocked_by": [
         "source verification and reference CI",
         "actual GPU reset/power/command processing, memory bus and physical panel timing"
-      ]
+      ],
+      "previous_failure": {
+        "commit": "db8ae43a67e7be7cb5b9cd63c15bdbf97f592977",
+        "run": 47533526586,
+        "job": 145715807209,
+        "reason": "HTML section truncated by internal h3; surface 2/3 base field labels differ"
+      }
     }
   ],
   "release_qualified": false,
