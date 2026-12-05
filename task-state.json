@@ -12,7 +12,7 @@
     {
       "id": "HW02",
       "status": "in_progress",
-      "scope": "Historical audit, dual CPU, native GPIO known and unknown diagnostic, architectural IRQ verified; physical wiring, actual GPIO IRQ, FPC and silicon evidence open; FCC sample AP510BFA markings on two board sets and separate BLE antennas corroborated; role/clock/wiring and user revision still open",
+      "scope": "Historical audit, dual CPU, native GPIO known and unknown diagnostic, architectural IRQ verified; physical wiring, actual GPIO IRQ, FPC and silicon evidence open; FCC sample AP510BFA markings on two board sets and separate BLE antennas corroborated; role/clock/wiring and user revision still open; documented PADKEY subset advances original boot diagnostic to PINCFG write; full GPIO remains open",
       "evidence": {
         "commit": "e8f67eeac71df36d308835c1cbc1feaeaca89d12",
         "run": 47523672029
@@ -21,7 +21,7 @@
     {
       "id": "HW03",
       "status": "blocked",
-      "scope": "NVM reference map, exact stock input identity and read-only image validation verified; real NVM controller, Boot ROM, reset, actual clocks and TrustZone remain blocked; reference reset-domain effects and POR 500-us deadline tested in isolation, native reset path not implemented",
+      "scope": "NVM reference map, exact stock input identity and read-only image validation verified; real NVM controller, Boot ROM, reset, actual clocks and TrustZone remain blocked; reference reset-domain effects and POR 500-us deadline tested in isolation, native reset path not implemented; strict stock first-stop and opt-in MCUPERFREQ reference read verified; actual reset state, PWRCTRL transitions and STIMER 0x5c unresolved",
       "preflight": {
         "commit": "74364f21160302c1547b013b2a9683ed7d75efc1",
         "run": 47523885598
@@ -33,6 +33,13 @@
       "stock_components": {
         "commit": "e00134414d34969923061d5955d5c3a7e9397180",
         "run": 47525198975
+      },
+      "stock_stop_diagnostic": {
+        "commit": "db648b595973624e39483dea4790afe0f4584f31",
+        "run": 47527295952,
+        "evidence": "hardware/pwrctrl_stop_evidence.json",
+        "firmware_boot": false,
+        "physical_parity": false
       }
     },
     {
