@@ -1,5 +1,8 @@
 """Native architectural IRQ and GPIO diagnostics, not full G2 firmware."""
 import json
+import os
+import time
+import uuid
 import re
 import struct
 import subprocess
@@ -42,12 +45,45 @@ def check(kind,output,returncode):
         raise ValueError("native monitor setup failed")
     if kind=="gpio-unknown":
         # Diagnostic CpuAbortException, not physical bus-fault emulation.
-        if "G2 GPIO unknown or unsupported input read" not in output or any(words(output)[:3]):
+        if ("G2_GPIO_REJECT: unknown or unsupported input read" not in output
+                or "This machine has aborted." not in output or any(words(output)[:3])
+                or "Out of memory" in output or "OutOfMemoryException" in output):
             raise ValueError("missing unknown-bank rejection evidence")
         return
     expected=GPIO_VALUES if kind=="gpio" else IRQ_VALUES
     if returncode or words(output)!=expected or "G2 GPIO unknown" in output:
         raise ValueError("native device probe failed")
+def execute(cmd,name,kind,d):
+    # Keep stdin open, matching the prior verified native startup harness.
+    # An intentional CpuAbort stops virtual time; do not wait for RunFor to finish.
+    r,w=os.pipe()
+    try:
+        with (d/"console.log").open("wb") as sink:
+            proc=subprocess.Popen(cmd,stdin=r,stdout=sink,stderr=subprocess.STDOUT)
+            os.close(r);r=None
+            try:
+                deadline=time.monotonic()+60
+                while proc.poll() is None:
+                    if time.monotonic()>=deadline:
+                        raise TimeoutError("native diagnostic timed out")
+                    if kind=="gpio-unknown":
+                        out=(d/"console.log").read_text(errors="replace")
+                        if "G2_GPIO_REJECT:" in out and "This machine has aborted." in out:
+                            break
+                    time.sleep(0.1)
+                if kind!="gpio-unknown" or proc.poll() is not None:
+                    proc.wait(timeout=5)
+            finally:
+                if proc.poll() is None:
+                    subprocess.run(["docker","rm","-f",name],capture_output=True,timeout=15)
+                    try: proc.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        proc.kill();proc.wait()
+            return (d/"console.log").read_text(errors="replace"),proc.returncode
+    finally:
+        if r is not None: os.close(r)
+        os.close(w)
+
 def run(kind):
     p=PINS["renode"]
     identity=subprocess.check_output(["docker","image","inspect",p["image"],"--format","{{.Id}} {{.Os}}/{{.Architecture}}"],text=True).strip()
@@ -62,11 +98,11 @@ def run(kind):
         (d/"board.repl").write_text(board)
         (d/"program.bin").write_bytes(gpio_guest() if gpio else irq_guest())
         (d/"probe.resc").write_text(script(kind))
-        cmd=["docker","run","--rm","--pull","never","--platform",p["platform"],"--network","none","--memory","1g","--cpus","1","--pids-limit","128","--cap-drop","ALL","--security-opt","no-new-privileges","--mount",f"type=bind,source={folder},target=/work,readonly",p["image"],"--disable-gui","--console","-p","-e","quit","/work/probe.resc"]
-        proc=subprocess.run(cmd,capture_output=True,text=True,timeout=120)
-        out=proc.stdout+"\n"+proc.stderr
-        print(out)
-        check(kind,out,proc.returncode)
+        name="g2-probe-"+uuid.uuid4().hex
+        cmd=["docker","run","-i","--name",name,"--rm","--pull","never","--platform",p["platform"],"--network","none","--memory","1g","--cpus","1","--pids-limit","128","--cap-drop","ALL","--security-opt","no-new-privileges","--mount",f"type=bind,source={folder},target=/work,readonly",p["image"],"--disable-gui","--console","-p","-e","quit","/work/probe.resc"]
+        out, code = execute(cmd,name,kind,d)
+        print(out,flush=True)
+        check(kind,out,code)
     print(json.dumps({"status":"passed","probe":kind,"firmware_boot":False,"physical_parity":False}))
 if __name__=="__main__":
-    for kind in ("gpio","gpio-unknown","irq"): run(kind)
+    for kind in ("gpio","irq","gpio-unknown"): run(kind)
