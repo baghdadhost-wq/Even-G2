@@ -1,7 +1,7 @@
 name: Integrated controller and stock boundary diagnostics
 on:
   push:
-    paths: ['guest/mspi_irq.ld','guest/mspi_irq.c','mspi_irq_probe.py','hardware/uart_pair_native.cs','guest/uart_pair.c','uart_pair_probe.py','hardware/mspi_irq_evidence.py','hardware/mspi_nor_native.cs','guest/mspi_nor.c','mspi_nor_probe.py','stock_boundary_regression.py','tests/test_stock_boundary_regression.py','.github/workflows/integration-diagnostic.yml']
+    paths: ['guest/mspi_dma.c','mspi_dma_probe.py','guest/mspi_irq.ld','guest/mspi_irq.c','mspi_irq_probe.py','hardware/uart_pair_native.cs','guest/uart_pair.c','uart_pair_probe.py','hardware/mspi_irq_evidence.py','hardware/mspi_nor_native.cs','guest/mspi_nor.c','mspi_nor_probe.py','stock_boundary_regression.py','tests/test_stock_boundary_regression.py','.github/workflows/integration-diagnostic.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,6 +23,7 @@ jobs:
           curl --fail --silent --show-error --location --max-time 45 https://raw.githubusercontent.com/zephyrproject-rtos/hal_ambiq/5efc0228528a8adce5eae0d226fac85d2551eb3b/CMSIS/AmbiqMicro/Include/apollo510.h -o "$RUNNER_TEMP/apollo510.h"
           python3 hardware/mspi_irq_evidence.py "$RUNNER_TEMP/apollo510.h"
       - run: python3 mspi_irq_probe.py
+      - run: python3 mspi_dma_probe.py
   uart-pair:
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 8

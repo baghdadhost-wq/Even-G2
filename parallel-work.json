@@ -759,7 +759,7 @@
     {
       "id": "native_mspi_irq",
       "stage": "H06",
-      "status": "implementation_pending_ci",
+      "status": "native_diagnostic_verified",
       "files": [
         "hardware/mspi_nor_native.cs",
         "guest/mspi_irq.c",
@@ -767,9 +767,14 @@
         "hardware/mspi_irq_evidence.py"
       ],
       "integration_blocked_by": [
-        "CI",
         "Exact physical NOR/MRAM geometry, controller timing and reset retention"
-      ]
+      ],
+      "evidence": {
+        "commit": "02c1d339b3a5c902592f398640f016b4420d7dbf",
+        "run": 47539193612,
+        "job": 145733390183,
+        "scope": "MSPI command completion IRQ, mask/clear, pending erase cancellation and committed retention in isolated fixture"
+      }
     },
     {
       "id": "native_uart_pair",
@@ -789,6 +794,21 @@
         "job": 145732917671,
         "scope": "Two independent CPU guests exchange 32 FIFO bytes each direction under explicit host delivery; no physical FPC"
       }
+    },
+    {
+      "id": "native_mspi_dma",
+      "stage": "H07",
+      "status": "implementation_pending_ci",
+      "files": [
+        "hardware/mspi_nor_native.cs",
+        "guest/mspi_dma.c",
+        "mspi_dma_probe.py",
+        "hardware/mspi_irq_evidence.py"
+      ],
+      "integration_blocked_by": [
+        "CI",
+        "Physical geometry, DMA controller configuration/timing, actual device bus"
+      ]
     }
   ],
   "release_qualified": false,
@@ -800,10 +820,10 @@
     "qualification": "blocked"
   },
   "foundation": {
-    "run": 47537659153,
+    "run": 47539193605,
     "jobs": [
-      145728596294,
-      145728596558
+      145733390478,
+      145733390756
     ],
     "conclusion": "success"
   },

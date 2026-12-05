@@ -31,3 +31,5 @@ Integration priority: check native MSPI/NOR and stock-boundary diagnostic CI, th
 Prior integrated MSPI and exact-stock boundaries passed. New batch MSPI IRQ/reset and paired native UART pending CI; verify actual jobs and preserve blockers.
 
 Paired UART passed. MSPI IRQ link failure corrected with separate exact-size vector linker; check new CI before marking IRQ/reset verified.
+
+IRQ/reset corrected and verified in 47539193612. Next pending MSPI DMA P2M integration; verify actual CI. GPU shader behavior and stock blockers unresolved.

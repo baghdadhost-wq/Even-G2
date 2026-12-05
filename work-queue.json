@@ -13,48 +13,17 @@
     "host_run": 47539046057,
     "native_gpu_run": 47533818214,
     "native_uart_run": 47533819228,
-    "foundation_run": 47538565189,
+    "foundation_run": 47539193605,
     "physical_parity": false,
     "stock_full_boot": false,
     "os_unlocked": false,
     "cross_stage": {
-      "run": 47539046054,
-      "join_job": 145733052932,
+      "run": 47539193614,
+      "join_job": 145733475425,
       "tracks_passed": 14,
       "scope": "host regressions"
     },
-    "pending_runs": [
-      {
-        "run": 47539046077,
-        "scope": "integration",
-        "jobs": [
-          {
-            "id": 145732917935,
-            "name": "native-mspi",
-            "status": "completed",
-            "conclusion": "failure"
-          },
-          {
-            "id": 145733164041,
-            "name": "join",
-            "status": "completed",
-            "conclusion": "skipped"
-          }
-        ]
-      },
-      {
-        "run": 47539046073,
-        "scope": "foundation",
-        "jobs": [
-          {
-            "id": 145732917969,
-            "name": "native",
-            "status": "in_progress",
-            "conclusion": null
-          }
-        ]
-      }
-    ]
+    "pending_runs": []
   },
   "tracks": [
     {
@@ -128,26 +97,20 @@
         "test_nor_command_reference.py"
       ],
       "last_verified": {
-        "commit": "0898d6a8ef1200403d6e5ff618abc1b8874425b2",
-        "run": 47538565167,
-        "job": 145731420050,
-        "scope": "Integrated guest MMIO, PIO, FIFO and candidate NOR backing; explicit service/commit events only"
+        "commit": "02c1d339b3a5c902592f398640f016b4420d7dbf",
+        "run": 47539193612,
+        "job": 145733390183,
+        "scope": "MSPI command completion IRQ, mask/clear, pending erase cancellation and committed retention in isolated fixture"
       },
       "pending": {
         "files": [
           "hardware/mspi_nor_native.cs",
-          "guest/mspi_irq.c",
-          "mspi_irq_probe.py",
-          "hardware/mspi_irq_evidence.py",
-          "guest/mspi_irq.ld"
+          "guest/mspi_dma.c",
+          "mspi_dma_probe.py",
+          "hardware/mspi_irq_evidence.py"
         ],
-        "scope": "MSPI command completion IRQ, mask/clear, pending erase cancellation and committed retention in isolated fixture",
-        "workflow": "Integrated controller and stock boundary diagnostics",
-        "previous_failure": {
-          "run": 47539046077,
-          "job": 145732917935,
-          "reason": "linker fixed 64-byte vector assertion; IRQ21 needs 38 entries (152 bytes)"
-        }
+        "scope": "Guest PIO programs NOR, then DMA P2M copies 8 bytes to actual SYSRAM, completion IRQ and sentinel guards; host event, candidate only",
+        "workflow": "Integrated controller and stock boundary diagnostics"
       }
     },
     {

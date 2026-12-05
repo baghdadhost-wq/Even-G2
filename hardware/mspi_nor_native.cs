@@ -15,12 +15,16 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         private readonly Queue<uint> rx=new Queue<uint>();
         private readonly List<byte> tx=new List<byte>();
         private uint ctrl, cfg, address, instruction, ctl1, irqEnable, irqStatus;
+        private readonly IMachine machine;
+        private uint dmaTarget,dmaDevice,dmaCount,dmaConfig,dmaStatus;
+        private bool dmaReady;
+        public void EstablishDmaFixture(){if(!ready)throw new InvalidOperationException("not ready");dmaReady=true;}
         public GPIO IRQ21 { get; private set; }
-        private void UpdateIrq(){IRQ21.Set((irqEnable&irqStatus&1)!=0);}
+        private void UpdateIrq(){IRQ21.Set((irqEnable&irqStatus&0x41)!=0);}
         private bool ready, four, wel, transfer, pending;
         private uint op, count, target;
         private const uint Start=0x1000;
-        public G2MspiNor(){IRQ21=new GPIO();for(int i=0;i<data.Length;i++)data[i]=255;}
+        public G2MspiNor(IMachine machine){this.machine=machine;IRQ21=new GPIO();for(int i=0;i<data.Length;i++)data[i]=255;}
         private void Reject(long offset)
         {
             Console.WriteLine("G2_MSPI_REJECT offset={0:X}",offset);
@@ -32,6 +36,11 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         {
             switch(offset){
                 case 0:return ctrl;
+                case 0x100:if(dmaReady)return dmaConfig;break;
+                case 0x104:if(dmaReady)return dmaStatus;break;
+                case 0x108:if(dmaReady)return dmaTarget;break;
+                case 0x10c:if(dmaReady)return dmaDevice;break;
+                case 0x110:if(dmaReady)return dmaCount;break;
                 case 0x200:return irqEnable;
                 case 0x204:return irqStatus;
                 case 0x18:return (uint)((tx.Count+3)/4);
@@ -44,10 +53,26 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
         {
             if(!ready){Reject(offset);return;}
             if(offset==0x200 || offset==0x208 || offset==0x20c){
-                if(value>1){Reject(offset);return;}
+                if((value&~0x41u)!=0){Reject(offset);return;}
                 if(offset==0x200)irqEnable=value;else if(offset==0x208)irqStatus&=~value;else irqStatus|=value;
                 UpdateIrq();return;
             }
+            if(offset>=0x100 && offset<=0x110){
+                if(!dmaReady||transfer||pending||rx.Count!=0||(dmaStatus&1)!=0){Reject(offset);return;}
+                switch(offset){
+                    case 0x108:dmaTarget=value;return;
+                    case 0x10c:dmaDevice=value;return;
+                    case 0x110:if(value>=1&&value<=64){dmaCount=value;return;}break;
+                    case 0x100:
+                        if(value==0){dmaConfig=0;dmaStatus=0;return;}
+                        // Conservative aligned SYSRAM-only fixture, not all silicon capabilities.
+                        if(value==3 && dmaTarget%4==0 && dmaCount%4==0 && dmaTarget>=0x20080000 && (ulong)dmaTarget+dmaCount<=0x20380000 && Span(dmaDevice,dmaCount)){
+                            dmaConfig=value;dmaStatus=1;return;
+                        }break;
+                }
+                Reject(offset);return;
+            }
+            if((dmaStatus&1)!=0){Reject(offset);return;}
             if(offset==0x10){
                 if(!transfer||op!=2||tx.Count>=count){Reject(offset);return;}
                 for(int i=0;i<4 && tx.Count<count;i++)tx.Add((byte)(value>>(8*i)));
@@ -90,6 +115,15 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
             }
             transfer=false;ctrl=(ctrl&~7u)|2u;tx.Clear();irqStatus|=1;UpdateIrq();
         }
+        public void ServiceDma(){
+            if(!dmaReady||dmaStatus!=1)throw new InvalidOperationException("no DMA pending");
+            for(uint i=0;i<dmaCount;i+=4){
+                uint value=0;
+                for(uint j=0;j<4;j++)value|=(uint)data[(int)(dmaDevice-Start+i+j)]<<(int)(8*j);
+                machine.SystemBus.WriteDoubleWord((ulong)dmaTarget+i,value);
+            }
+            dmaStatus=2;irqStatus|=0x40;UpdateIrq();
+        }
         private uint flashOp,flashTarget;
         private byte[] flashBytes;
         public void CommitFlash()
@@ -103,6 +137,6 @@ namespace Antmicro.Renode.Peripherals.Miscellaneous
             }
             pending=false;wel=false;flashBytes=null;
         }
-        public void Reset(){ready=four=wel=transfer=pending=false;ctrl=cfg=address=instruction=ctl1=0;rx.Clear();tx.Clear();flashBytes=null;irqEnable=irqStatus=0;UpdateIrq();}
+        public void Reset(){ready=four=wel=transfer=pending=false;ctrl=cfg=address=instruction=ctl1=0;rx.Clear();tx.Clear();flashBytes=null;irqEnable=irqStatus=0;dmaReady=false;dmaTarget=dmaDevice=dmaCount=dmaConfig=dmaStatus=0;UpdateIrq();}
     }
 }
